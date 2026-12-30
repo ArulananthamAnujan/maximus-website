@@ -63,8 +63,8 @@
 :root{
   --navy:#1C5A8C; --navy-deep:#14466C; --navy-ink:#0C2C47; --navy-black:#071C2E;
   --sky:#2B9AD3; --sky-soft:#6FC2EA; --sky-wash:#EDF6FC;
-  --orange:#E68A24; --orange-deep:#CB622B; --orange-wash:#FDF4E8;
-  --ink:#222222; --ink-soft:#4E5966; --ink-mute:#7C8794;
+  --orange:#E68A24; --orange-deep:#CB622B; --orange-wash:#FDF4E8; --orange-ink:#AE4E1C;
+  --ink:#222222; --ink-soft:#4E5966; --ink-mute:#69747F;
   --paper:#FFFFFF; --grey:#F5F7FA; --line:#E6EBF2;
   --display:"General Sans","Figtree",system-ui,sans-serif;
   --body:"General Sans","Figtree",system-ui,sans-serif;
@@ -206,6 +206,136 @@ function mxHeroChip(){
 }
 </script>
 
+<!-- ── Opening ────────────────────────────────────────────────────────────
+     One gesture, slowly: a hairline opens, the mark settles, the name
+     resolves, the field lifts away. Plays once per visit, skipped under
+     prefers-reduced-motion, dismissed by any tap, key or scroll, removed by
+     a failsafe timer. The page sits in the DOM throughout. -->
+<div id="intro" class="intro">
+  <div class="intro-field"></div>
+  <div class="intro-sheen"></div>
+  <div class="intro-grain"></div>
+
+  <div class="intro-in">
+    <svg class="intro-mark" viewBox="0 0 56.4 40.1" aria-hidden="true"><path d="M13,24.248H3.414a3.4,3.4,0,0,1-2.73-5.436L12.289,3.23A8.025,8.025,0,0,1,18.724,0h7.8a3.016,3.016,0,0,1,2.433,4.8L15.7,22.88A3.344,3.344,0,0,1,13,24.247Z" transform="translate(-0.004)" fill="#145a8c"/><path d="M164.138,23.786,149.482,4.177A2.613,2.613,0,0,1,151.575,0h8.157a8.735,8.735,0,0,1,7.023,3.542L171.6,10.1a3.346,3.346,0,0,1-.037,4.026l-7.424,9.662Z" transform="translate(-131.669)" fill="#309ad4"/><path d="M143.133,139.69,157.789,159.3a2.613,2.613,0,0,1-2.093,4.177h-8.157a8.735,8.735,0,0,1-7.023-3.542l-4.843-6.554a3.346,3.346,0,0,1,.037-4.026l7.424-9.662Z" transform="translate(-119.347 -123.476)" fill="#cb5d28"/><path d="M246.728,135.7h9.587a3.4,3.4,0,0,1,2.73,5.436l-11.605,15.581a8.025,8.025,0,0,1-6.435,3.23h-7.8a3.016,3.016,0,0,1-2.433-4.8l13.256-18.081a3.344,3.344,0,0,1,2.7-1.367Z" transform="translate(-203.47 -119.95)" fill="#e48e24"/></svg>
+    <p class="intro-word" aria-label="Maximus"><span>M</span><span>A</span><span>X</span><span>I</span><span>M</span><span>U</span><span>S</span></p>
+    <span class="intro-rule"><i></i></span>
+    <p class="intro-sub">Education &amp; Migration</p>
+    <h2 class="intro-line">Experience Your Global Dream</h2>
+    <p class="intro-hello" id="introHello"><span class="mxflag" id="introFlag"></span><em id="introHelloText"></em></p>
+  </div>
+
+  <button type="button" class="intro-skip" id="introSkip">Skip</button>
+</div>
+
+<style>
+.intro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;
+  --ease:cubic-bezier(.16,1,.3,1);--gold:#E3C27E}
+.intro-field{position:absolute;inset:0;background:
+  radial-gradient(120% 90% at 50% 38%,#123A5C 0%,#0A2138 46%,#03101C 100%)}
+/* a slow sheen crossing the field, the way light moves over a polished surface */
+.intro-sheen{position:absolute;inset:-20%;background:
+  linear-gradient(104deg,transparent 38%,rgba(227,194,126,.12) 48%,rgba(255,255,255,.05) 52%,transparent 62%);
+  transform:translateX(-36%);animation:sheen 3.4s var(--ease) .25s forwards}
+@keyframes sheen{to{transform:translateX(36%)}}
+.intro-grain{position:absolute;inset:0;opacity:.3;pointer-events:none;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E")}
+
+.intro-in{position:relative;z-index:2;text-align:center;padding:0 28px}
+
+.intro-mark{width:62px;height:auto;display:block;margin:0 auto 30px;opacity:0;
+  transform:translateY(12px) scale(.86);animation:markIn 1.5s var(--ease) .15s forwards;
+  filter:drop-shadow(0 20px 44px rgba(0,0,0,.65))}
+@keyframes markIn{to{opacity:1;transform:none}}
+
+.intro-word{margin:0;font-family:var(--display);font-weight:600;color:#fff;line-height:1;
+  font-size:clamp(1.75rem,5.2vw,2.9rem);letter-spacing:.46em;text-indent:.46em}
+.intro-word span{display:inline-block;opacity:0;transform:translateY(18px);
+  filter:blur(6px);animation:wordIn 1.5s var(--ease) forwards}
+@keyframes wordIn{to{opacity:1;transform:none;filter:blur(0)}}
+.intro-word span:nth-child(1){animation-delay:.42s}.intro-word span:nth-child(2){animation-delay:.50s}
+.intro-word span:nth-child(3){animation-delay:.58s}.intro-word span:nth-child(4){animation-delay:.66s}
+.intro-word span:nth-child(5){animation-delay:.74s}.intro-word span:nth-child(6){animation-delay:.82s}
+.intro-word span:nth-child(7){animation-delay:.90s}
+
+/* the hairline: the one gesture the whole thing turns on */
+.intro-rule{display:block;width:min(340px,76vw);height:1px;margin:28px auto 0;position:relative}
+.intro-rule i{position:absolute;left:50%;top:0;width:0;height:1px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,var(--gold) 22%,#fff 50%,var(--gold) 78%,transparent);
+  animation:ruleOpen 1.9s var(--ease) .55s forwards}
+@keyframes ruleOpen{to{width:100%}}
+
+.intro-sub{margin:24px 0 0;font-size:.64rem;font-weight:600;letter-spacing:.42em;text-transform:uppercase;
+  color:rgba(227,194,126,.72);opacity:0;animation:fadeIn 1.4s var(--ease) 1.05s forwards}
+.intro-line{margin:26px 0 0;font-family:var(--display);font-weight:400;font-style:italic;
+  color:rgba(255,255,255,.94);font-size:clamp(1.05rem,2.6vw,1.5rem);letter-spacing:-.01em;
+  opacity:0;animation:fadeIn 1.6s var(--ease) 1.35s forwards}
+.intro-hello{display:flex;align-items:center;justify-content:center;gap:9px;margin:30px 0 0;min-height:18px;
+  font-size:.78rem;letter-spacing:.06em;color:rgba(255,255,255,.42);
+  opacity:0;animation:fadeIn 1.4s var(--ease) 1.75s forwards}
+.intro-hello em{font-style:normal}
+.intro-hello .mxflag{width:1.4em;height:.94em;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+@keyframes fadeIn{to{opacity:1}}
+
+.intro-skip{position:absolute;right:30px;bottom:28px;z-index:3;background:none;border:0;
+  color:rgba(255,255,255,.4);font:600 .72rem/1 var(--body);letter-spacing:.22em;text-transform:uppercase;
+  padding:10px 4px;cursor:pointer;opacity:0;animation:fadeIn 1s var(--ease) 1.1s forwards;
+  transition:color .25s;border-bottom:1px solid rgba(255,255,255,.18)}
+.intro-skip:hover{color:#fff;border-bottom-color:var(--gold)}
+
+/* exit: the content lifts, the field parts along the hairline */
+.intro.go .intro-in{opacity:0;transform:translateY(-16px) scale(.99);
+  transition:opacity .7s ease,transform 1s var(--ease)}
+.intro.go .intro-skip,.intro.go .intro-grain,.intro.go .intro-sheen{opacity:0;transition:opacity .5s ease}
+.intro.go .intro-field{clip-path:inset(50% 0 50% 0);transition:clip-path 1.05s var(--ease) .2s}
+.intro.done{display:none}
+body.intro-on{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.intro{display:none}}
+@media(max-width:620px){
+  .intro-mark{width:50px;margin-bottom:24px}
+  .intro-word{letter-spacing:.34em;text-indent:.34em}
+  .intro-skip{right:50%;transform:translateX(50%);bottom:34px}
+}
+</style>
+
+<script>
+(function(){
+  var el = document.getElementById('intro');
+  if (!el) return;
+
+  var cc = mxCountry(), name = mxCountryName(cc), txt = mxGreeting();
+  if (cc === 'BD')      txt += ' \u2014 \u09B8\u09CD\u09AC\u09BE\u0997\u09A4\u09AE';
+  else if (name)        txt += ' \u2014 ' + name;
+  document.getElementById('introHelloText').textContent = txt;
+  if (cc) document.getElementById('introFlag').setAttribute('data-iso', cc);
+
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seen = false; try { seen = sessionStorage.getItem('mx-intro') === '1'; } catch(e){}
+  if (reduce || seen) { el.remove(); return; }
+  try { sessionStorage.setItem('mx-intro','1'); } catch(e){}
+
+  document.body.classList.add('intro-on');
+  var paint = setInterval(function(){ if (window.__paintFlags) { window.__paintFlags(el); clearInterval(paint); } }, 60);
+  setTimeout(function(){ clearInterval(paint); }, 2400);
+
+  var closed = false;
+  function close(){
+    if (closed) return; closed = true;
+    clearInterval(paint);
+    el.classList.add('go');
+    document.body.classList.remove('intro-on');
+    setTimeout(function(){ el.classList.add('done'); el.remove(); }, 1150);
+  }
+  var t = setTimeout(close, 2900);
+  setTimeout(function(){ if (!closed) { clearTimeout(t); close(); } }, 7000);   /* failsafe */
+  document.getElementById('introSkip').addEventListener('click', function(){ clearTimeout(t); close(); });
+  ['pointerdown','keydown','wheel','touchstart'].forEach(function(ev){
+    addEventListener(ev, function(){ clearTimeout(t); close(); }, { once:true, passive:true });
+  });
+})();
+</script>
+
+
 <style>
 /* Shared language */
 .eyebrow{display:inline-flex;align-items:center;gap:11px;font-size:.73rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--navy);margin:0 0 20px}
@@ -234,9 +364,9 @@ function mxHeroChip(){
 .go{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;font-weight:700;color:var(--navy);margin-top:18px}
 .go svg{transition:transform .22s cubic-bezier(.2,.7,.3,1)}
 .grid{display:grid;gap:22px}
-.pill{display:inline-flex;align-items:center;border-radius:999px;padding:5px 12px;font-size:.71rem;font-weight:700;letter-spacing:.01em;background:var(--sky-wash);color:var(--navy)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-size:.71rem;font-weight:700;letter-spacing:.01em;background:var(--sky-wash);color:var(--navy)}
 .pill.grey{background:var(--grey);color:var(--ink-mute)}
-.pill.orange{background:var(--orange-wash);color:var(--orange-deep)}
+.pill.orange{background:var(--orange-wash);color:var(--orange-ink)}
 .pill.glass{background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(6px)}
 .cap{margin:22px 0 0;font-size:.79rem;color:var(--ink-mute)}
 /* soft mesh glow for light bands */
@@ -612,7 +742,10 @@ select:focus,input:focus,textarea:focus{outline:none;background:#fff;border-colo
 <style>
 /* 8. Testimonials — swipeable cards with an oversized quote mark */
 .tst{background:linear-gradient(180deg,#fff 0%,var(--grey) 100%);border-top:1px solid var(--line)}
-.rail-x{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:none}
+.rail-x{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:none;
+  --fade-l:0px;--fade-r:64px;
+  mask-image:linear-gradient(90deg,transparent 0,#000 var(--fade-l),#000 calc(100% - var(--fade-r)),transparent 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fade-l),#000 calc(100% - var(--fade-r)),transparent 100%)}
 .rail-x::-webkit-scrollbar{display:none}
 .rail-x>*{scroll-snap-align:start;flex:0 0 clamp(270px,27%,330px);min-width:0}
 .tcard{position:relative;display:flex;flex-direction:column;padding:30px 26px 26px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-1);overflow:hidden}
@@ -620,7 +753,7 @@ select:focus,input:focus,textarea:focus{outline:none;background:#fff;border-colo
 .who{display:flex;align-items:center;gap:14px}
 .av{width:50px;height:50px;flex:none;border-radius:50%;background:linear-gradient(140deg,var(--navy),var(--sky));color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:.9rem}
 .who p{margin:0;font-size:.95rem;font-weight:700}
-.who span{display:block;font-size:.79rem;color:var(--ink-mute);margin-top:2px}
+.who span:not(.av){display:block;font-size:.79rem;color:var(--ink-mute);margin-top:2px}
 .stars{display:flex;gap:3px;margin:18px 0 0}
 .tcard .q{margin:12px 0 0;font-size:.93rem;line-height:1.64;color:var(--ink-soft);flex:1;position:relative;z-index:2}
 .tcard .tag{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:7px}
@@ -652,11 +785,11 @@ select:focus,input:focus,textarea:focus{outline:none;background:#fff;border-colo
 /* 9 + 10 + 11. Press, events and news — image-led cards */
 .mcard,.ncard{display:block;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;box-shadow:var(--sh-1);transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s,border-color .3s}
 .mcard:hover,.ncard:hover{transform:translateY(-6px);box-shadow:var(--sh-3);border-color:transparent}
-.thumb{position:relative;aspect-ratio:16/9;overflow:hidden}
-.thumb img{width:100%;height:100%!important;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.3,1)}
+.thumb{display:block;position:relative;aspect-ratio:16/9;overflow:hidden}
+.thumb img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.3,1)}
 .mcard:hover .thumb img,.ncard:hover .thumb img{transform:scale(1.07)}
 .thumb .tag{position:absolute;top:14px;left:14px;z-index:2}
-.mbody,.nbody{padding:22px}
+.mbody,.nbody{display:block;padding:22px}
 .mbody .outlet{margin:0;font-size:.73rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
 .mbody h3,.nbody h3{margin:8px 0 0;font-size:1.03rem;font-weight:600;line-height:1.4;letter-spacing:-.012em}
 .mbody p,.nbody p{margin:10px 0 0;font-size:.88rem;line-height:1.6;color:var(--ink-soft)}
@@ -1142,5 +1275,26 @@ if(reduced){
 
 <script type="module" src="app.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>
+/* The rail's edge fade only belongs on a side that still has cards past it. */
+(function(){
+  function sync(r){
+    var max = r.scrollWidth - r.clientWidth;
+    r.style.setProperty('--fade-l', r.scrollLeft > 4 ? '64px' : '0px');
+    r.style.setProperty('--fade-r', r.scrollLeft < max - 4 ? '64px' : '0px');
+  }
+  function wire(){
+    document.querySelectorAll('.rail-x').forEach(function(r){
+      if (r.dataset.railFade) return; r.dataset.railFade = '1';
+      sync(r);
+      r.addEventListener('scroll', function(){ sync(r); }, { passive:true });
+      addEventListener('resize', function(){ sync(r); }, { passive:true });
+      new MutationObserver(function(){ sync(r); }).observe(r, { childList:true });
+    });
+  }
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', wire); else wire();
+  setTimeout(wire, 600);
+})();
+</script>
 </body>
 </html>
