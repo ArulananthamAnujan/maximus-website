@@ -1060,7 +1060,7 @@ const vMedia = () => pageHero({
 /* ── 11. About ───────────────────────────────────────────────────────── */
 const vAbout = () => pageHero({
   eyebrow: "About us", title: "About Maximus Education & Migration",
-  lede: "Maximus Education & Migration places Bangladeshi students into universities across seven destinations, with a registered migration agent on Australian matters and accreditations that can be checked.",
+  lede: "Maximus Education & Migration places Bangladeshi students into universities across thirteen destinations, with a registered migration agent on Australian matters and accreditations that can be checked.",
   img: "team", crumbs: [{ label: "About" }],
   stats: [["2014","Founded"],["3,100","Visa successes"],["4","Offices"],["5","Accreditations"]]
 }) + `
