@@ -281,3 +281,41 @@ a.card{text-decoration:none;display:block;color:inherit}
 .evfilter select{border:1px solid var(--line);border-radius:999px;padding:10px 18px;font:inherit;font-size:.9rem;background:#fff;box-shadow:var(--sh-1)}
 .evfilter select:focus{outline:none;border-color:var(--sky)}
 .flagline{font-size:2rem;line-height:1;margin:0 0 14px;filter:drop-shadow(0 6px 14px rgba(12,44,71,.22))}
+
+/* ── Phone: nothing may push the page sideways ───────────────────────── */
+/* Grid and flex children default to min-width:auto, so a wide <pre> or a long
+   email address stretches its column instead of scrolling or wrapping. */
+.g2>*,.g3>*,.g4>*,.split>*,.finder>*,.prow>*,.formband>*,.csearch>*{min-width:0}
+.spec{max-width:100%;overflow-x:auto}
+.tbl td,.tbl th,.mini li,.mini span,.card p{overflow-wrap:anywhere}
+.tbl a[href^="mailto:"],.tbl a[href^="tel:"]{overflow-wrap:anywhere}
+@media(max-width:620px){
+  .logostrip li{padding:14px 18px;font-size:.9rem}
+  .hstats div{padding-right:16px}
+}
+
+/* ── Filter controls: drawn by us, so they look the same in every browser ── */
+.filters input[type=checkbox]{appearance:none;-webkit-appearance:none;width:19px;height:19px;flex:none;
+  border:1.5px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;position:relative;
+  transition:background .16s,border-color .16s}
+.filters input[type=checkbox]:hover{border-color:var(--sky)}
+.filters input[type=checkbox]:checked{background:var(--navy);border-color:var(--navy)}
+.filters input[type=checkbox]:checked::after{content:"";position:absolute;left:6px;top:2.5px;width:5px;height:10px;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.filters label:hover{color:var(--navy)}
+
+/* On a phone the filters collapse so results are the first thing you see */
+.fwrap>summary{display:none}
+@media(max-width:979px){
+  .fwrap>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;
+    list-style:none;font-family:var(--display);font-weight:600;font-size:.98rem;color:var(--navy);
+    padding:4px 2px}
+  .fwrap>summary::-webkit-details-marker{display:none}
+  .fwrap>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--navy);
+    border-bottom:2px solid var(--navy);transform:rotate(45deg);margin-right:4px;transition:transform .22s}
+  .fwrap[open]>summary::after{transform:rotate(-135deg)}
+  .fwrap-x{margin-left:auto;font-family:var(--body);font-size:.72rem;font-weight:700;color:var(--orange-deep);
+    background:var(--orange-wash);border-radius:999px;padding:3px 10px}
+  .fwrap-x:empty{display:none}
+  .fwrap[open]>summary{margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:12px}
+}

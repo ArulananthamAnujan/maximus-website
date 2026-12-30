@@ -729,6 +729,8 @@ const vFinder = () => pageHero({
 <section class="sec"><div class="wrap">
   <div class="finder">
     <aside class="filters">
+     <details class="fwrap" open>
+      <summary><span>Filters</span><span class="fwrap-x" id="f-badge"></span></summary>
       <h4>Search</h4>
       <input type="search" id="f-q" placeholder="Course or subject" aria-label="Search courses">
       <h4>Destination</h4>
@@ -764,6 +766,7 @@ const vFinder = () => pageHero({
         <p>${COURSES.filter(c => c.scholarship).length} of these courses have a scholarship attached, and most destinations run awards you can apply for separately.</p>
         <a class="go" href="#scholarships">See all scholarships ${CARET}</a>
       </div>
+     </details>
     </aside>
     <div>
       <div class="fbar">
@@ -819,12 +822,22 @@ const wireFinder = () => {
     if (pendingFinder.subject) document.querySelectorAll('input[name=subject]').forEach(i => { if (i.value === pendingFinder.subject) i.checked = true; });
     pendingFinder = null;
   }
-  document.querySelector(".finder").addEventListener("input", run);
+  const wrap = document.querySelector(".fwrap");
+  if (wrap && innerWidth < 980) wrap.open = false;
+  const badge = () => {
+    const n = document.querySelectorAll(".filters input[type=checkbox]:checked").length
+      + [...document.querySelectorAll(".filters select")].filter(s => s.value && s.value !== "any" && s.value !== "rel").length
+      + (q.value.trim() ? 1 : 0);
+    const el = $("f-badge"); if (el) el.textContent = n ? `${n} on` : "";
+  };
+
+  document.querySelector(".finder").addEventListener("input", () => { run(); badge(); });
+  badge();
   $("f-reset").addEventListener("click", () => {
     q.value = ""; $("f-country").value = ""; $("f-intake").value = ""; $("f-fee").value = "any";
     $("f-eng").value = ""; $("f-sort").value = "rel";
     document.querySelectorAll(".filters input[type=checkbox]").forEach(i => i.checked = false);
-    run();
+    run(); badge();
   });
   run();
 };
