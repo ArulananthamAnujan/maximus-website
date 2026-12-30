@@ -319,3 +319,17 @@ a.card{text-decoration:none;display:block;color:inherit}
   .fwrap-x:empty{display:none}
   .fwrap[open]>summary{margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:12px}
 }
+
+/* ── Flags (flags.js) ────────────────────────────────────────────────── */
+/* Inline, next to a country name */
+.mxflag{display:inline-block;width:1.15em;height:.78em;vertical-align:-.06em;border-radius:2px;overflow:hidden;
+  flex:none;box-shadow:0 0 0 1px rgba(12,44,71,.12);background:var(--grey)}
+.mxflag .flag-svg{display:block;width:100%;height:100%}
+.mxflag.mxflag-lg{width:2.6rem;height:1.74rem;border-radius:4px;box-shadow:0 6px 16px -6px rgba(12,44,71,.45)}
+.flag-code{font:700 .62em/1 var(--display);display:grid;place-items:center;color:var(--navy);background:#fff}
+/* Round badge on a destination card, and the big one on a page hero */
+.dcard .flag .flag-svg,.phero .flagbig .flag-svg{width:100%;height:100%;object-fit:cover}
+.phero .flagbig{display:block;width:62px;height:42px;border-radius:5px;overflow:hidden;margin-bottom:18px;
+  box-shadow:0 10px 26px -8px rgba(0,0,0,.6);background:none}
+.jump .mxflag,.drop-menu .mxflag,.sheet .mxflag{width:1.3em;height:.88em}
+.tbl th .mxflag,.mini b .mxflag{margin-right:5px}

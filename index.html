@@ -56,6 +56,87 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;op
 </head>
 <body>
 
+<!-- ── Opening ────────────────────────────────────────────────────────────
+     Shown once per visit, skipped entirely for anyone who prefers reduced
+     motion, dismissed on any tap or key, and removed by a failsafe timer so
+     it can never trap the page. The content below is in the DOM the whole
+     time, so search engines and screen readers are unaffected. -->
+<div id="intro" class="intro" aria-hidden="true">
+  <div class="intro-bg"></div>
+  <div class="intro-in">
+    <svg class="intro-mark" viewBox="0 0 56.4 40.1" aria-hidden="true"><path d="M13,24.248H3.414a3.4,3.4,0,0,1-2.73-5.436L12.289,3.23A8.025,8.025,0,0,1,18.724,0h7.8a3.016,3.016,0,0,1,2.433,4.8L15.7,22.88A3.344,3.344,0,0,1,13,24.247Z" transform="translate(-0.004)" fill="#145a8c"/><path d="M164.138,23.786,149.482,4.177A2.613,2.613,0,0,1,151.575,0h8.157a8.735,8.735,0,0,1,7.023,3.542L171.6,10.1a3.346,3.346,0,0,1-.037,4.026l-7.424,9.662Z" transform="translate(-131.669)" fill="#309ad4"/><path d="M143.133,139.69,157.789,159.3a2.613,2.613,0,0,1-2.093,4.177h-8.157a8.735,8.735,0,0,1-7.023-3.542l-4.843-6.554a3.346,3.346,0,0,1,.037-4.026l7.424-9.662Z" transform="translate(-119.347 -123.476)" fill="#cb5d28"/><path d="M246.728,135.7h9.587a3.4,3.4,0,0,1,2.73,5.436l-11.605,15.581a8.025,8.025,0,0,1-6.435,3.23h-7.8a3.016,3.016,0,0,1-2.433-4.8l13.256-18.081a3.344,3.344,0,0,1,2.7-1.367Z" transform="translate(-203.47 -119.95)" fill="#e48e24"/></svg>
+    <p class="intro-word">MAXIMUS</p>
+    <p class="intro-sub">Education &amp; Migration</p>
+    <h2 class="intro-line">
+      <span>Experience</span> <span>Your</span> <span>Global</span> <span>Dream</span>
+    </h2>
+    <div class="intro-bar"><i></i></div>
+  </div>
+</div>
+<style>
+.intro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;
+  --ease:cubic-bezier(.22,1,.36,1)}
+.intro-bg{position:absolute;inset:0;background:
+  radial-gradient(900px 620px at 72% 16%,rgba(43,154,211,.34),transparent 68%),
+  radial-gradient(760px 520px at 12% 92%,rgba(230,138,36,.30),transparent 66%),
+  linear-gradient(150deg,#0C2C47 0%,#071C2E 100%)}
+.intro-in{position:relative;text-align:center;padding:0 24px}
+.intro-mark{width:96px;height:auto;display:block;margin:0 auto 26px;
+  opacity:0;transform:scale(.72) translateY(14px);
+  animation:introMark .9s var(--ease) .05s forwards;
+  filter:drop-shadow(0 16px 36px rgba(0,0,0,.5))}
+.intro-word{margin:0;font-family:var(--display);font-weight:700;color:#fff;
+  font-size:clamp(1.9rem,5.4vw,3rem);letter-spacing:.42em;text-indent:.42em;line-height:1;
+  opacity:0;animation:introUp .8s var(--ease) .34s forwards}
+.intro-sub{margin:12px 0 0;font-size:.72rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;
+  color:rgba(255,255,255,.52);opacity:0;animation:introUp .8s var(--ease) .46s forwards}
+.intro-line{margin:30px 0 0;font-family:var(--display);font-weight:500;color:#fff;
+  font-size:clamp(1rem,2.5vw,1.45rem);letter-spacing:-.012em}
+.intro-line span{display:inline-block;opacity:0;transform:translateY(16px);
+  animation:introUp .72s var(--ease) forwards}
+.intro-line span:nth-child(1){animation-delay:.60s}
+.intro-line span:nth-child(2){animation-delay:.70s}
+.intro-line span:nth-child(3){animation-delay:.80s}
+.intro-line span:nth-child(4){animation-delay:.90s}
+.intro-bar{width:168px;height:2px;margin:34px auto 0;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}
+.intro-bar i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--sky),var(--orange));
+  animation:introBar 1.5s cubic-bezier(.4,0,.2,1) .18s forwards}
+@keyframes introMark{to{opacity:1;transform:none}}
+@keyframes introUp{to{opacity:1;transform:none}}
+@keyframes introBar{to{transform:scaleX(1)}}
+/* the curtain lifts, rather than simply fading, so the hero arrives */
+.intro.go .intro-in{opacity:0;transform:translateY(-22px);transition:opacity .5s ease,transform .7s var(--ease)}
+.intro.go .intro-bg{clip-path:inset(0 0 100% 0);transition:clip-path .85s var(--ease) .12s}
+.intro.done{display:none}
+body.intro-on{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.intro{display:none}}
+</style>
+<script>
+/* Runs before anything else so the page never flashes unstyled. */
+(function(){
+  var el=document.getElementById('intro');
+  if(!el) return;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seen=false; try{seen=sessionStorage.getItem('mx-intro')==='1';}catch(e){}
+  if(reduce||seen){el.remove();return;}
+  try{sessionStorage.setItem('mx-intro','1');}catch(e){}
+  document.body.classList.add('intro-on');
+  var closed=false;
+  function close(){
+    if(closed) return; closed=true;
+    el.classList.add('go');
+    document.body.classList.remove('intro-on');
+    setTimeout(function(){el.classList.add('done');el.remove();},950);
+  }
+  var t=setTimeout(close,2050);                 /* normal exit */
+  setTimeout(function(){ if(!closed){clearTimeout(t);close();} },5000);  /* failsafe */
+  ['pointerdown','keydown','wheel','touchstart'].forEach(function(ev){
+    addEventListener(ev,function(){clearTimeout(t);close();},{once:true,passive:true});
+  });
+})();
+</script>
+
 <style>
 /* Shared language */
 .eyebrow{display:inline-flex;align-items:center;gap:11px;font-size:.73rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--navy);margin:0 0 20px}
@@ -142,13 +223,13 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;op
           <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="drop-menu" role="menu">
-          <a href="#study-in-canada"><span>🇨🇦</span>Canada</a>
-          <a href="#study-in-south-korea"><span>🇰🇷</span>South Korea</a>
-          <a href="#study-in-europe"><span>🇪🇺</span>Study in Europe</a>
-          <a href="#study-in-australia"><span>🇦🇺</span>Australia</a>
-          <a href="#study-in-malaysia"><span>🇲🇾</span>Malaysia</a>
-          <a href="#study-in-new-zealand"><span>🇳🇿</span>New Zealand</a>
-          <a href="#study-in-uk"><span>🇬🇧</span>UK</a>
+          <a href="#study-in-canada"><span class="mxflag" data-iso="CA"></span>Canada</a>
+          <a href="#study-in-south-korea"><span class="mxflag" data-iso="KR"></span>South Korea</a>
+          <a href="#study-in-europe"><span class="mxflag" data-iso="EU"></span>Study in Europe</a>
+          <a href="#study-in-australia"><span class="mxflag" data-iso="AU"></span>Australia</a>
+          <a href="#study-in-malaysia"><span class="mxflag" data-iso="MY"></span>Malaysia</a>
+          <a href="#study-in-new-zealand"><span class="mxflag" data-iso="NZ"></span>New Zealand</a>
+          <a href="#study-in-uk"><span class="mxflag" data-iso="GB"></span>UK</a>
           <a href="#study-abroad" class="all">All destinations</a>
         </div>
       </div>
@@ -314,8 +395,8 @@ select:focus,input:focus,textarea:focus{outline:none;background:#fff;border-colo
 .dcard img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.3,1)}
 .dcard:hover img{transform:scale(1.09)}
 .dcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,28,46,.12) 0%,rgba(7,28,46,.52) 52%,rgba(7,28,46,.9) 100%)}
-.dcard .inner{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:26px}
-.dcard .flag{position:absolute;top:22px;left:22px;z-index:3;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;font-size:1.4rem;line-height:1;box-shadow:0 8px 20px -8px rgba(0,0,0,.7)}
+.dcard .inner{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:26px;padding-top:84px}
+.dcard .flag{position:absolute;top:22px;left:22px;z-index:3;width:46px;height:46px;border-radius:50%;overflow:hidden;background:#fff;display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(0,0,0,.7),0 0 0 2px rgba(255,255,255,.9)}
 .dcard h3{font-size:1.3rem;font-weight:600;letter-spacing:-.022em}
 .dcard p{margin:9px 0 0;font-size:.89rem;line-height:1.55;color:rgba(255,255,255,.8);max-width:30rem}
 .dcard .more{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:.84rem;font-weight:700}
@@ -324,7 +405,8 @@ select:focus,input:focus,textarea:focus{outline:none;background:#fff;border-colo
 .dcard.feature{grid-column:span 2;grid-row:span 2;min-height:430px}
 .dcard.feature h3{font-size:1.9rem}
 .dcard.feature p{font-size:.97rem}
-.dcard.std{min-height:205px}
+.dcard.std{min-height:216px}
+.dcard.std::after{background:linear-gradient(180deg,rgba(7,28,46,.34) 0%,rgba(7,28,46,.68) 46%,rgba(7,28,46,.94) 100%)}
 /* the last two widen so the bottom row fills the grid */
 .dcard.std:nth-last-child(-n+2){grid-column:span 2;min-height:230px}
 .dcard.std:nth-last-child(-n+2) h3{font-size:1.3rem}
@@ -332,7 +414,7 @@ select:focus,input:focus,textarea:focus{outline:none;background:#fff;border-colo
 .dcard.std h3{font-size:1.08rem}
 .dcard.std p{font-size:.83rem;margin-top:6px}
 @media(max-width:1000px){.bento{grid-template-columns:1fr 1fr}.dcard.feature{grid-column:span 2;grid-row:auto;min-height:320px}.dcard.std:nth-last-child(-n+2){grid-column:span 1}}
-@media(max-width:560px){.bento{grid-template-columns:1fr}.dcard.feature,.dcard.std:nth-last-child(-n+2){grid-column:span 1}}
+@media(max-width:560px){.bento{grid-template-columns:1fr}.dcard .inner{padding-top:76px}.dcard.feature,.dcard.std:nth-last-child(-n+2){grid-column:span 1}}
 </style>
 
 <section class="sec dest-wrap" id="destinations">
@@ -784,23 +866,23 @@ select:focus,input:focus,textarea:focus{outline:none;background:#fff;border-colo
     <div class="grab"></div>
     <h2>Where do you want to study?</h2>
     <ul class="opts">
-      <li><a href="#study-in-canada">🇨🇦 Canada</a></li><li><a href="#study-in-south-korea">🇰🇷 South Korea</a></li>
-      <li><a href="#study-in-europe">🇪🇺 Europe</a></li><li><a href="#study-in-australia">🇦🇺 Australia</a></li>
-      <li><a href="#study-in-malaysia">🇲🇾 Malaysia</a></li><li><a href="#study-in-new-zealand">🇳🇿 New Zealand</a></li>
-      <li><a href="#study-in-uk">🇬🇧 UK</a></li><li><a href="#find-a-course">📚 Course Finder</a></li>
+      <li><a href="#study-in-canada"><span class="mxflag" data-iso="CA"></span> Canada</a></li><li><a href="#study-in-south-korea"><span class="mxflag" data-iso="KR"></span> South Korea</a></li>
+      <li><a href="#study-in-europe"><span class="mxflag" data-iso="EU"></span> Europe</a></li><li><a href="#study-in-australia"><span class="mxflag" data-iso="AU"></span> Australia</a></li>
+      <li><a href="#study-in-malaysia"><span class="mxflag" data-iso="MY"></span> Malaysia</a></li><li><a href="#study-in-new-zealand"><span class="mxflag" data-iso="NZ"></span> New Zealand</a></li>
+      <li><a href="#study-in-uk"><span class="mxflag" data-iso="GB"></span> UK</a></li><li><a href="#find-a-course">📚 Course Finder</a></li>
     </ul>
   </div>
 </div>
 
 <script>
 const DESTS=[
- {n:"Canada",f:"🇨🇦",img:"team",feat:1,h:"study-in-canada",b:"Work 24 hours a week while you study, stay up to three years after you graduate, and use that experience to apply for permanent residence."},
- {n:"South Korea",h:"study-in-south-korea",f:"🇰🇷",img:"people1",b:"Low tuition, heavy government scholarships, and a tech industry that hires graduates."},
- {n:"Australia",h:"study-in-australia",f:"🇦🇺",img:"australia",b:"Unlimited work rights in breaks and strong graduate visas."},
- {n:"Malaysia",h:"study-in-malaysia",f:"🇲🇾",img:"malaysia",b:"British and Australian degrees at a fraction of the cost."},
- {n:"New Zealand",h:"study-in-new-zealand",f:"🇳🇿",img:"people2",b:"Small classes and a three-year post-study work visa."},
- {n:"UK",h:"study-in-uk",f:"🇬🇧",img:"uk",b:"One-year master's degrees and two years of post-study work."},
- {n:"Study in Europe",h:"study-in-europe",f:"🇪🇺",img:"people4",b:"Seven countries, low or no tuition, Schengen travel."}];
+ {n:"Canada",iso:"CA",h:"study-in-canada",img:"team",feat:1,b:"Work 24 hours a week while you study, stay up to three years after you graduate, and use that experience to apply for permanent residence."},
+ {n:"South Korea",iso:"KR",h:"study-in-south-korea",img:"people1",b:"Low tuition, heavy government scholarships, and a tech industry that hires graduates."},
+ {n:"Australia",iso:"AU",h:"study-in-australia",img:"australia",b:"Unlimited work rights in breaks and strong graduate visas."},
+ {n:"Malaysia",iso:"MY",h:"study-in-malaysia",img:"malaysia",b:"British and Australian degrees at a fraction of the cost."},
+ {n:"New Zealand",iso:"NZ",h:"study-in-new-zealand",img:"people2",b:"Small classes and a three-year post-study work visa."},
+ {n:"UK",iso:"GB",h:"study-in-uk",img:"uk",b:"One-year master's degrees and two years of post-study work."},
+ {n:"Study in Europe",iso:"EU",h:"study-in-europe",img:"people4",b:"Seven countries, low or no tuition, Schengen travel."}];
 
 const SERVICES=[
  ["Student Counseling","A free session where we look at your results and tell you what is realistic — including when it is not."],
@@ -825,11 +907,11 @@ const COURSES=[
  {name:"MSc Software Engineering",uni:"Aalto University",ab:"AU",city:"Espoo",c:"Finland",lvl:"Master's",subj:"Computer Science and IT",intake:"August",entry:"Bachelor in CS or Engineering",eng:"IELTS 6.5",fee:"EUR 15,000 / year",sch:1}];
 
 const STORIES=[
- {n:"Rashika Caldera",u:"The University of Auckland",c:"🇳🇿 New Zealand",t:"Student visa",q:"Visas granted for Rashika and her family, from the first consultation through to the grant letter."},
- {n:"Faisal Murshed",u:"RMIT University",c:"🇦🇺 Australia",t:"Student visa",q:"Admission and student visa for RMIT, handled end to end."},
- {n:"Fazilatun Nesa Fizma",u:"University of Tasmania",c:"🇦🇺 Australia",t:"Visa in 2 months",q:"Application to visa approval completed inside two months."},
- {n:"Tamim Nur Rahman",u:"Central Queensland University",c:"🇦🇺 Australia",t:"Master of IT",q:"A complex case: admission to a Master of IT and a student visa granted."},
- {n:"Alim Gharami",u:"Ravensbourne University",c:"🇬🇧 UK",t:"UK student visa",q:"Supported from the first consultation through to the UK student visa."}];
+ {n:"Rashika Caldera",u:"The University of Auckland",iso:"NZ",c:"New Zealand",t:"Student visa",q:"Visas granted for Rashika and her family, from the first consultation through to the grant letter."},
+ {n:"Faisal Murshed",u:"RMIT University",iso:"AU",c:"Australia",t:"Student visa",q:"Admission and student visa for RMIT, handled end to end."},
+ {n:"Fazilatun Nesa Fizma",u:"University of Tasmania",iso:"AU",c:"Australia",t:"Visa in 2 months",q:"Application to visa approval completed inside two months."},
+ {n:"Tamim Nur Rahman",u:"Central Queensland University",iso:"AU",c:"Australia",t:"Master of IT",q:"A complex case: admission to a Master of IT and a student visa granted."},
+ {n:"Alim Gharami",u:"Ravensbourne University",iso:"GB",c:"UK",t:"UK student visa",q:"Supported from the first consultation through to the UK student visa."}];
 
 const MEDIA=[
  ["TV","2 Oct 2026","Outlet name","Replace with the real headline of the coverage","One or two lines on what the segment covered, linking to the original broadcast.","office3"],
@@ -851,10 +933,11 @@ const AR='<svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
 const STAR='<svg width="14" height="14" viewBox="0 0 16 16" fill="#E68A24" aria-hidden="true"><path d="m8 1.6 1.9 4 4.3.6-3.1 3 .7 4.3L8 11.5l-3.8 2 .7-4.3-3.1-3 4.3-.6L8 1.6Z"/></svg>';
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 
+window.__paintFlags?.();
 document.getElementById('bento').innerHTML=DESTS.map(d=>`
  <a class="dcard ${d.feat?'feature':'std'}" href="#${d.h}">
    <img src="img/${d.img}.jpg" alt="Studying in ${esc(d.n)}" loading="lazy">
-   <span class="flag" aria-hidden="true">${d.f}</span>
+   <span class="flag" data-iso="${d.iso}"></span>
    <span class="inner"><h3>${esc(d.n)}</h3><p>${esc(d.b)}</p>
      <span class="more">Explore ${AR}</span></span>
  </a>`).join('');
@@ -885,9 +968,10 @@ document.getElementById('tstRail').innerHTML=STORIES.map(s=>`
      <div><p>${esc(s.n)}</p><span>${esc(s.u)}</span></div></div>
    <div class="stars" aria-label="5 out of 5">${STAR.repeat(5)}</div>
    <p class="q">${esc(s.q)}</p>
-   <div class="tag"><span class="pill grey">${s.c}</span><span class="pill">${esc(s.t)}</span></div>
+   <div class="tag"><span class="pill grey"><span class="mxflag" data-iso="${s.iso}"></span> ${esc(s.c)}</span><span class="pill">${esc(s.t)}</span></div>
  </article>`).join('');
 
+window.__paintFlags?.();
 document.getElementById('mediaGrid').innerHTML=MEDIA.map(m=>`
  <a class="mcard" href="#home-media">
    <span class="thumb"><img src="img/${m[5]}.jpg" alt="${esc(m[3])}" loading="lazy"><span class="pill glass tag">${esc(m[0])}</span></span>

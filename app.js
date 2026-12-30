@@ -2,6 +2,7 @@
    Flat hash routes (#study-in-canada, #find-a-course, #office-banani-dhaka).
    The home page stays in the document; every other page is rendered here. */
 import { brand, COUNTRIES, COURSES, LEVELS, SUBJECTS } from "./data.js";
+import { flag as flagSvg, isoFromEmoji } from "./flags.js";
 import { offices, posts, services, events, upcomingEvents, pastEvents,
          successStories, mediaItems, pressReleases, authors,
          flagshipScholarships, siteFaqs } from "./content.js";
@@ -26,6 +27,17 @@ const psShort = c => {
   }
   return /no general|no automatic/i.test(v) ? "Employer sponsor" : "See guide";
 };
+
+/* Flags are drawn, not emoji — see flags.js. A placeholder is emitted during
+   render and filled in afterwards, so one function owns every flag on the site. */
+const fl = (emoji, cls = "") => `<span class="mxflag ${cls}" data-iso="${isoFromEmoji(emoji)}"></span>`;
+const flIso = (iso, cls = "") => `<span class="mxflag ${cls}" data-iso="${iso}"></span>`;
+function paintFlags(scope) {
+  (scope || document).querySelectorAll("[data-iso]:empty").forEach(el => {
+    el.innerHTML = flagSvg(el.dataset.iso, "flag-svg");
+  });
+}
+window.__paintFlags = paintFlags;   // the home page's own script uses this too
 
 const CARET = '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ARROW = '<svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -56,7 +68,7 @@ const pageHero = ({ eyebrow, title, lede, img, flag, crumbs = [], stats = [], ac
   <img class="bg" src="${photo(img)}" alt="" aria-hidden="true">
   <div class="wrap">
     ${crumb(crumbs)}
-    ${flag ? `<span class="flagbig" aria-hidden="true">${flag}</span>` : ""}
+    ${flag ? `<span class="flagbig mxflag" data-iso="${isoFromEmoji(flag)}"></span>` : ""}
     ${eyebrow ? `<p class="eyebrow light">${esc(eyebrow)}</p>` : ""}
     <h1>${esc(title)}</h1>
     ${lede ? `<p class="lede">${esc(lede)}</p>` : ""}
@@ -125,7 +137,7 @@ const destCard = (c, i) => `
 <a class="card photo reveal" href="#${c.slug}">
   <img src="${photo(c.img, i)}" alt="${esc(c.name)}" loading="lazy">
   <div class="pad">
-    <p class="pill orange" style="margin-bottom:11px">${c.flag} ${esc(c.name)}</p>
+    <p class="pill orange" style="margin-bottom:11px">${fl(c.flag)} ${esc(c.name)}</p>
     <h3>Study in ${esc(c.name)}</h3>
     <p>${esc(c.blurb)}</p>
     <span class="go">Read the full guide ${CARET}</span>
@@ -139,7 +151,7 @@ const compareBand = () => `
     <div style="overflow:auto"><table class="tbl reveal">
       <tr><th style="width:22%">Destination</th><th style="width:26%;background:none;color:var(--ink);font-family:var(--display)">Work while studying</th><th style="width:26%;background:none;color:var(--ink);font-family:var(--display)">After you graduate</th><th style="background:none;color:var(--ink);font-family:var(--display)">Tuition guide</th></tr>
       ${COUNTRIES.map(c => `<tr>
-        <th><a href="#${c.slug}" style="text-decoration:none">${c.flag} ${esc(c.name)}</a></th>
+        <th><a href="#${c.slug}" style="text-decoration:none">${fl(c.flag)} ${esc(c.name)}</a></th>
         <td>${esc(c.ptWork.value)}</td>
         <td>${esc(c.psWork.value)}</td>
         <td>${esc(c.costs[Math.min(1, c.costs.length - 1)][1])}</td>
@@ -522,7 +534,7 @@ const vEurope = () => {
     /* 1. Hero — H1 exactly as plan p.9 */
     eyebrow: "Regional guide",
     title: "Study in Europe: Low Tuition, Schengen Access, Work Rights",
-    flag: "🇪🇺",
+    flag: "\u{1F1EA}\u{1F1FA}",
     lede: "Seven destinations, one application season, and tuition that ranges from nothing at all to a fraction of what the UK charges. This page compares them so you can shortlist before you commit.",
     img: "office3", crumbs: [{ label: "Study Abroad", href: "#study-abroad" }, { label: "Study in Europe" }],
     stats: [["7", "Destinations"], ["€0", "Tuition in Germany"], ["€400", "Living, from, per month"], ["Schengen", "Travel access"]]
@@ -535,7 +547,7 @@ const vEurope = () => {
   + `<div class="jump"><div class="wrap">
       <span class="jump-label">Jump to a country</span>
       <ul>
-        ${eu.map(c => `<li><a href="#eu-${c.slug}" data-jump>${c.flag} ${esc(c.name)}</a></li>`).join("")}
+        ${eu.map(c => `<li><a href="#eu-${c.slug}" data-jump>${fl(c.flag)} ${esc(c.name)}</a></li>`).join("")}
         <li><a href="#eu-compare" data-jump>Compare all</a></li>
         <li><a href="#eu-faq" data-jump>FAQs</a></li>
       </ul>
@@ -564,7 +576,7 @@ const vEurope = () => {
           const m = c.costs.find(r => /Master/i.test(r[0])) || c.costs[c.costs.length - 1];
           const range = b[1] === m[1] ? b[1] : b[1].replace(/ per year.*/, "") + " – " + m[1].replace(/^[A-Z]{3} /, "").replace(/ per year.*/, "");
           return `<tr>
-            <th><a href="#${c.slug}" style="text-decoration:none">${c.flag} ${esc(c.name)}</a></th>
+            <th><a href="#${c.slug}" style="text-decoration:none">${fl(c.flag)} ${esc(c.name)}</a></th>
             <td>${esc(range)}</td>
             <td>${esc(clip(c.living.value))}</td>
             <td>${esc(c.english.split(/[.,]/)[0])}${c.noIelts ? `<span class="src">no-IELTS route available</span>` : ""}</td>
@@ -591,7 +603,7 @@ const vEurope = () => {
     <span class="wm" aria-hidden="true">${String(i + 3).padStart(2, "0")}</span>
     <div class="prow${i % 2 ? " flip" : ""} reveal">
       <div>
-        <p class="flagline" aria-hidden="true">${c.flag}</p>
+        <p class="flagline">${fl(c.flag, "mxflag-lg")}</p>
         <h2 class="h2" style="font-size:clamp(1.8rem,3vw,2.5rem)">Study in ${esc(c.name)}</h2>
         <p class="lede">${esc(c.blurb)}</p>
         <ul class="mini" style="margin-top:22px">
@@ -623,7 +635,7 @@ const vEurope = () => {
             <div class="field"><label for="euf-p">Phone or WhatsApp</label><input id="euf-p" name="phone" required autocomplete="tel"></div>
             <div class="field"><label for="euf-c">Preferred European country</label><select id="euf-c" name="country">
               <option value="">Not decided yet</option>
-              ${eu.map(c => `<option value="${c.slug}">${c.flag} ${esc(c.name)}</option>`).join("")}</select></div>
+              ${eu.map(c => `<option value="${c.slug}">${esc(c.name)}</option>`).join("")}</select></div>
             <div class="row">
               <div class="field"><label for="euf-l">Study level</label><select id="euf-l" name="level">
                 ${LEVELS.map(l => `<option>${esc(l)}</option>`).join("")}</select></div>
@@ -651,12 +663,12 @@ const vEurope = () => {
   /* 9. Scholarships */
   + S("eu-scholarships", "11", "Scholarships", "Scholarships in Europe for Bangladeshi Students", "", `
       <div class="g3">
-        <article class="card reveal"><h3>Stipendium Hungaricum</h3><p class="pill orange" style="margin-bottom:11px">🇭🇺 Hungary · all levels</p><p>Full tuition, a monthly stipend, accommodation contribution and insurance. Bangladesh is a partner country. Closes mid-January.</p></article>
-        <article class="card reveal"><h3>Finnish tuition scholarships</h3><p class="pill orange" style="margin-bottom:11px">🇫🇮 Finland · bachelor's and master's</p><p>Most admitted non-EU students receive 50 to 100 percent of tuition, decided with admission rather than a separate application.</p></article>
-        <article class="card reveal"><h3>DAAD Scholarships</h3><p class="pill orange" style="margin-bottom:11px">🇩🇪 Germany · master's and PhD</p><p>A monthly stipend, travel and insurance for applicants who usually have work experience behind them.</p></article>
-        <article class="card reveal"><h3>Holland Scholarship</h3><p class="pill orange" style="margin-bottom:11px">🇳🇱 Netherlands · first year</p><p>A one-off award of roughly EUR 5,000 for first-year students. Deadlines fall early, often February.</p></article>
-        <article class="card reveal"><h3>Romanian Government Scholarships</h3><p class="pill orange" style="margin-bottom:11px">🇷🇴 Romania · non-EU applicants</p><p>Tuition, accommodation and a monthly allowance through the Ministry of Foreign Affairs. Closes around March.</p></article>
-        <article class="card reveal"><h3>Erasmus+ joint master's</h3><p class="pill orange" style="margin-bottom:11px">🇪🇺 Region-wide</p><p>Fully funded joint degrees spanning several European universities, with their own application cycle.</p></article>
+        <article class="card reveal"><h3>Stipendium Hungaricum</h3><p class="pill orange" style="margin-bottom:11px">${flIso("HU")} Hungary · all levels</p><p>Full tuition, a monthly stipend, accommodation contribution and insurance. Bangladesh is a partner country. Closes mid-January.</p></article>
+        <article class="card reveal"><h3>Finnish tuition scholarships</h3><p class="pill orange" style="margin-bottom:11px">${flIso("FI")} Finland · bachelor's and master's</p><p>Most admitted non-EU students receive 50 to 100 percent of tuition, decided with admission rather than a separate application.</p></article>
+        <article class="card reveal"><h3>DAAD Scholarships</h3><p class="pill orange" style="margin-bottom:11px">${flIso("DE")} Germany · master's and PhD</p><p>A monthly stipend, travel and insurance for applicants who usually have work experience behind them.</p></article>
+        <article class="card reveal"><h3>Holland Scholarship</h3><p class="pill orange" style="margin-bottom:11px">${flIso("NL")} Netherlands · first year</p><p>A one-off award of roughly EUR 5,000 for first-year students. Deadlines fall early, often February.</p></article>
+        <article class="card reveal"><h3>Romanian Government Scholarships</h3><p class="pill orange" style="margin-bottom:11px">${flIso("RO")} Romania · non-EU applicants</p><p>Tuition, accommodation and a monthly allowance through the Ministry of Foreign Affairs. Closes around March.</p></article>
+        <article class="card reveal"><h3>Erasmus+ joint master's</h3><p class="pill orange" style="margin-bottom:11px">${flIso("EU")} Region-wide</p><p>Fully funded joint degrees spanning several European universities, with their own application cycle.</p></article>
       </div>
       <p style="margin-top:26px"><a class="btn btn-ghost" href="#scholarships">All scholarships we track ${ARROW}</a></p>`)
 
@@ -673,7 +685,7 @@ const vEurope = () => {
       </ol>
       <div class="split" style="margin-top:38px">
         <div><h3 class="h3" style="margin-bottom:14px">Blocked account and proof of funds, by country</h3>
-          <ul class="mini">${eu.map(c => `<li><b>${c.flag} ${esc(c.name)}</b><span>${esc(c.funds.value)}</span></li>`).join("")}</ul></div>
+          <ul class="mini">${eu.map(c => `<li><b>${fl(c.flag)} ${esc(c.name)}</b><span>${esc(c.funds.value)}</span></li>`).join("")}</ul></div>
         <div class="note"><b>Where students lose a year</b><p>Not the forms. It is the embassy appointment booked too late, the blocked account funded after the deadline, and the Letter of Acceptance started in June for an October intake. Work backwards from the deadline, not forwards from today.</p></div>
       </div>`, true)
 
@@ -735,7 +747,7 @@ const vFinder = () => pageHero({
       <input type="search" id="f-q" placeholder="Course or subject" aria-label="Search courses">
       <h4>Destination</h4>
       <select id="f-country" aria-label="Destination"><option value="">All destinations</option>
-        ${COUNTRIES.map(c => `<option value="${c.slug}">${c.flag} ${esc(c.name)}</option>`).join("")}</select>
+        ${COUNTRIES.map(c => `<option value="${c.slug}">${esc(c.name)}</option>`).join("")}</select>
       <h4>Study level</h4>
       <div>${LEVELS.map(l => `<label><input type="checkbox" name="level" value="${esc(l)}">${esc(l)}</label>`).join("")}
         <label><input type="checkbox" name="level" value="Language program">Language program</label></div>
@@ -848,7 +860,7 @@ const vCourse = slug => {
   const country = byId(COUNTRIES, c.country);
   const similar = COURSES.filter(x => x.subject === c.subject && x.slug !== c.slug).slice(0, 3);
   return pageHero({
-    slim: true, eyebrow: `${country.flag} ${country.name}`, title: c.name,
+    slim: true, eyebrow: `${fl(country.flag)} ${country.name}`, title: c.name,
     lede: `${c.university} · ${c.city}`, img: country.img, acts: false,
     crumbs: [{ label: "Find a Course", href: "#find-a-course" }, { label: c.level }],
     stats: [[money(c.tuition, c.cur), "Tuition per year"], [c.months + " months", "Duration"],
@@ -874,7 +886,7 @@ const vCourse = slug => {
   </div>
   <div class="aside">
     <div class="toc"><h4>Enquire about this course</h4>${courseForm(c)}</div>
-    <a class="card tint" href="#${country.slug}"><h3>${country.flag} Study in ${esc(country.name)}</h3><p>${esc(country.blurb)}</p><span class="go">Full destination guide ${CARET}</span></a>
+    <a class="card tint" href="#${country.slug}"><h3>${fl(country.flag)} Study in ${esc(country.name)}</h3><p>${esc(country.blurb)}</p><span class="go">Full destination guide ${CARET}</span></a>
   </div>
 </div></div></section>`;
 };
@@ -931,14 +943,14 @@ const vScholarships = () => pageHero({
   <div class="g3">${flagshipScholarships.map(s => {
     const c = byId(COUNTRIES, s.countrySlug);
     return `<article class="card reveal">
-      ${c ? `<p class="pill orange" style="margin-bottom:11px">${c.flag} ${esc(c.name)}</p>` : ""}
+      ${c ? `<p class="pill orange" style="margin-bottom:11px">${fl(c.flag)} ${esc(c.name)}</p>` : ""}
       <h3>${esc(s.name)}</h3><p style="margin-bottom:10px"><b>${esc(s.who)}</b></p><p>${esc(s.body)}</p>
       ${c ? `<a class="go" href="#${c.slug}">More on ${esc(c.name)} ${CARET}</a>` : ""}</article>`;
   }).join("")}</div>
 </div></section>
 <section class="sec" style="background:var(--grey)"><div class="wrap">
   ${sectionHead("By destination", "Every scholarship on the destination guides", "", "02")}
-  <ul class="mini reveal">${COUNTRIES.map(c => `<li><b>${c.flag} <a href="#${c.slug}" style="text-decoration:none">${esc(c.name)}</a></b><span>${esc(c.scholarships.map(s => s[0]).join(" · "))}</span></li>`).join("")}</ul>
+  <ul class="mini reveal">${COUNTRIES.map(c => `<li><b>${fl(c.flag)} <a href="#${c.slug}" style="text-decoration:none">${esc(c.name)}</a></b><span>${esc(c.scholarships.map(s => s[0]).join(" · "))}</span></li>`).join("")}</ul>
 </div></section>
 <section class="sec"><div class="wrap">
   ${sectionHead("Straight answers", "What a scholarship realistically covers", "", "03")}
@@ -963,7 +975,7 @@ const vEvents = () => pageHero({
   <div class="evfilter reveal">
     <label for="ev-c">Filter by country</label>
     <select id="ev-c" aria-label="Filter events by country"><option value="">All destinations</option>
-      ${COUNTRIES.filter(c => events.some(e => e.countries.includes(c.slug))).map(c => `<option value="${c.slug}">${c.flag} ${esc(c.name)}</option>`).join("")}</select>
+      ${COUNTRIES.filter(c => events.some(e => e.countries.includes(c.slug))).map(c => `<option value="${c.slug}">${esc(c.name)}</option>`).join("")}</select>
   </div>
   <div class="g2" id="ev-list">${upcomingEvents.map(e => eventCard(e)).join("")}</div>
 </div></section>
@@ -980,7 +992,7 @@ const eventCard = e => {
     <h3>${esc(e.title)}</h3>
     <p style="margin:8px 0 12px"><b>${dateLong(e.date)}</b> · ${esc(e.venue)}, ${esc(e.city)}</p>
     <p>${esc(e.summary)}</p>
-    <p style="margin-top:14px">${cs.map(c => `<a class="pill" href="#${c.slug}" style="margin-right:7px;text-decoration:none">${c.flag} ${esc(c.name)}</a>`).join("")}</p>
+    <p style="margin-top:14px">${cs.map(c => `<a class="pill" href="#${c.slug}" style="margin-right:7px;text-decoration:none">${fl(c.flag)} ${esc(c.name)}</a>`).join("")}</p>
     <a class="go" href="#book-counseling">Reserve a place ${CARET}</a>
   </article>`;
 };
@@ -997,7 +1009,7 @@ const vStories = () => pageHero({
   <div class="evfilter reveal">
     <label for="st-c">Filter by country</label>
     <select id="st-c" aria-label="Filter stories by country"><option value="">All destinations</option>
-      ${COUNTRIES.filter(c => successStories.some(s => s.countrySlug === c.slug)).map(c => `<option value="${c.slug}">${c.flag} ${esc(c.name)}</option>`).join("")}</select>
+      ${COUNTRIES.filter(c => successStories.some(s => s.countrySlug === c.slug)).map(c => `<option value="${c.slug}">${esc(c.name)}</option>`).join("")}</select>
   </div>
   <div class="g3" id="st-list">${successStories.map(storyCard).join("")}</div>
   <div class="note reveal" style="margin-top:36px"><b>Why these read carefully</b><p>Testimonials on an education site are a consumer-protection matter, not a marketing one. We publish only what a student has agreed to in writing, we mark paraphrased quotes as paraphrased, and we never attach a photo to a quote without that student's consent.</p></div>
@@ -1125,7 +1137,7 @@ const vPost = slug => {
   const p = byId(posts, slug); if (!p) return v404();
   const a = byId(authors, p.authorSlug), r = byId(authors, p.reviewerSlug), c = byId(COUNTRIES, p.countrySlug);
   return pageHero({
-    slim: true, eyebrow: p.kind + (c ? ` · ${c.flag} ${c.name}` : ""), title: p.title, lede: p.excerpt,
+    slim: true, eyebrow: p.kind + (c ? ` · ${fl(c.flag)} ${c.name}` : ""), title: p.title, lede: p.excerpt,
     img: c ? c.img : "hero", acts: false, crumbs: [{ label: "Blog", href: "#blog" }, { label: p.kind }]
   }) + `
 <section class="sec"><div class="wrap"><div class="split">
@@ -1147,7 +1159,7 @@ const vPost = slug => {
       ${p.sections.map((s, i) => `<li><a href="#s${i + 1}" data-jump>${esc(s.heading)}</a></li>`).join("")}
       ${p.faqs && p.faqs.length ? `<li><a href="#faq" data-jump>Frequently asked</a></li>` : ""}
     </ol></div>
-    ${c ? `<a class="card tint" href="#${c.slug}"><h3>${c.flag} Study in ${esc(c.name)}</h3><p>${esc(c.blurb)}</p><span class="go">Destination guide ${CARET}</span></a>` : ""}
+    ${c ? `<a class="card tint" href="#${c.slug}"><h3>${fl(c.flag)} Study in ${esc(c.name)}</h3><p>${esc(c.blurb)}</p><span class="go">Destination guide ${CARET}</span></a>` : ""}
     <div class="toc"><h4>Ask a counselor</h4>${leadForm("Send my question")}</div>
   </div>
 </div></div></section>`;
@@ -1198,7 +1210,7 @@ const bookingForm = () => { const u = "bk" + (++formSeq); return `
     <div class="field"><label for="${u}-e">Email</label><input id="${u}-e" type="email" name="email" required autocomplete="email"></div>
     <div class="field"><label for="${u}-c">Preferred country</label><select id="${u}-c" name="country">
       <option value="">Not decided yet</option>
-      ${COUNTRIES.map(c => `<option value="${c.slug}">${c.flag} ${esc(c.name)}</option>`).join("")}</select></div>
+      ${COUNTRIES.map(c => `<option value="${c.slug}">${esc(c.name)}</option>`).join("")}</select></div>
   </div>
   <div class="row">
     <div class="field"><label for="${u}-l">Study level</label><select id="${u}-l" name="level">
@@ -1699,6 +1711,7 @@ function renderPage(route, page) {
     (dyn.querySelector(".phero .lede")?.textContent || "").slice(0, 155));
   schema(route, page);
   markNav(route);
+  paintFlags(dyn);
   revealAll(dyn);
   if (route === "find-a-course") wireFinder();
   wireTabs(); wireCountrySearch(); wireFilters(); wireJump();
@@ -1775,4 +1788,5 @@ document.addEventListener("submit", e => {
 });
 
 addEventListener("hashchange", render);
+paintFlags(document);      // header, footer, mobile sheet and the home bento
 render();
