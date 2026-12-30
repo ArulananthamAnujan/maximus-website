@@ -96,6 +96,32 @@ const FLAGS = {
   FI: nordic("#fff", "#003580"),
   NO: nordic("#BA0C2F", "#00205B", "#fff"),
   EU: `<rect width="60" height="40" fill="#003399"/>${euStars()}`,
+
+  /* Home, and the other places visitors most often arrive from */
+  BD: `<rect width="60" height="40" fill="#006A4E"/><circle cx="26" cy="20" r="11" fill="#F42A41"/>`,
+  IN: `${bars(["#FF9933", "#fff", "#138808"])}
+       <circle cx="30" cy="20" r="5" fill="none" stroke="#000080" stroke-width="1.1"/>
+       <g stroke="#000080" stroke-width=".55">${
+         Array.from({length: 24}, (_, i) => {
+           const a = i * Math.PI / 12;
+           return `<line x1="${(30 + 1 * Math.cos(a)).toFixed(2)}" y1="${(20 + 1 * Math.sin(a)).toFixed(2)}" x2="${(30 + 4.6 * Math.cos(a)).toFixed(2)}" y2="${(20 + 4.6 * Math.sin(a)).toFixed(2)}"/>`;
+         }).join("")}</g>`,
+  PK: `<rect width="60" height="40" fill="#01411C"/><rect width="15" height="40" fill="#fff"/>
+       <circle cx="36" cy="19" r="8" fill="#fff"/><circle cx="39.4" cy="17.6" r="7" fill="#01411C"/>
+       ${star(43, 13.5, 3.6)}`,
+  AE: `<rect width="60" height="40" fill="#fff"/><rect y="0" width="60" height="13.33" fill="#00732F"/>
+       <rect y="26.67" width="60" height="13.33" fill="#000"/><rect width="15" height="40" fill="#FF0000"/>`,
+  SG: `<rect width="60" height="40" fill="#fff"/><rect width="60" height="20" fill="#ED2939"/>
+       <circle cx="15" cy="10" r="6.4" fill="#fff"/><circle cx="17.8" cy="10" r="5.6" fill="#ED2939"/>
+       ${star(22.6, 6.2, 1.9)}${star(25.8, 8.6, 1.9)}${star(24.6, 12.4, 1.9)}${star(20.6, 12.4, 1.9)}${star(19.4, 8.6, 1.9)}`,
+  US: (() => {
+    let s = `<rect width="60" height="40" fill="#fff"/>`;
+    for (let i = 0; i < 7; i++) s += `<rect y="${i * 40 / 6.5}" width="60" height="${40 / 13}" fill="#B22234"/>`;
+    s += `<rect width="24" height="${40 / 13 * 7}" fill="#3C3B6E"/>`;
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++)
+      s += star(2.6 + c * 3.9 + (r % 2 ? 1.95 : 0), 2.4 + r * 4.0, 1.25);
+    return s;
+  })(),
 };
 
 /* The data files hold emoji flags; turn one into its ISO code. */
@@ -109,7 +135,7 @@ export const isoFromEmoji = (e) =>
 export const flag = (input, cls = "flag-svg") => {
   const code = /^[A-Z]{2}$/.test(input) ? input : isoFromEmoji(input);
   const art = FLAGS[code];
-  if (!art) return `<span class="${cls} flag-code" aria-hidden="true">${code}</span>`;
+  if (!art) return "";   // better nothing than a bare "BR"
   return `<svg class="${cls}" viewBox="0 0 60 40" role="img" aria-hidden="true" focusable="false">${art}</svg>`;
 };
 

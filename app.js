@@ -33,8 +33,9 @@ const psShort = c => {
 const fl = (emoji, cls = "") => `<span class="mxflag ${cls}" data-iso="${isoFromEmoji(emoji)}"></span>`;
 const flIso = (iso, cls = "") => `<span class="mxflag ${cls}" data-iso="${iso}"></span>`;
 function paintFlags(scope) {
-  (scope || document).querySelectorAll("[data-iso]:empty").forEach(el => {
+  (scope || document).querySelectorAll("[data-iso]:not([data-painted])").forEach(el => {
     el.innerHTML = flagSvg(el.dataset.iso, "flag-svg");
+    el.dataset.painted = "1";
   });
 }
 window.__paintFlags = paintFlags;   // the home page's own script uses this too

@@ -57,84 +57,288 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;op
 <body>
 
 <!-- ── Opening ────────────────────────────────────────────────────────────
-     Shown once per visit, skipped entirely for anyone who prefers reduced
-     motion, dismissed on any tap or key, and removed by a failsafe timer so
-     it can never trap the page. The content below is in the DOM the whole
-     time, so search engines and screen readers are unaffected. -->
-<div id="intro" class="intro" aria-hidden="true">
-  <div class="intro-bg"></div>
+     Plays once per visit. Skipped entirely under prefers-reduced-motion,
+     dismissed by any tap, key or scroll, and removed by a failsafe timer so
+     it can never trap the page. All page content sits in the DOM the whole
+     time, so crawlers and screen readers are unaffected. -->
+<div id="intro" class="intro">
+  <div class="intro-sky" id="introSky">
+    <span class="aur a1"></span><span class="aur a2"></span><span class="aur a3"></span>
+    <span class="intro-mesh"></span>
+  </div>
+
   <div class="intro-in">
-    <svg class="intro-mark" viewBox="0 0 56.4 40.1" aria-hidden="true"><path d="M13,24.248H3.414a3.4,3.4,0,0,1-2.73-5.436L12.289,3.23A8.025,8.025,0,0,1,18.724,0h7.8a3.016,3.016,0,0,1,2.433,4.8L15.7,22.88A3.344,3.344,0,0,1,13,24.247Z" transform="translate(-0.004)" fill="#145a8c"/><path d="M164.138,23.786,149.482,4.177A2.613,2.613,0,0,1,151.575,0h8.157a8.735,8.735,0,0,1,7.023,3.542L171.6,10.1a3.346,3.346,0,0,1-.037,4.026l-7.424,9.662Z" transform="translate(-131.669)" fill="#309ad4"/><path d="M143.133,139.69,157.789,159.3a2.613,2.613,0,0,1-2.093,4.177h-8.157a8.735,8.735,0,0,1-7.023-3.542l-4.843-6.554a3.346,3.346,0,0,1,.037-4.026l7.424-9.662Z" transform="translate(-119.347 -123.476)" fill="#cb5d28"/><path d="M246.728,135.7h9.587a3.4,3.4,0,0,1,2.73,5.436l-11.605,15.581a8.025,8.025,0,0,1-6.435,3.23h-7.8a3.016,3.016,0,0,1-2.433-4.8l13.256-18.081a3.344,3.344,0,0,1,2.7-1.367Z" transform="translate(-203.47 -119.95)" fill="#e48e24"/></svg>
-    <p class="intro-word">MAXIMUS</p>
+    <div class="intro-badge">
+      <svg class="intro-ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="55" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1"/>
+        <circle class="arc" cx="60" cy="60" r="55" fill="none" stroke="url(#ig)" stroke-width="2"
+                stroke-linecap="round" transform="rotate(-90 60 60)"/>
+        <defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2B9AD3"/><stop offset="1" stop-color="#E68A24"/>
+        </linearGradient></defs>
+      </svg>
+      <svg class="intro-mark" viewBox="0 0 56.4 40.1" aria-hidden="true"><path d="M13,24.248H3.414a3.4,3.4,0,0,1-2.73-5.436L12.289,3.23A8.025,8.025,0,0,1,18.724,0h7.8a3.016,3.016,0,0,1,2.433,4.8L15.7,22.88A3.344,3.344,0,0,1,13,24.247Z" transform="translate(-0.004)" fill="#145a8c"/><path d="M164.138,23.786,149.482,4.177A2.613,2.613,0,0,1,151.575,0h8.157a8.735,8.735,0,0,1,7.023,3.542L171.6,10.1a3.346,3.346,0,0,1-.037,4.026l-7.424,9.662Z" transform="translate(-131.669)" fill="#309ad4"/><path d="M143.133,139.69,157.789,159.3a2.613,2.613,0,0,1-2.093,4.177h-8.157a8.735,8.735,0,0,1-7.023-3.542l-4.843-6.554a3.346,3.346,0,0,1,.037-4.026l7.424-9.662Z" transform="translate(-119.347 -123.476)" fill="#cb5d28"/><path d="M246.728,135.7h9.587a3.4,3.4,0,0,1,2.73,5.436l-11.605,15.581a8.025,8.025,0,0,1-6.435,3.23h-7.8a3.016,3.016,0,0,1-2.433-4.8l13.256-18.081a3.344,3.344,0,0,1,2.7-1.367Z" transform="translate(-203.47 -119.95)" fill="#e48e24"/></svg>
+    </div>
+
+    <p class="intro-word" aria-label="Maximus"><span>M</span><span>A</span><span>X</span><span>I</span><span>M</span><span>U</span><span>S</span></p>
     <p class="intro-sub">Education &amp; Migration</p>
-    <h2 class="intro-line">
-      <span>Experience</span> <span>Your</span> <span>Global</span> <span>Dream</span>
-    </h2>
+
+    <!-- the route: an arc with a travelling dot, and the destinations lighting up -->
+    <div class="intro-route" aria-hidden="true">
+      <svg class="intro-arc" viewBox="0 0 520 72" preserveAspectRatio="none" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <path id="mxArc" d="M14 58 C140 2 380 2 506 58" fill="none"
+              stroke="rgba(255,255,255,.22)" stroke-width="1.5" stroke-dasharray="4 6"/>
+        <circle class="dot" r="4.5" fill="#E68A24" opacity="0">
+          <animate attributeName="opacity" values="0;1;1;0" dur="1.7s" begin="0.5s" fill="freeze"/>
+          <animateMotion dur="1.7s" begin="0.5s" fill="freeze" rotate="auto"
+                         calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".35 0 .2 1">
+            <mpath xlink:href="#mxArc" href="#mxArc"/>
+          </animateMotion>
+        </circle>
+      </svg>
+      <ul class="intro-flags"><li class="mxflag" data-iso="CA" style="--i:0;--y:-0.0px"></li><li class="mxflag" data-iso="KR" style="--i:1;--y:-14.4px"></li><li class="mxflag" data-iso="AU" style="--i:2;--y:-23.1px"></li><li class="mxflag" data-iso="MY" style="--i:3;--y:-26.0px"></li><li class="mxflag" data-iso="NZ" style="--i:4;--y:-23.1px"></li><li class="mxflag" data-iso="GB" style="--i:5;--y:-14.4px"></li><li class="mxflag" data-iso="EU" style="--i:6;--y:-0.0px"></li></ul>
+    </div>
+
+    <p class="intro-hello" id="introHello"><span class="mxflag" id="introFlag"></span><em id="introHelloText"></em></p>
+    <h2 class="intro-line"><span>Experience</span> <span>Your</span> <span>Global</span> <span>Dream</span></h2>
     <div class="intro-bar"><i></i></div>
   </div>
+
+  <button type="button" class="intro-skip" id="introSkip">Skip <span>&rsaquo;</span></button>
 </div>
+
 <style>
 .intro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;
-  --ease:cubic-bezier(.22,1,.36,1)}
-.intro-bg{position:absolute;inset:0;background:
-  radial-gradient(900px 620px at 72% 16%,rgba(43,154,211,.34),transparent 68%),
-  radial-gradient(760px 520px at 12% 92%,rgba(230,138,36,.30),transparent 66%),
-  linear-gradient(150deg,#0C2C47 0%,#071C2E 100%)}
-.intro-in{position:relative;text-align:center;padding:0 24px}
-.intro-mark{width:96px;height:auto;display:block;margin:0 auto 26px;
-  opacity:0;transform:scale(.72) translateY(14px);
-  animation:introMark .9s var(--ease) .05s forwards;
-  filter:drop-shadow(0 16px 36px rgba(0,0,0,.5))}
-.intro-word{margin:0;font-family:var(--display);font-weight:700;color:#fff;
-  font-size:clamp(1.9rem,5.4vw,3rem);letter-spacing:.42em;text-indent:.42em;line-height:1;
-  opacity:0;animation:introUp .8s var(--ease) .34s forwards}
-.intro-sub{margin:12px 0 0;font-size:.72rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;
-  color:rgba(255,255,255,.52);opacity:0;animation:introUp .8s var(--ease) .46s forwards}
-.intro-line{margin:30px 0 0;font-family:var(--display);font-weight:500;color:#fff;
-  font-size:clamp(1rem,2.5vw,1.45rem);letter-spacing:-.012em}
-.intro-line span{display:inline-block;opacity:0;transform:translateY(16px);
-  animation:introUp .72s var(--ease) forwards}
-.intro-line span:nth-child(1){animation-delay:.60s}
-.intro-line span:nth-child(2){animation-delay:.70s}
-.intro-line span:nth-child(3){animation-delay:.80s}
-.intro-line span:nth-child(4){animation-delay:.90s}
-.intro-bar{width:168px;height:2px;margin:34px auto 0;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}
+  --e:cubic-bezier(.22,1,.36,1)}
+.intro-sky{position:absolute;inset:0;background:linear-gradient(155deg,#0E3353 0%,#0C2C47 42%,#061728 100%);
+  transition:clip-path .9s var(--e) .1s}
+.aur{position:absolute;border-radius:50%;filter:blur(90px);opacity:.75}
+.aur.a1{width:620px;height:620px;left:-14%;top:-24%;background:rgba(43,154,211,.42);animation:drift 9s ease-in-out infinite alternate}
+.aur.a2{width:540px;height:540px;right:-12%;bottom:-20%;background:rgba(230,138,36,.34);animation:drift 11s ease-in-out infinite alternate-reverse}
+.aur.a3{width:420px;height:420px;left:50%;top:38%;margin-left:-210px;background:rgba(111,194,234,.22);animation:drift 13s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(34px,-26px,0) scale(1.1)}}
+.intro-mesh{position:absolute;inset:0;opacity:.3;
+  background-image:radial-gradient(rgba(255,255,255,.3) 1px,transparent 1px);background-size:34px 34px;
+  mask-image:radial-gradient(circle at 50% 46%,#000 0%,transparent 72%);
+  -webkit-mask-image:radial-gradient(circle at 50% 46%,#000 0%,transparent 72%)}
+
+.intro-in{position:relative;z-index:2;text-align:center;padding:0 24px;max-width:640px}
+
+.intro-badge{position:relative;width:120px;height:120px;margin:0 auto 24px}
+.intro-ring{position:absolute;inset:0;width:120px;height:120px}
+.intro-ring .arc{stroke-dasharray:345.6;stroke-dashoffset:345.6;animation:ring 1.5s var(--e) .1s forwards}
+@keyframes ring{to{stroke-dashoffset:0}}
+.intro-mark{position:absolute;left:50%;top:50%;width:58px;height:auto;transform:translate(-50%,-50%) scale(.6);
+  opacity:0;animation:markIn .95s var(--e) .12s forwards;filter:drop-shadow(0 14px 30px rgba(0,0,0,.55))}
+@keyframes markIn{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+
+.intro-word{margin:0;font-family:var(--display);font-weight:700;color:#fff;line-height:1;
+  font-size:clamp(1.9rem,5.6vw,3.05rem);letter-spacing:.3em;text-indent:.3em}
+.intro-word span{display:inline-block;opacity:0;transform:translateY(22px) rotate(4deg);
+  animation:up .7s var(--e) forwards}
+.intro-word span:nth-child(1){animation-delay:.34s}.intro-word span:nth-child(2){animation-delay:.40s}
+.intro-word span:nth-child(3){animation-delay:.46s}.intro-word span:nth-child(4){animation-delay:.52s}
+.intro-word span:nth-child(5){animation-delay:.58s}.intro-word span:nth-child(6){animation-delay:.64s}
+.intro-word span:nth-child(7){animation-delay:.70s}
+.intro-sub{margin:13px 0 0;font-size:.7rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);opacity:0;animation:up .8s var(--e) .72s forwards}
+
+.intro-route{position:relative;margin:26px auto 0;max-width:520px}
+.intro-arc{display:block;width:100%;height:60px;overflow:visible}
+.intro-arc .dot{filter:drop-shadow(0 0 7px rgba(230,138,36,.95))}
+.intro-flags{display:flex;justify-content:space-between;align-items:flex-end;list-style:none;margin:-26px 0 0;padding:0 2px}
+.intro-flags li{width:26px;height:17.5px;border-radius:3px;overflow:hidden;
+  box-shadow:0 4px 12px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.3);
+  opacity:0;transform:translateY(calc(var(--y) + 14px)) scale(.6);
+  animation:flagIn .6s var(--e) forwards;animation-delay:calc(.72s + var(--i) * .09s)}
+@keyframes flagIn{to{opacity:1;transform:translateY(var(--y)) scale(1)}}
+.intro-flags .flag-svg{width:100%;height:100%;display:block}
+
+.intro-hello{display:flex;align-items:center;justify-content:center;gap:9px;margin:26px 0 0;min-height:21px;
+  font-size:.92rem;color:rgba(255,255,255,.72);opacity:0;animation:up .7s var(--e) 1.12s forwards}
+.intro-hello em{font-style:normal}
+.intro-hello .mxflag{width:1.5em;height:1em;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.intro-hello .mxflag:empty{display:none}
+
+.intro-line{margin:12px 0 0;font-family:var(--display);font-weight:500;color:#fff;
+  font-size:clamp(1.15rem,2.9vw,1.6rem);letter-spacing:-.018em}
+.intro-line span{display:inline-block;opacity:0;transform:translateY(16px);animation:up .72s var(--e) forwards}
+.intro-line span:nth-child(1){animation-delay:1.24s}.intro-line span:nth-child(2){animation-delay:1.32s}
+.intro-line span:nth-child(3){animation-delay:1.40s}.intro-line span:nth-child(4){animation-delay:1.48s}
+
+.intro-bar{width:190px;height:2px;margin:32px auto 0;border-radius:2px;background:rgba(255,255,255,.15);overflow:hidden}
 .intro-bar i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);
-  background:linear-gradient(90deg,var(--sky),var(--orange));
-  animation:introBar 1.5s cubic-bezier(.4,0,.2,1) .18s forwards}
-@keyframes introMark{to{opacity:1;transform:none}}
-@keyframes introUp{to{opacity:1;transform:none}}
-@keyframes introBar{to{transform:scaleX(1)}}
-/* the curtain lifts, rather than simply fading, so the hero arrives */
-.intro.go .intro-in{opacity:0;transform:translateY(-22px);transition:opacity .5s ease,transform .7s var(--ease)}
-.intro.go .intro-bg{clip-path:inset(0 0 100% 0);transition:clip-path .85s var(--ease) .12s}
+  background:linear-gradient(90deg,var(--sky),var(--orange));animation:bar 2.1s cubic-bezier(.35,0,.15,1) .1s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes bar{to{transform:scaleX(1)}}
+
+.intro-skip{position:absolute;right:22px;bottom:22px;z-index:3;display:inline-flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.8);
+  font:600 .8rem/1 var(--body);padding:10px 17px;border-radius:999px;cursor:pointer;backdrop-filter:blur(6px);
+  opacity:0;animation:up .6s var(--e) .9s forwards;transition:background .2s,color .2s}
+.intro-skip:hover{background:rgba(255,255,255,.2);color:#fff}
+
+/* exit: the content lifts and the sky closes like a shutter */
+.intro.go .intro-in,.intro.go .intro-skip{opacity:0;transform:translateY(-26px) scale(.98);
+  transition:opacity .45s ease,transform .7s var(--e)}
+.intro.go .intro-sky{clip-path:inset(50% 0 50% 0)}
 .intro.done{display:none}
 body.intro-on{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.intro{display:none}}
+@media(max-width:620px){
+  .intro-badge{width:96px;height:96px;margin-bottom:18px}
+  .intro-ring{width:96px;height:96px}.intro-mark{width:46px}
+  .intro-route{margin-top:20px}.intro-arc{height:48px}
+  .intro-flags li{width:22px;height:15px}
+  .intro-skip{right:50%;transform:translateX(50%);bottom:28px}
+}
 </style>
+
 <script>
-/* Runs before anything else so the page never flashes unstyled. */
+/* ── Where is this visitor? ───────────────────────────────────────────────
+   Worked out from the browser's own time zone, with its locale as a fallback.
+   No permission prompt, no network request, and nothing leaves the device —
+   an IP lookup would mean sending the visitor's address to a third party for
+   a greeting, which is not a fair trade. */
+var MX_TZ = {
+  "Asia/Dhaka":"BD",
+  "America/Toronto":"CA","America/Vancouver":"CA","America/Edmonton":"CA","America/Winnipeg":"CA",
+  "America/Halifax":"CA","America/Montreal":"CA","America/St_Johns":"CA","America/Regina":"CA",
+  "Australia/Sydney":"AU","Australia/Melbourne":"AU","Australia/Brisbane":"AU","Australia/Perth":"AU",
+  "Australia/Adelaide":"AU","Australia/Hobart":"AU","Australia/Darwin":"AU","Australia/Canberra":"AU",
+  "Pacific/Auckland":"NZ","Europe/London":"GB","Asia/Seoul":"KR","Asia/Kuala_Lumpur":"MY","Asia/Kuching":"MY",
+  "Europe/Berlin":"DE","Europe/Amsterdam":"NL","Europe/Helsinki":"FI","Europe/Oslo":"NO",
+  "Europe/Vilnius":"LT","Europe/Budapest":"HU","Europe/Bucharest":"RO",
+  "Asia/Kolkata":"IN","Asia/Calcutta":"IN","Asia/Karachi":"PK","Asia/Kathmandu":"NP","Asia/Colombo":"LK",
+  "Asia/Dubai":"AE","Asia/Qatar":"QA","Asia/Riyadh":"SA","Asia/Kuwait":"KW","Asia/Singapore":"SG",
+  "America/New_York":"US","America/Chicago":"US","America/Denver":"US","America/Los_Angeles":"US"
+};
+/* Destinations we publish a guide for */
+/* [name, route, article] — "Open the UK guide", but "browsing from the UK" */
+var MX_DEST = {
+  CA:["Canada","study-in-canada",""], KR:["South Korea","study-in-south-korea",""],
+  AU:["Australia","study-in-australia",""], MY:["Malaysia","study-in-malaysia",""],
+  NZ:["New Zealand","study-in-new-zealand",""], GB:["UK","study-in-uk","the "],
+  DE:["Germany","study-in-germany",""], NL:["Netherlands","study-in-netherlands","the "],
+  FI:["Finland","study-in-finland",""], NO:["Norway","study-in-norway",""],
+  LT:["Lithuania","study-in-lithuania",""], HU:["Hungary","study-in-hungary",""],
+  RO:["Romania","study-in-romania",""]
+};
+var MX_NAME = { BD:"Bangladesh", IN:"India", PK:"Pakistan", NP:"Nepal", LK:"Sri Lanka",
+  AE:"the UAE", QA:"Qatar", SA:"Saudi Arabia", KW:"Kuwait", SG:"Singapore", US:"the United States" };
+
+function mxCountry(){
+  try {
+    var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (tz && MX_TZ[tz]) return MX_TZ[tz];
+  } catch(e){}
+  try {
+    var l = navigator.language || "";
+    if (window.Intl && Intl.Locale) {
+      var r = new Intl.Locale(l).region;
+      if (r) return r.toUpperCase();
+    }
+    var m = l.match(/[-_]([A-Za-z]{2})$/);
+    if (m) return m[1].toUpperCase();
+  } catch(e){}
+  return null;
+}
+function mxGreeting(){
+  var h = new Date().getHours();
+  return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+}
+/* Prose name, article included: "the UK", "Brazil". Falls back to the
+   browser's own country list so an unmapped code still reads as a place. */
+function mxCountryName(cc){
+  if (!cc) return null;
+  if (MX_DEST[cc]) return MX_DEST[cc][2] + MX_DEST[cc][0];
+  if (MX_NAME[cc]) return MX_NAME[cc];
+  try {
+    if (window.Intl && Intl.DisplayNames) {
+      var n = new Intl.DisplayNames(["en"], { type:"region" }).of(cc);
+      if (n && n !== cc) return n;
+    }
+  } catch(e){}
+  return null;
+}
+
 (function(){
-  var el=document.getElementById('intro');
-  if(!el) return;
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var seen=false; try{seen=sessionStorage.getItem('mx-intro')==='1';}catch(e){}
-  if(reduce||seen){el.remove();return;}
-  try{sessionStorage.setItem('mx-intro','1');}catch(e){}
+  var el = document.getElementById('intro');
+  if (!el) return;
+
+  /* personalise the greeting from the browser's own time zone */
+  var cc = mxCountry(), name = mxCountryName(cc), txt = mxGreeting();
+  var isDest = cc && MX_DEST[cc];
+  if (cc === 'BD')      txt += ' \u2014 \u09B8\u09CD\u09AC\u09BE\u0997\u09A4\u09AE, welcome from Bangladesh';
+  else if (isDest)      txt += ' \u2014 you are browsing from ' + name;
+  else if (name)        txt += ' \u2014 welcome from ' + name;
+  document.getElementById('introHelloText').textContent = txt;
+  if (cc) document.getElementById('introFlag').setAttribute('data-iso', cc);
+
+  /* remember it so the hero can offer something useful afterwards */
+  window.__mxGeo = { cc: cc, name: name, dest: isDest ? MX_DEST[cc] : null };
+
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seen = false; try { seen = sessionStorage.getItem('mx-intro') === '1'; } catch(e){}
+  if (reduce || seen) { el.remove(); mxHeroChip(); return; }
+  try { sessionStorage.setItem('mx-intro','1'); } catch(e){}
+
   document.body.classList.add('intro-on');
-  var closed=false;
+  /* flags.js paints through app.js, which loads as a module — nudge it until ready */
+  var paint = setInterval(function(){ if (window.__paintFlags) { window.__paintFlags(el); clearInterval(paint); } }, 60);
+  setTimeout(function(){ clearInterval(paint); }, 1500);
+
+  var closed = false;
   function close(){
-    if(closed) return; closed=true;
+    if (closed) return; closed = true;
+    clearInterval(paint);
     el.classList.add('go');
     document.body.classList.remove('intro-on');
-    setTimeout(function(){el.classList.add('done');el.remove();},950);
+    setTimeout(function(){ el.classList.add('done'); el.remove(); mxHeroChip(); }, 1000);
   }
-  var t=setTimeout(close,2050);                 /* normal exit */
-  setTimeout(function(){ if(!closed){clearTimeout(t);close();} },5000);  /* failsafe */
+  var t = setTimeout(close, 2600);
+  setTimeout(function(){ if (!closed) { clearTimeout(t); close(); } }, 6000);   /* failsafe */
+  document.getElementById('introSkip').addEventListener('click', function(){ clearTimeout(t); close(); });
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(ev){
-    addEventListener(ev,function(){clearTimeout(t);close();},{once:true,passive:true});
+    addEventListener(ev, function(){ clearTimeout(t); close(); }, { once:true, passive:true });
   });
 })();
+
+/* A single, dismissible line on the hero when we can place the visitor. */
+function mxHeroChip(){
+  var g = window.__mxGeo || {};
+  if (!g.cc) return;
+  try { if (sessionStorage.getItem('mx-chip') === '0') return; } catch(e){}
+  var host = document.querySelector('.hero .hero-cta');
+  if (!host || document.getElementById('geoChip')) return;
+
+  var wrap = document.createElement('div');
+  wrap.className = 'geochip'; wrap.id = 'geoChip';
+  if (g.dest) {
+    wrap.innerHTML = '<span class="mxflag" data-iso="' + g.cc + '"></span>'
+      + '<span>You are browsing from <b>' + g.name + '</b>.</span>'
+      + '<a href="#' + g.dest[1] + '">Open the ' + g.dest[0] + ' guide</a>'
+      + '<button type="button" aria-label="Dismiss">&times;</button>';
+  } else if (g.cc === 'BD') {
+    wrap.innerHTML = '<span class="mxflag" data-iso="BD"></span>'
+      + '<span>Browsing from <b>Bangladesh</b>.</span>'
+      + '<a href="#offices">Find your nearest office</a>'
+      + '<button type="button" aria-label="Dismiss">&times;</button>';
+  } else if (g.name) {
+    wrap.innerHTML = '<span class="mxflag" data-iso="' + g.cc + '"></span>'
+      + '<span>Browsing from <b>' + g.name + '</b>.</span>'
+      + '<a href="#study-abroad">Compare all 13 destinations</a>'
+      + '<button type="button" aria-label="Dismiss">&times;</button>';
+  } else {
+    return;   /* we could not place them — say nothing rather than guess */
+  }
+  host.parentNode.insertBefore(wrap, host);
+  wrap.querySelector('button').addEventListener('click', function(){
+    wrap.remove(); try { sessionStorage.setItem('mx-chip','0'); } catch(e){}
+  });
+  window.__paintFlags && window.__paintFlags(wrap);
+  requestAnimationFrame(function(){ wrap.classList.add('in'); });
+}
 </script>
 
 <style>

@@ -333,3 +333,21 @@ a.card{text-decoration:none;display:block;color:inherit}
   box-shadow:0 10px 26px -8px rgba(0,0,0,.6);background:none}
 .jump .mxflag,.drop-menu .mxflag,.sheet .mxflag{width:1.3em;height:.88em}
 .tbl th .mxflag,.mini b .mxflag{margin-right:5px}
+
+/* ── "You are browsing from …" line on the hero ──────────────────────── */
+.geochip{display:inline-flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 20px;padding:9px 9px 9px 15px;
+  border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  backdrop-filter:blur(10px);font-size:.86rem;color:rgba(255,255,255,.82);
+  opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+.geochip.in{opacity:1;transform:none}
+.geochip b{color:#fff;font-weight:700}
+.geochip .mxflag{width:1.5em;height:1em;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.geochip a{color:#fff;font-weight:700;text-decoration:none;background:linear-gradient(118deg,var(--orange),var(--orange-deep));
+  padding:7px 15px;border-radius:999px;white-space:nowrap;transition:transform .2s}
+.geochip a:hover{transform:translateY(-1px)}
+.geochip button{background:none;border:0;color:rgba(255,255,255,.55);font-size:1.15rem;line-height:1;
+  cursor:pointer;padding:4px 8px;border-radius:50%;transition:color .2s,background .2s}
+.geochip button:hover{color:#fff;background:rgba(255,255,255,.15)}
+@media(max-width:620px){.geochip{font-size:.8rem;padding-left:12px}.geochip a{width:100%;text-align:center}}
+/* a country we hold no flag for simply shows no flag */
+.mxflag:empty{display:none}
