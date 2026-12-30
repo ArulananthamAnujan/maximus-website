@@ -128,15 +128,30 @@ const FLAGS = {
 export const isoFromEmoji = (e) =>
   [...String(e)].map((ch) => String.fromCharCode(ch.codePointAt(0) - 127397)).join("");
 
+/* The Union Jack flags carry a clipPath, and the same flag is drawn several
+   times on a page — in the nav, the mobile sheet, a card, a table. Duplicate
+   ids mean every copy resolves url(#...) to the FIRST one in the document, so
+   a flag ends up clipped against an unrelated SVG and renders blank. Each
+   rendered flag therefore gets its own id namespace. */
+let uid = 0;
+const localiseIds = art => {
+  if (!art.includes('id="')) return art;
+  const n = "-" + (++uid).toString(36);
+  return art
+    .replace(/id="([A-Za-z0-9_-]+)"/g, (_, id) => `id="${id}${n}"`)
+    .replace(/url\(#([A-Za-z0-9_-]+)\)/g, (_, id) => `url(#${id}${n})`)
+    .replace(/href="#([A-Za-z0-9_-]+)"/g, (_, id) => `href="#${id}${n}"`);
+};
+
 /**
  * Render a flag. Pass the emoji the data already holds, or an ISO code.
- * Unknown codes fall back to the code itself, so nothing ever renders blank.
+ * A country with no flag drawn renders nothing rather than a bare code.
  */
 export const flag = (input, cls = "flag-svg") => {
   const code = /^[A-Z]{2}$/.test(input) ? input : isoFromEmoji(input);
   const art = FLAGS[code];
-  if (!art) return "";   // better nothing than a bare "BR"
-  return `<svg class="${cls}" viewBox="0 0 60 40" role="img" aria-hidden="true" focusable="false">${art}</svg>`;
+  if (!art) return "";
+  return `<svg class="${cls}" viewBox="0 0 60 40" role="img" aria-hidden="true" focusable="false">${localiseIds(art)}</svg>`;
 };
 
 export const FLAG_CODES = Object.keys(FLAGS);
