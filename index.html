@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maximus Education &amp; Migration — Study Abroad from Bangladesh</title>
+<meta name="description" content="Study abroad consultancy in Bangladesh since 2014. Free counseling, admission and visa support for Canada, Australia, the UK, Europe, Malaysia, New Zealand and South Korea.">
+<meta name="claude:search" content="The full Maximus Education &amp; Migration website rebuild: home page, a destinations hub, 13 destination guides each with 22 sections, a Study in Europe hub, a filterable course finder over 80 courses with course detail pages, services, scholarships, events, success stories, media and press, about, blog with article pages, FAQ, book counseling, free assessment, contact, four office pages, privacy, terms, thank-you, a 404 and a technical SEO blueprint. Client-side hash routing, JSON-LD per page type.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+<style>
+/* Maximus — palette from the logo mark (plan p.3). Layout: cinematic full-bleed
+   bands alternating with a 1240px editorial column; depth from layered shadow,
+   soft mesh glows and a fine grain, never from borders alone. */
+:root{
+  --navy:#1C5A8C; --navy-deep:#14466C; --navy-ink:#0C2C47; --navy-black:#071C2E;
+  --sky:#2B9AD3; --sky-soft:#6FC2EA; --sky-wash:#EDF6FC;
+  --orange:#E68A24; --orange-deep:#CB622B; --orange-wash:#FDF4E8;
+  --ink:#1A2027; --ink-soft:#4E5966; --ink-mute:#7C8794;
+  --paper:#FFFFFF; --grey:#F6F8FB; --line:#E6EBF2;
+  --display:"Instrument Sans",system-ui,sans-serif;
+  --body:"Plus Jakarta Sans",system-ui,sans-serif;
+  --r:18px; --r-sm:14px;
+  --sh-1:0 1px 2px rgba(12,44,71,.05),0 8px 20px -10px rgba(12,44,71,.18);
+  --sh-2:0 2px 6px rgba(12,44,71,.07),0 20px 44px -18px rgba(12,44,71,.3);
+  --sh-3:0 8px 18px rgba(12,44,71,.09),0 40px 80px -30px rgba(12,44,71,.42);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+.sec{position:relative;padding:104px 0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:4px}
+/* fine grain, the premium-print texture */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.03;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+/* Shared language */
+.eyebrow{display:inline-flex;align-items:center;gap:11px;font-size:.73rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--navy);margin:0 0 20px}
+.eyebrow::before{content:"";width:18px;height:12px;background:linear-gradient(120deg,var(--orange),var(--orange-deep));clip-path:polygon(32% 0,100% 0,68% 100%,0 100%);flex:none}
+.eyebrow.light{color:var(--sky-soft)}
+.eyebrow.light::before{background:var(--orange)}
+.h2{font-size:clamp(2.1rem,3.9vw,3.35rem);font-weight:600;letter-spacing:-.034em;line-height:1.04}
+.h3{font-family:var(--display);font-size:1.08rem;font-weight:600;letter-spacing:-.012em}
+.lede{margin:18px 0 0;max-width:60ch;font-size:1.05rem;line-height:1.72;color:var(--ink-soft)}
+.lede.light{color:rgba(255,255,255,.76)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:46px}
+/* watermark numeral behind a section head */
+.wm{position:absolute;top:34px;right:26px;font-family:var(--display);font-size:11rem;font-weight:700;line-height:1;letter-spacing:-.06em;color:var(--navy);opacity:.035;pointer-events:none;user-select:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--body);font-weight:700;font-size:.94rem;padding:15px 30px;border-radius:999px;border:1px solid transparent;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .22s cubic-bezier(.2,.7,.3,1),box-shadow .22s,background .22s,border-color .22s,color .22s}
+.btn .arrow{transition:transform .22s cubic-bezier(.2,.7,.3,1)}
+.btn:hover .arrow{transform:translateX(4px)}
+.btn-primary{background:linear-gradient(118deg,var(--orange) 0%,var(--orange-deep) 100%);color:#fff;box-shadow:0 2px 6px rgba(203,98,43,.28),0 14px 30px -14px rgba(203,98,43,.8)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(203,98,43,.3),0 22px 44px -16px rgba(203,98,43,.95)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--navy);box-shadow:var(--sh-1)}
+.btn-ghost:hover{border-color:var(--sky);background:var(--sky-wash);transform:translateY(-2px)}
+.btn-glass{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.34);color:#fff;backdrop-filter:blur(8px)}
+.btn-glass:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.btn-navy{background:linear-gradient(118deg,var(--navy) 0%,var(--navy-deep) 100%);color:#fff;box-shadow:0 14px 30px -16px rgba(20,70,108,.9)}
+.btn-navy:hover{transform:translateY(-2px)}
+.arrow{width:15px;height:15px;flex:none}
+.go{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;font-weight:700;color:var(--navy);margin-top:18px}
+.go svg{transition:transform .22s cubic-bezier(.2,.7,.3,1)}
+.grid{display:grid;gap:22px}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:5px 12px;font-size:.71rem;font-weight:700;letter-spacing:.01em;background:var(--sky-wash);color:var(--navy)}
+.pill.grey{background:var(--grey);color:var(--ink-mute)}
+.pill.orange{background:var(--orange-wash);color:var(--orange-deep)}
+.pill.glass{background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(6px)}
+.cap{margin:22px 0 0;font-size:.79rem;color:var(--ink-mute)}
+/* soft mesh glow for light bands */
+.glow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.glow::before,.glow::after{content:"";position:absolute;border-radius:50%;filter:blur(90px)}
+.glow::before{width:560px;height:560px;left:-180px;top:-160px;background:rgba(43,154,211,.16)}
+.glow::after{width:520px;height:520px;right:-200px;bottom:-200px;background:rgba(230,138,36,.14)}
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+@media(max-width:900px){.sec{padding:72px 0}.wm{display:none}}
+</style>
+
+<style>
+/* Header — rides transparent over the hero, solidifies on scroll */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:100;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;height:88px;transition:height .3s}
+.hdr img.lg{height:36px!important;width:auto;transition:opacity .25s}
+.hdr .lg-dark{position:absolute;top:0;left:0;opacity:0}
+.hdr-logo{position:relative;display:block}
+.hdr.stuck{background:rgba(255,255,255,.9);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(12,44,71,.4)}
+.hdr.stuck .hdr-in{height:72px}
+.hdr.stuck .lg-light{opacity:0}
+.hdr.stuck .lg-dark{opacity:1}
+.nav{display:flex;align-items:center;gap:2px}
+.nav>a:not(.btn),.nav button{font-family:var(--body);font-size:.93rem;font-weight:600;color:rgba(255,255,255,.84);background:none;border:0;padding:10px 16px;border-radius:999px;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:color .2s,background .2s}
+.nav>a:not(.btn):hover,.nav button:hover{color:#fff;background:rgba(255,255,255,.12)}
+.hdr.stuck .nav>a:not(.btn),.hdr.stuck .nav button{color:var(--ink-soft)}
+.hdr.stuck .nav>a:not(.btn):hover,.hdr.stuck .nav button:hover{color:var(--navy);background:var(--sky-wash)}
+.drop{position:relative}
+.drop-menu{position:absolute;left:50%;transform:translate(-50%,8px);top:100%;width:262px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-3);padding:8px;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+.drop.open .drop-menu{opacity:1;visibility:visible;transform:translate(-50%,10px)}
+.drop-menu a{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:11px;font-size:.9rem;font-weight:600;color:var(--ink-soft);text-decoration:none;transition:background .16s,color .16s}
+.drop-menu a:hover{background:var(--sky-wash);color:var(--navy)}
+.drop-menu .all{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;color:var(--navy)}
+.chev{width:11px;height:11px;transition:transform .22s}
+.drop.open .chev{transform:rotate(180deg)}
+.nav .btn{margin-left:12px;padding:13px 26px}
+@media(max-width:1023px){.nav{display:none}.hdr-in,.hdr.stuck .hdr-in{height:66px}}
+</style>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="hdr-logo" href="#top" aria-label="Maximus Education and Migration, home">
+      <img class="lg lg-light" src="img/logo-light.svg" alt="Maximus Education &amp; Migration" width="200" height="40">
+      <img class="lg lg-dark" src="img/logo-dark.svg" alt="" aria-hidden="true" width="200" height="40">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#top">Home</a>
+      <div class="drop" id="drop">
+        <button type="button" aria-expanded="false" aria-haspopup="true" id="dropBtn">Country
+          <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="drop-menu" role="menu">
+          <a href="#study-in-canada"><span>🇨🇦</span>Canada</a>
+          <a href="#study-in-south-korea"><span>🇰🇷</span>South Korea</a>
+          <a href="#study-in-europe"><span>🇪🇺</span>Study in Europe</a>
+          <a href="#study-in-australia"><span>🇦🇺</span>Australia</a>
+          <a href="#study-in-malaysia"><span>🇲🇾</span>Malaysia</a>
+          <a href="#study-in-newzealand"><span>🇳🇿</span>New Zealand</a>
+          <a href="#study-in-uk"><span>🇬🇧</span>UK</a>
+          <a href="#study-abroad" class="all">All destinations</a>
+        </div>
+      </div>
+      <a href="#services-page">Services</a>
+      <a href="#find-a-course">Courses</a>
+      <a href="#about-us">About</a>
+      <a href="#book-counseling" class="btn btn-primary">Book Counseling</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+/* 2. Hero — cinematic photograph, mesh glow, a glass search card that
+   overlaps the band below so the page reads as layered, not stacked. */
+.hero{position:relative;isolation:isolate;min-height:92vh;display:flex;align-items:center;padding:150px 0 170px;background:var(--navy-black);color:#fff;overflow:hidden}
+.hero .shot{position:absolute;inset:0;z-index:-3}
+.hero .shot img{width:100%;height:100%!important;object-fit:cover;object-position:center 30%;transform:scale(1.06);animation:slowpan 26s ease-in-out infinite alternate}
+@keyframes slowpan{to{transform:scale(1.14) translate3d(-1.5%,-1%,0)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(90% 70% at 12% 42%,rgba(7,28,46,.94) 0%,rgba(7,28,46,.78) 42%,rgba(7,28,46,.35) 75%,rgba(7,28,46,.18) 100%),
+  linear-gradient(180deg,rgba(7,28,46,.82) 0%,rgba(7,28,46,.1) 28%,rgba(7,28,46,.3) 70%,rgba(7,28,46,.9) 100%)}
+.hero::after{content:"";position:absolute;z-index:-1;width:720px;height:720px;right:-200px;top:-220px;border-radius:50%;filter:blur(110px);background:radial-gradient(circle,rgba(43,154,211,.4),transparent 68%)}
+.hero-in{display:grid;grid-template-columns:1.06fr .94fr;gap:66px;align-items:center;width:100%}
+.hero .badge{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border-radius:999px;padding:9px 18px;font-size:.79rem;font-weight:600;letter-spacing:.01em}
+.hero .badge i{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(230,138,36,.26);display:block}
+.hero h1{font-size:clamp(2.7rem,5.9vw,4.7rem);font-weight:600;letter-spacing:-.042em;line-height:.99;margin:26px 0 0}
+.hero h1 .accent{display:block;background:linear-gradient(100deg,var(--sky-soft) 0%,var(--sky) 42%,var(--orange) 118%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{margin:26px 0 0;max-width:33rem;font-size:1.1rem;line-height:1.66;color:rgba(255,255,255,.84)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:13px;margin-top:38px}
+.trust{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:44px 0 0;padding-top:28px;border-top:1px solid rgba(255,255,255,.17)}
+.trust span.lbl{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-right:4px}
+.trust li{list-style:none;border:1px solid rgba(255,255,255,.26);border-radius:8px;padding:6px 12px;font-size:.7rem;font-weight:700;letter-spacing:.07em;color:rgba(255,255,255,.78)}
+.trust ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+/* glass search card */
+.search{position:relative;background:rgba(255,255,255,.97);border-radius:24px;padding:30px;box-shadow:var(--sh-3),0 50px 90px -40px rgba(0,0,0,.8);color:var(--ink)}
+.search::before{content:"";position:absolute;inset:-1px;border-radius:25px;background:linear-gradient(140deg,rgba(255,255,255,.9),rgba(43,154,211,.25),rgba(230,138,36,.25));z-index:-1}
+.search h2{font-family:var(--display);font-size:.74rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--navy);margin:0 0 20px;display:flex;align-items:center;gap:11px}
+.search h2::before{content:"";width:18px;height:12px;background:linear-gradient(120deg,var(--orange),var(--orange-deep));clip-path:polygon(32% 0,100% 0,68% 100%,0 100%);flex:none}
+.fields{display:grid;gap:13px}
+label.fl{display:block;font-size:.69rem;font-weight:700;color:var(--ink-mute);text-transform:uppercase;letter-spacing:.11em;margin-bottom:7px}
+select,input,textarea{width:100%;font-family:var(--body);font-size:.94rem;font-weight:500;color:var(--ink);background:var(--grey);border:1px solid var(--line);border-radius:12px;padding:14px 16px;appearance:none;transition:border-color .18s,box-shadow .18s,background .18s}
+select{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' stroke='%237C8794' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;padding-right:38px}
+select:focus,input:focus,textarea:focus{outline:none;background:#fff;border-color:var(--sky);box-shadow:0 0 0 4px rgba(43,154,211,.14)}
+.search .btn{width:100%;margin-top:18px}
+.search .hint{margin:14px 0 0;font-size:.79rem;font-weight:600;color:var(--ink-mute);text-align:center}
+.scrollcue{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:grid;place-items:center;gap:9px;font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.scrollcue i{display:block;width:1px;height:42px;background:linear-gradient(to bottom,rgba(255,255,255,.55),transparent);animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%,100%{opacity:.25;transform:scaleY(.6);transform-origin:top}50%{opacity:1;transform:scaleY(1)}}
+@media(max-width:1000px){.hero{min-height:0;padding:118px 0 96px}.hero-in{grid-template-columns:1fr;gap:40px}.scrollcue{display:none}.hero-cta .btn{flex:1 1 auto}}
+</style>
+
+<main id="top">
+<div id="v-home" class="view">
+<section class="hero">
+  <div class="shot"><img src="img/hero.jpg" alt="Maximus students celebrating at graduation" width="1360" height="821" fetchpriority="high"></div>
+  <div class="wrap hero-in">
+    <div>
+      <p class="badge reveal"><i></i> Serving students since 2014 · 3,100 Visa Success</p>
+      <h1 class="reveal">Study Abroad from Bangladesh,<span class="accent">Made Simple</span></h1>
+      <p class="sub reveal">Course selection to visa, under one roof. Sit with a counselor, find out what your results and budget can actually get you, and get the file prepared properly the first time.</p>
+      <div class="hero-cta reveal">
+        <a href="#book-counseling" class="btn btn-primary">Start Your Journey
+          <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="#destinations" class="btn btn-glass">Compare destinations</a>
+      </div>
+      <div class="trust reveal">
+        <span class="lbl">Accredited by</span>
+        <ul><li>FADCAB</li><li>ASIC</li><li>QEAC AUSTRALIA</li><li>ISANA</li><li>MIGRATION AGENT</li></ul>
+      </div>
+    </div>
+
+    <form class="search reveal" id="courseSearch">
+      <h2>Find your course</h2>
+      <div class="fields">
+        <div><label class="fl" for="f-dest">Destination</label>
+          <select id="f-dest"><option value="">Any destination</option>
+            <option>Canada</option><option>South Korea</option><option>Australia</option>
+            <option>Malaysia</option><option>New Zealand</option><option>UK</option>
+            <option>Germany</option><option>Netherlands</option><option>Finland</option></select></div>
+        <div><label class="fl" for="f-level">Study level</label>
+          <select id="f-level"><option value="">Any study level</option>
+            <option>Foundation</option><option>Diploma</option><option>Bachelor</option>
+            <option>Master's</option><option>PhD</option></select></div>
+        <div><label class="fl" for="f-subject">Subject</label>
+          <select id="f-subject"><option value="">Any subject</option>
+            <option>Computer Science and IT</option><option>Business and Management</option>
+            <option>Engineering</option><option>Health and Nursing</option>
+            <option>Data Science</option><option>Accounting and Finance</option></select></div>
+      </div>
+      <button type="submit" class="btn btn-navy">Search courses
+        <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="hint" id="searchHint">80 programs across 7 destinations</p>
+    </form>
+  </div>
+  <div class="scrollcue" aria-hidden="true"><i></i>Scroll</div>
+</section>
+
+<style>
+/* 3. About + stats — asymmetric collage, counting numbers, floating badge */
+.about-wrap{position:relative;background:var(--paper)}
+.about{display:grid;grid-template-columns:1.02fr .98fr;gap:76px;align-items:center}
+.collage{position:relative;display:grid;grid-template-columns:1.12fr .88fr;grid-template-rows:auto auto;gap:18px}
+.collage figure{margin:0;overflow:hidden;border-radius:var(--r);box-shadow:var(--sh-2)}
+.collage img{width:100%;transition:transform .9s cubic-bezier(.2,.7,.3,1)}
+.collage figure:hover img{transform:scale(1.06)}
+.collage .a{grid-row:span 2;aspect-ratio:3/4}
+.collage .a img,.collage .b img,.collage .c img{height:100%!important;object-fit:cover}
+.collage .b{aspect-ratio:4/3;margin-top:34px}
+.collage .c{aspect-ratio:1/1}
+.collage .chip{position:absolute;left:-26px;bottom:52px;background:linear-gradient(130deg,var(--navy) 0%,var(--navy-deep) 100%);color:#fff;border-radius:var(--r);padding:20px 26px;box-shadow:var(--sh-3);min-width:168px}
+.collage .chip b{display:block;font-family:var(--display);font-size:2.3rem;font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.collage .chip span{display:block;margin-top:6px;font-size:.76rem;font-weight:600;color:rgba(255,255,255,.72)}
+.collage .dot{position:absolute;right:-18px;top:-18px;width:74px;height:74px;border-radius:50%;background:linear-gradient(130deg,var(--orange),var(--orange-deep));display:grid;place-items:center;box-shadow:0 18px 34px -14px rgba(203,98,43,.9);z-index:2}
+.collage .dot svg{width:30px;height:21px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:36px 0 0}
+.stat{background:var(--grey);border:1px solid var(--line);border-radius:var(--r-sm);padding:22px 20px;position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;top:0;left:0;width:52px;height:3px;background:linear-gradient(90deg,var(--orange),var(--orange-deep));clip-path:polygon(0 0,100% 0,86% 100%,0 100%)}
+.stat b{display:block;font-family:var(--display);font-size:2.15rem;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:8px;font-size:.8rem;font-weight:500;color:var(--ink-mute)}
+@media(max-width:1000px){.about{grid-template-columns:1fr;gap:56px}.collage .chip{left:0}}
+@media(max-width:520px){.stat-row{grid-template-columns:1fr 1fr}.collage .dot{display:none}}
+</style>
+
+<section class="sec about-wrap" id="about">
+  <div class="glow" aria-hidden="true"></div>
+  <span class="wm" aria-hidden="true">01</span>
+  <div class="wrap">
+    <div class="about">
+      <div class="reveal">
+        <p class="eyebrow">About Maximus</p>
+        <h2 class="h2">Hello, We Are<br>Maximus Education</h2>
+        <p class="lede">We have been placing Bangladeshi students since 2014. In that time 3,100 students have received their visas through our offices, across seven destinations. We tell you in the first session what is realistic, and we say no when a plan will not work.</p>
+        <p class="lede" style="margin-top:14px">Counseling, admission support and visa guidance are free. You pay universities and governments directly, never through us.</p>
+        <div class="stat-row">
+          <div class="stat"><b data-count="12">0</b><span>Years of success</span></div>
+          <div class="stat"><b data-count="3100" data-comma="1">0</b><span>Visa successes</span></div>
+          <div class="stat"><b data-count="7">0</b><span>Destinations</span></div>
+        </div>
+        <p style="margin-top:34px">
+          <a href="#about" class="btn btn-ghost">Read our story
+            <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </p>
+      </div>
+
+      <div class="collage reveal">
+        <span class="dot" aria-hidden="true">
+          <svg viewBox="0 0 30 21" fill="none"><path d="M2 10.5h24M20 3l7 7.5-7 7.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <figure class="a"><img src="img/office1.jpg" alt="A counseling session at the Maximus Banani office" loading="lazy"></figure>
+        <figure class="b"><img src="img/office2.jpg" alt="Maximus counselors reviewing a student file" loading="lazy"></figure>
+        <figure class="c"><img src="img/office4.jpg" alt="Students at a Maximus pre-departure briefing" loading="lazy"></figure>
+        <div class="chip"><b data-count="2014">0</b><span>Serving students since</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* 4. Destinations — bento: one hero card, six beside it, all with image zoom */
+.dest-wrap{background:linear-gradient(180deg,var(--grey) 0%,#fff 100%);border-top:1px solid var(--line)}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.dcard{position:relative;display:block;overflow:hidden;border-radius:var(--r);text-decoration:none;color:#fff;background:var(--navy-ink);box-shadow:var(--sh-2);transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s}
+.dcard:hover{transform:translateY(-6px);box-shadow:var(--sh-3)}
+.dcard img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.3,1)}
+.dcard:hover img{transform:scale(1.09)}
+.dcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,28,46,.12) 0%,rgba(7,28,46,.52) 52%,rgba(7,28,46,.9) 100%)}
+.dcard .inner{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:26px}
+.dcard .flag{position:absolute;top:22px;left:22px;z-index:3;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;font-size:1.4rem;line-height:1;box-shadow:0 8px 20px -8px rgba(0,0,0,.7)}
+.dcard h3{font-size:1.3rem;font-weight:600;letter-spacing:-.022em}
+.dcard p{margin:9px 0 0;font-size:.89rem;line-height:1.55;color:rgba(255,255,255,.8);max-width:30rem}
+.dcard .more{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:.84rem;font-weight:700}
+.dcard .more svg{transition:transform .25s cubic-bezier(.2,.7,.3,1)}
+.dcard:hover .more svg{transform:translateX(5px)}
+.dcard.feature{grid-column:span 2;grid-row:span 2;min-height:430px}
+.dcard.feature h3{font-size:1.9rem}
+.dcard.feature p{font-size:.97rem}
+.dcard.std{min-height:205px}
+/* the last two widen so the bottom row fills the grid */
+.dcard.std:nth-last-child(-n+2){grid-column:span 2;min-height:230px}
+.dcard.std:nth-last-child(-n+2) h3{font-size:1.3rem}
+.dcard.std:nth-last-child(-n+2) p{font-size:.9rem}
+.dcard.std h3{font-size:1.08rem}
+.dcard.std p{font-size:.83rem;margin-top:6px}
+@media(max-width:1000px){.bento{grid-template-columns:1fr 1fr}.dcard.feature{grid-column:span 2;grid-row:auto;min-height:320px}.dcard.std:nth-last-child(-n+2){grid-column:span 1}}
+@media(max-width:560px){.bento{grid-template-columns:1fr}.dcard.feature,.dcard.std:nth-last-child(-n+2){grid-column:span 1}}
+</style>
+
+<section class="sec dest-wrap" id="destinations">
+  <span class="wm" aria-hidden="true">02</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Destinations</p>
+        <h2 class="h2">Where Do You Want to Study?</h2>
+        <p class="lede">Seven destinations, each with its own fees, intakes, work rights and visa rules. Open any one for the current figures and the official source behind them.</p>
+      </div>
+      <a href="#destinations" class="btn btn-ghost">All destinations
+        <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="bento reveal" id="bento"></div>
+  </div>
+</section>
+
+<style>
+/* 5. Services — numbered cards, accent bar grows on hover */
+.svc-grid{grid-template-columns:repeat(3,1fr)}
+.svc{position:relative;display:block;padding:32px 28px 28px;background:#fff;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;overflow:hidden;box-shadow:var(--sh-1);transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s,border-color .3s}
+.svc::before{content:"";position:absolute;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--orange),var(--orange-deep));transition:width .45s cubic-bezier(.2,.7,.3,1)}
+.svc:hover{transform:translateY(-6px);box-shadow:var(--sh-3);border-color:transparent}
+.svc:hover::before{width:100%}
+.svc .n{font-family:var(--display);font-size:.8rem;font-weight:700;letter-spacing:.1em;color:var(--sky);display:block}
+.svc h3{margin:16px 0 0;font-size:1.14rem;font-weight:600;letter-spacing:-.016em}
+.svc p{margin:11px 0 0;font-size:.9rem;line-height:1.62;color:var(--ink-soft)}
+.svc .go{margin-top:20px}
+.svc:hover .go svg{transform:translateX(5px)}
+@media(max-width:1000px){.svc-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.svc-grid{grid-template-columns:1fr}}
+</style>
+
+<section class="sec" id="services">
+  <div class="glow" aria-hidden="true"></div>
+  <span class="wm" aria-hidden="true">03</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">What we do</p>
+        <h2 class="h2">Services for Students</h2>
+        <p class="lede">Six services, all free to you. We are paid by the institutions you enrol with, and we will tell you when the right option is one we do not represent.</p>
+      </div>
+    </div>
+    <div class="grid svc-grid reveal" id="svcGrid"></div>
+  </div>
+</section>
+
+<style>
+/* 6. Process — a dark band with a chevron timeline */
+.proc{background:linear-gradient(135deg,var(--navy-black) 0%,var(--navy-ink) 46%,var(--navy-deep) 100%);color:#fff;overflow:hidden;position:relative}
+.proc::before{content:"";position:absolute;width:760px;height:760px;right:-240px;top:-260px;border-radius:50%;filter:blur(120px);background:radial-gradient(circle,rgba(43,154,211,.3),transparent 70%)}
+.proc::after{content:"";position:absolute;width:620px;height:620px;left:-240px;bottom:-280px;border-radius:50%;filter:blur(120px);background:radial-gradient(circle,rgba(230,138,36,.22),transparent 70%)}
+.proc .wrap{position:relative;z-index:2}
+.rail{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:8px}
+.rail::before{content:"";position:absolute;top:34px;left:9%;right:9%;height:2px;background:linear-gradient(90deg,transparent,rgba(43,154,211,.55) 18%,rgba(230,138,36,.55) 82%,transparent)}
+.stepc{position:relative;text-align:center;padding:0 10px}
+.stepc .mark{position:relative;z-index:2;width:70px;height:70px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(8px);font-family:var(--display);font-size:1.35rem;font-weight:700;letter-spacing:-.03em}
+.stepc.on .mark{background:linear-gradient(140deg,var(--orange),var(--orange-deep));border-color:transparent;box-shadow:0 16px 34px -14px rgba(230,138,36,.95)}
+.stepc h3{margin:24px 0 0;font-size:1.3rem;font-weight:600;letter-spacing:-.02em}
+.stepc p{margin:12px auto 0;max-width:30ch;font-size:.92rem;line-height:1.65;color:rgba(255,255,255,.72)}
+@media(max-width:860px){.rail{grid-template-columns:1fr;gap:38px}.rail::before{top:0;bottom:0;left:50%;right:auto;width:2px;height:auto;background:linear-gradient(180deg,transparent,rgba(43,154,211,.5),rgba(230,138,36,.5),transparent)}}
+</style>
+
+<section class="sec proc">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:56px" class="reveal">
+      <p class="eyebrow light">The process</p>
+      <h2 class="h2">How We Work</h2>
+      <p class="lede light" style="margin-left:auto;margin-right:auto;text-align:center">Three steps, nine to twelve months from the first session to departure.</p>
+    </div>
+    <div class="rail reveal">
+      <div class="stepc on"><div class="mark">01</div><h3>Consult</h3><p>A free 45-minute session. We look at your results, your budget and your plans after graduation, and give you a shortlist you can actually get into.</p></div>
+      <div class="stepc on"><div class="mark">02</div><h3>Apply</h3><p>We prepare the applications, check every document before it goes, chase the admissions office, and get your offer and deposit sorted.</p></div>
+      <div class="stepc on"><div class="mark">03</div><h3>Fly</h3><p>Financial documents, statement of purpose, biometrics and submission. Then the pre-departure briefing before you leave.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* 7. Courses — filtered live by the hero search */
+.course-grid{grid-template-columns:repeat(4,1fr)}
+.course{position:relative;padding:24px;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;box-shadow:var(--sh-1);transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s,border-color .3s}
+.course:hover{transform:translateY(-6px);box-shadow:var(--sh-3);border-color:transparent}
+.course .top{display:flex;gap:14px;align-items:flex-start}
+.course .uni{width:46px;height:46px;flex:none;border-radius:13px;background:linear-gradient(140deg,var(--navy),var(--navy-deep));color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:.8rem;box-shadow:0 10px 20px -10px rgba(20,70,108,.9)}
+.course .top p{margin:0;font-size:.78rem;font-weight:600;color:var(--ink-mute)}
+.course h3{margin:4px 0 0;font-size:1rem;font-weight:600;line-height:1.34;letter-spacing:-.012em}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 0;padding:0;list-style:none}
+.course dl{margin:17px 0 0;padding-top:15px;border-top:1px solid var(--line);display:grid;gap:9px;font-size:.84rem;flex:1}
+.course dl>div{display:flex;justify-content:space-between;gap:14px}
+.course dt{color:var(--ink-mute);flex:none}
+.course dd{margin:0;text-align:right;color:var(--ink-soft);font-weight:500}
+.course dd.fee{font-weight:700;color:var(--navy)}
+.course:hover .go svg{transform:translateX(5px)}
+.empty{grid-column:1/-1;padding:52px;text-align:center;border:1px dashed var(--line);border-radius:var(--r);color:var(--ink-soft);background:var(--grey)}
+@media(max-width:1100px){.course-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.course-grid{grid-template-columns:1fr}}
+</style>
+
+<section class="sec" id="courses">
+  <span class="wm" aria-hidden="true">04</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Courses</p>
+        <h2 class="h2">Discover Top Courses<br>and Universities</h2>
+        <p class="lede">A sample from the Course Finder. The search at the top of this page filters it live.</p>
+      </div>
+      <a href="#courses" class="btn btn-ghost">View all courses
+        <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="grid course-grid reveal" id="courseGrid"></div>
+  </div>
+</section>
+
+<style>
+/* 8. Testimonials — swipeable cards with an oversized quote mark */
+.tst{background:linear-gradient(180deg,#fff 0%,var(--grey) 100%);border-top:1px solid var(--line)}
+.rail-x{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:none}
+.rail-x::-webkit-scrollbar{display:none}
+.rail-x>*{scroll-snap-align:start;flex:0 0 clamp(270px,27%,330px);min-width:0}
+.tcard{position:relative;display:flex;flex-direction:column;padding:30px 26px 26px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-1);overflow:hidden}
+.tcard::before{content:"\201C";position:absolute;top:-20px;right:14px;font-family:var(--display);font-size:9rem;line-height:1;color:var(--sky);opacity:.1}
+.who{display:flex;align-items:center;gap:14px}
+.av{width:50px;height:50px;flex:none;border-radius:50%;background:linear-gradient(140deg,var(--navy),var(--sky));color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:.9rem}
+.who p{margin:0;font-size:.95rem;font-weight:700}
+.who span{display:block;font-size:.79rem;color:var(--ink-mute);margin-top:2px}
+.stars{display:flex;gap:3px;margin:18px 0 0}
+.tcard .q{margin:12px 0 0;font-size:.93rem;line-height:1.64;color:var(--ink-soft);flex:1;position:relative;z-index:2}
+.tcard .tag{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:7px}
+.railbtns{display:flex;gap:10px}
+.rbtn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer;box-shadow:var(--sh-1);transition:background .2s,transform .2s,border-color .2s}
+.rbtn:hover{background:var(--sky-wash);border-color:var(--sky);transform:translateY(-2px)}
+</style>
+
+<section class="sec tst">
+  <span class="wm" aria-hidden="true">05</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Students</p>
+        <h2 class="h2">What Our Students Say</h2>
+        <p class="lede">Every story here is published with the student&rsquo;s written consent.</p>
+      </div>
+      <div class="railbtns">
+        <button class="rbtn" type="button" data-rail="tstRail" data-dir="-1" aria-label="Previous stories"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H4M7.5 4l-4 4 4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="rbtn" type="button" data-rail="tstRail" data-dir="1" aria-label="Next stories"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <div class="rail-x reveal" id="tstRail"></div>
+    <p class="cap">Outcome lines written by Maximus. Replace with each student&rsquo;s own words from the CMS before launch.</p>
+  </div>
+</section>
+
+<style>
+/* 9 + 10 + 11. Press, events and news — image-led cards */
+.mcard,.ncard{display:block;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;box-shadow:var(--sh-1);transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s,border-color .3s}
+.mcard:hover,.ncard:hover{transform:translateY(-6px);box-shadow:var(--sh-3);border-color:transparent}
+.thumb{position:relative;aspect-ratio:16/9;overflow:hidden}
+.thumb img{width:100%;height:100%!important;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.3,1)}
+.mcard:hover .thumb img,.ncard:hover .thumb img{transform:scale(1.07)}
+.thumb .tag{position:absolute;top:14px;left:14px;z-index:2}
+.mbody,.nbody{padding:22px}
+.mbody .outlet{margin:0;font-size:.73rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
+.mbody h3,.nbody h3{margin:8px 0 0;font-size:1.03rem;font-weight:600;line-height:1.4;letter-spacing:-.012em}
+.mbody p,.nbody p{margin:10px 0 0;font-size:.88rem;line-height:1.6;color:var(--ink-soft)}
+.meta{display:flex;align-items:center;gap:10px;font-size:.78rem;color:var(--ink-mute)}
+.m3{grid-template-columns:repeat(3,1fr)}
+.m4{grid-template-columns:repeat(4,1fr)}
+/* events */
+.ev{background:var(--grey);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ecard{display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-1);transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s}
+.ecard:hover{transform:translateY(-6px);box-shadow:var(--sh-3)}
+.ecard .thumb{aspect-ratio:21/9}
+.ecard .date{position:absolute;bottom:-26px;left:22px;z-index:3;width:62px;height:62px;border-radius:15px;background:linear-gradient(140deg,var(--navy),var(--navy-deep));color:#fff;display:grid;place-content:center;text-align:center;line-height:1;box-shadow:0 14px 28px -12px rgba(12,44,71,.9)}
+.ecard .date b{font-family:var(--display);font-size:1.22rem;font-weight:700}
+.ecard .date span{font-size:.62rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-top:3px;display:block}
+.ebody{padding:40px 22px 22px;display:flex;flex-direction:column;flex:1}
+.ebody h3{margin:12px 0 0;font-size:1.05rem;font-weight:600;line-height:1.38}
+.ebody p{margin:10px 0 0;font-size:.88rem;line-height:1.6;color:var(--ink-soft);flex:1}
+.ebody .where{margin:12px 0 18px;font-size:.81rem;font-weight:600;color:var(--ink-mute)}
+@media(max-width:1100px){.m4{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.m3{grid-template-columns:1fr}}
+@media(max-width:600px){.m4{grid-template-columns:1fr}}
+</style>
+
+<section class="sec" id="home-media">
+  <span class="wm" aria-hidden="true">06</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Press</p>
+        <h2 class="h2">Maximus in Media &amp; Press</h2>
+        <p class="lede">Television, newspaper and online coverage of our students and our work.</p>
+      </div>
+      <a href="#home-media" class="btn btn-ghost">View all coverage
+        <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="grid m3 reveal" id="mediaGrid"></div>
+    <p class="cap">Placeholder coverage. Media &amp; Press also builds trust for GEO (plan p.11).</p>
+  </div>
+</section>
+
+<section class="sec ev" id="home-events">
+  <span class="wm" aria-hidden="true">07</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Events</p>
+        <h2 class="h2">Upcoming Study Abroad Events</h2>
+        <p class="lede">Spot assessments, seminars and fairs across our offices and online. Free to attend.</p>
+      </div>
+      <a href="#home-events" class="btn btn-ghost">See all events
+        <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="grid m3 reveal" id="evGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="home-news">
+  <div class="glow" aria-hidden="true"></div>
+  <span class="wm" aria-hidden="true">08</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Blog</p>
+        <h2 class="h2">News and Updates</h2>
+        <p class="lede">Guides written and reviewed by our counselors, with the official source behind every figure.</p>
+      </div>
+      <a href="#home-news" class="btn btn-ghost">All articles
+        <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="grid m4 reveal" id="newsGrid"></div>
+  </div>
+</section>
+
+<style>
+/* 12. CTA — photograph, orange wash, glass form lifted off the band */
+.cta{position:relative;isolation:isolate;overflow:hidden;background:var(--orange-deep);color:#fff;padding:108px 0}
+.cta .shot{position:absolute;inset:0;z-index:-3}
+.cta .shot img{width:100%;height:100%!important;object-fit:cover}
+.cta::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(104deg,rgba(203,98,43,.97) 0%,rgba(230,138,36,.92) 46%,rgba(203,98,43,.72) 100%)}
+.cta::after{content:"";position:absolute;z-index:-1;width:640px;height:640px;left:-200px;bottom:-240px;border-radius:50%;filter:blur(110px);background:radial-gradient(circle,rgba(12,44,71,.5),transparent 70%)}
+.cta-in{display:grid;grid-template-columns:1fr .86fr;gap:64px;align-items:center}
+.cta h2{font-size:clamp(2.1rem,3.9vw,3.2rem);font-weight:600;letter-spacing:-.034em;line-height:1.03;margin:0}
+.ticks{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:13px;font-size:.98rem}
+.ticks li{display:flex;gap:13px;align-items:flex-start}
+.ticks svg{flex:none;margin-top:2px}
+.fcard{background:rgba(7,28,46,.72);backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:34px;box-shadow:var(--sh-3),0 40px 80px -34px rgba(0,0,0,.75)}
+.fcard h3{font-size:1.25rem;font-weight:600;color:#fff;margin:0 0 6px;letter-spacing:-.018em}
+.fcard p.small{margin:0 0 22px;font-size:.88rem;color:rgba(255,255,255,.68)}
+.fcard label.fl{color:rgba(255,255,255,.72)}
+.fcard .field+.field{margin-top:14px}
+.fcard input,.fcard select{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22);color:#fff}
+.fcard input::placeholder{color:rgba(255,255,255,.44)}
+.fcard input:focus,.fcard select:focus{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.6);box-shadow:0 0 0 4px rgba(255,255,255,.1)}
+.fcard select{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' stroke='rgba(255,255,255,.65)' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.fcard select option{color:var(--ink)}
+.fcard .btn{width:100%;margin-top:22px}
+.fcard .note{margin:14px 0 0;font-size:.77rem;line-height:1.5;color:rgba(255,255,255,.58);text-align:center}
+.done{display:none;text-align:center;padding:30px 0}
+.done .tick{width:60px;height:60px;margin:0 auto 16px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.done b{display:block;font-family:var(--display);font-size:1.2rem;color:#fff;margin-bottom:8px}
+.done span{font-size:.9rem;color:rgba(255,255,255,.76)}
+.sent .done{display:block}
+.sent .fields-wrap{display:none}
+@media(max-width:1000px){.cta-in{grid-template-columns:1fr;gap:44px}.cta{padding:76px 0}}
+</style>
+
+<section class="cta" id="counseling">
+  <div class="shot"><img src="img/cta.jpg" alt="" width="880" height="820" loading="lazy"></div>
+  <div class="wrap cta-in">
+    <div class="reveal">
+      <p class="eyebrow" style="color:rgba(255,255,255,.88)">Free counseling</p>
+      <h2>Get Free Counseling Today</h2>
+      <p class="lede" style="color:rgba(255,255,255,.9)">Leave your number and a counselor will call you within one working day. Bring your results to the session and you will leave with a shortlist, not a brochure.</p>
+      <ul class="ticks">
+        <li><svg width="21" height="21" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="rgba(255,255,255,.28)"/><path d="m5.6 9.2 2.2 2.2 4.6-4.8" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>No fee for counseling, admission or visa guidance</li>
+        <li><svg width="21" height="21" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="rgba(255,255,255,.28)"/><path d="m5.6 9.2 2.2 2.2 4.6-4.8" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Offices in Dhaka, Chattogram and Sylhet</li>
+        <li><svg width="21" height="21" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="rgba(255,255,255,.28)"/><path d="m5.6 9.2 2.2 2.2 4.6-4.8" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Office visit or virtual session</li>
+      </ul>
+    </div>
+    <form class="fcard reveal" id="leadForm">
+      <h3>Book your session</h3>
+      <p class="small">A counselor calls within one working day.</p>
+      <div class="fields-wrap">
+        <div class="field"><label class="fl" for="l-name">Full name</label><input id="l-name" name="name" type="text" placeholder="Your full name" required></div>
+        <div class="field"><label class="fl" for="l-phone">Mobile number</label><input id="l-phone" name="phone" type="tel" placeholder="01XXXXXXXXX" required></div>
+        <div class="field"><label class="fl" for="l-country">Preferred country</label>
+          <select id="l-country" name="country" required><option value="">Select</option>
+            <option>Canada</option><option>South Korea</option><option>Study in Europe</option>
+            <option>Australia</option><option>Malaysia</option><option>New Zealand</option><option>UK</option></select></div>
+        <button type="submit" class="btn btn-primary">Book Counseling
+          <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <p class="note">We will not share your details with anyone else.</p>
+      </div>
+      <div class="done" role="status">
+        <div class="tick"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m9 16.5 4.5 4.5L23 11" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <b>Thank you.</b><span>A counselor will call you within one working day.</span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+/* 13. Partner universities — an infinite marquee reads richer than a grid */
+.marq{position:relative;overflow:hidden;padding:14px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.marq-track{display:flex;gap:18px;width:max-content;animation:scrollx 48s linear infinite}
+.marq:hover .marq-track{animation-play-state:paused}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+.marq li{list-style:none;flex:none;width:188px;height:104px;display:grid;place-items:center;padding:20px;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);box-shadow:var(--sh-1)}
+.marq img{max-height:100%;width:auto;height:auto;object-fit:contain;filter:grayscale(1);opacity:.55;transition:filter .3s,opacity .3s}
+.marq li:hover img{filter:none;opacity:1}
+</style>
+
+<section class="sec" id="partners" style="padding-bottom:84px">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:44px" class="reveal">
+      <p class="eyebrow">Partners</p>
+      <h2 class="h2">Our Partner Universities</h2>
+      <p class="lede" style="margin-left:auto;margin-right:auto;text-align:center">Institutions we work with directly across our seven destinations. Only institutions Maximus actually works with appear here.</p>
+    </div>
+  </div>
+  <div class="marq reveal"><ul class="marq-track" id="marqA"></ul></div>
+  <div class="marq reveal" style="margin-top:18px"><ul class="marq-track" id="marqB" style="animation-duration:62s;animation-direction:reverse"></ul></div>
+</section>
+</div>
+<div id="v-dyn" class="view" hidden></div>
+</main>
+
+<style>
+/* 14. Footer — every page on the site, under a big quiet wordmark */
+.ftr{position:relative;background:linear-gradient(170deg,var(--navy-ink) 0%,var(--navy-black) 100%);color:#fff;padding:92px 0 0;overflow:hidden}
+.ftr::before{content:"";position:absolute;width:700px;height:700px;left:-260px;top:-300px;border-radius:50%;filter:blur(120px);background:radial-gradient(circle,rgba(43,154,211,.22),transparent 70%)}
+.ftr .wrap{position:relative;z-index:2}
+.ftr-top{display:grid;grid-template-columns:1.25fr repeat(4,1fr);gap:44px}
+.ftr-brand img{height:38px!important;width:auto}
+.ftr-brand p{margin:22px 0 0;max-width:20rem;font-size:.9rem;line-height:1.7;color:rgba(255,255,255,.64)}
+.social{display:flex;gap:11px;margin:26px 0 0;padding:0;list-style:none}
+.social a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.74);transition:border-color .2s,color .2s,background .2s,transform .2s}
+.social a:hover{border-color:transparent;background:var(--orange);color:#fff;transform:translateY(-3px)}
+.ftr h3{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sky-soft);margin:0 0 18px}
+.ftr ul.links{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.ftr ul.links a{font-size:.88rem;color:rgba(255,255,255,.68);text-decoration:none;transition:color .18s,padding-left .18s}
+.ftr ul.links a:hover{color:#fff;padding-left:5px}
+.offices{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:54px;padding-top:44px;border-top:1px solid rgba(255,255,255,.12)}
+.offices h4{margin:0;font-size:.9rem;font-weight:700}
+.offices address{margin:9px 0 0;font-style:normal;font-size:.84rem;line-height:1.7;color:rgba(255,255,255,.64)}
+.offices a{text-decoration:none}
+.offices a:hover{color:#fff}
+.ftr-bar{margin-top:40px;border-top:1px solid rgba(255,255,255,.12);padding:26px 0 34px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.ftr-bar ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.ftr-bar ul li{border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:6px 12px;font-size:.69rem;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.7)}
+.ftr-bar .legal{display:flex;flex-wrap:wrap;gap:18px;font-size:.81rem;color:rgba(255,255,255,.52)}
+.ftr-bar .legal a{text-decoration:none}
+.ftr-bar .legal a:hover{color:#fff}
+.ghost{font-family:var(--display);font-size:clamp(4rem,14vw,11rem);font-weight:700;letter-spacing:-.06em;line-height:.8;color:rgba(255,255,255,.04);text-align:center;margin:18px 0 -14px;user-select:none;pointer-events:none}
+@media(max-width:1000px){.ftr-top{grid-template-columns:1fr 1fr}.offices{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.ftr-top{grid-template-columns:1fr}.offices{grid-template-columns:1fr}}
+@media(max-width:1023px){.ftr{padding-bottom:84px}}
+</style>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      <div class="ftr-brand">
+        <img src="img/logo-light.svg" alt="Maximus Education &amp; Migration" width="200" height="40">
+        <p>Serving students since 2014. 3,100 Visa Success across 7 destinations. Counseling, admission and visa guidance are free.</p>
+        <ul class="social">
+          <li><a href="#" aria-label="Facebook"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M12.5 7H11a1 1 0 0 0-1 1v1.5h2.4l-.35 2.4H10V17H7.6v-5.1H6V9.5h1.6V8a3 3 0 0 1 3-3h1.9V7Z"/></svg></a></li>
+          <li><a href="#" aria-label="YouTube"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M18 7.6a2 2 0 0 0-1.4-1.4C15.3 5.9 10 5.9 10 5.9s-5.3 0-6.6.3A2 2 0 0 0 2 7.6 21 21 0 0 0 1.7 11 21 21 0 0 0 2 14.4a2 2 0 0 0 1.4 1.4c1.3.3 6.6.3 6.6.3s5.3 0 6.6-.3a2 2 0 0 0 1.4-1.4 21 21 0 0 0 .3-3.4 21 21 0 0 0-.3-3.4ZM8.4 13.1V8.9l3.5 2.1-3.5 2.1Z"/></svg></a></li>
+          <li><a href="#" aria-label="LinkedIn"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.2 8.2v8H3.7v-8h2.5Zm.2-2.4a1.4 1.4 0 1 1-2.9 0 1.4 1.4 0 0 1 2.9 0Zm9.9 5.6v4.8h-2.5v-4.4c0-1.1-.4-1.8-1.4-1.8-.8 0-1.2.5-1.4 1a1.7 1.7 0 0 0-.1.7v4.5H8.4s0-7.3 0-8h2.5v1.1c.3-.5 1-1.3 2.4-1.3 1.8 0 3 1.1 3 3.4Z"/></svg></a></li>
+          <li><a href="#" aria-label="Instagram"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 6.9a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2Zm0 5.1a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm4-5.3a.72.72 0 1 1-1.44 0 .72.72 0 0 1 1.44 0ZM13.3 3.5H6.7A3.2 3.2 0 0 0 3.5 6.7v6.6a3.2 3.2 0 0 0 3.2 3.2h6.6a3.2 3.2 0 0 0 3.2-3.2V6.7a3.2 3.2 0 0 0-3.2-3.2Zm2.1 9.8a2.1 2.1 0 0 1-2.1 2.1H6.7a2.1 2.1 0 0 1-2.1-2.1V6.7a2.1 2.1 0 0 1 2.1-2.1h6.6a2.1 2.1 0 0 1 2.1 2.1v6.6Z"/></svg></a></li>
+        </ul>
+      </div>
+      <div><h3>Study Destinations</h3><ul class="links">
+        <li><a href="#study-abroad">All Destinations</a></li><li><a href="#study-in-canada">Canada</a></li>
+        <li><a href="#study-in-south-korea">South Korea</a></li><li><a href="#study-in-australia">Australia</a></li>
+        <li><a href="#study-in-malaysia">Malaysia</a></li><li><a href="#study-in-newzealand">New Zealand</a></li>
+        <li><a href="#study-in-uk">UK</a></li></ul></div>
+      <div><h3>Study in Europe</h3><ul class="links">
+        <li><a href="#study-in-europe">Study in Europe</a></li><li><a href="#study-in-norway">Norway</a></li>
+        <li><a href="#study-in-finland">Finland</a></li><li><a href="#study-in-germany">Germany</a></li>
+        <li><a href="#study-in-lithuania">Lithuania</a></li><li><a href="#study-in-hungary">Hungary</a></li>
+        <li><a href="#study-in-romania">Romania</a></li><li><a href="#study-in-netherlands">Netherlands</a></li></ul></div>
+      <div><h3>Explore</h3><ul class="links">
+        <li><a href="#find-a-course">Course Finder</a></li><li><a href="#scholarships">Scholarships</a></li>
+        <li><a href="#events">Events</a></li><li><a href="#success-stories">Success Stories</a></li>
+        <li><a href="#home-media">Maximus in Media &amp; Press</a></li><li><a href="#blog">Blog / News</a></li>
+        <li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h3>Company</h3><ul class="links">
+        <li><a href="#about-us">About</a></li><li><a href="#services-page">Services</a></li>
+        <li><a href="#offices">Our Offices</a></li><li><a href="#contact">Contact Us</a></li>
+        <li><a href="#book-counseling">Book Counseling</a></li><li><a href="#free-assessment">Free Assessment</a></li>
+        <li><a href="#technical">Technical Blueprint</a></li></ul></div>
+    </div>
+
+    <div class="offices">
+      <div><h4>Banani</h4><address>House 7, Road 11, Banani<br>Dhaka 1213<br><a href="tel:+8801700000001">+880 1700 000001</a></address></div>
+      <div><h4>Dhanmondi</h4><address>House 00, Road 27, Dhanmondi<br>Dhaka 1209<br><a href="tel:+8801700000002">+880 1700 000002</a></address></div>
+      <div><h4>Chattogram</h4><address>Level 0, GEC Circle<br>Chattogram 4000<br><a href="tel:+8801700000003">+880 1700 000003</a></address></div>
+      <div><h4>Sylhet</h4><address>Level 0, Zindabazar<br>Sylhet 3100<br><a href="tel:+8801700000004">+880 1700 000004</a></address></div>
+    </div>
+
+    <div class="ftr-bar">
+      <ul><li>FADCAB</li><li>ASIC</li><li>QEAC AUSTRALIA</li><li>ISANA</li><li>MIGRATION AGENT</li></ul>
+      <div class="legal"><a href="#privacy-policy">Privacy Policy</a><a href="#terms">Terms</a><span>© 2026 Maximus Education &amp; Migration</span></div>
+    </div>
+    <p class="ghost" aria-hidden="true">MAXIMUS</p>
+  </div>
+</footer>
+
+<style>
+/* Mobile: the 5 header items become an app-style tab bar (plan p.5) */
+.tabbar{position:fixed;inset:auto 0 0 0;z-index:120;display:none;background:rgba(255,255,255,.96);backdrop-filter:blur(16px) saturate(1.4);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 24px -12px rgba(12,44,71,.4)}
+.tabbar ul{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;height:70px;margin:0;padding:0;list-style:none}
+.tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;background:none;border:0;font-family:var(--body);font-size:.63rem;font-weight:700;color:var(--ink-mute);text-decoration:none;cursor:pointer;padding:8px 0;transition:color .2s}
+.tabbar a.on{color:var(--navy)}
+.tabbar .mid{margin-top:-32px}
+.tabbar .mid a{width:62px;height:62px;border-radius:50%;background:linear-gradient(140deg,var(--orange),var(--orange-deep));color:#fff;justify-content:center;gap:2px;box-shadow:0 14px 28px -10px rgba(203,98,43,.95);font-size:.48rem;letter-spacing:.07em;text-transform:uppercase}
+.sheet{position:fixed;inset:0;z-index:130;display:none}
+.sheet.open{display:block}
+.sheet .scrim{position:absolute;inset:0;background:rgba(7,28,46,.55);backdrop-filter:blur(3px);border:0;width:100%}
+.sheet .panel{position:absolute;inset:auto 0 0 0;background:#fff;border-radius:26px 26px 0 0;padding:14px 22px calc(env(safe-area-inset-bottom) + 26px);box-shadow:0 -16px 50px rgba(7,28,46,.35);animation:rise .3s cubic-bezier(.2,.7,.3,1)}
+@keyframes rise{from{transform:translateY(100%)}}
+.sheet .grab{width:44px;height:4px;border-radius:999px;background:var(--line);margin:0 auto}
+.sheet h2{font-family:var(--display);font-size:.74rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--navy);margin:20px 0 14px}
+.sheet .opts{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:0;padding:0;list-style:none}
+.sheet .opts a{display:flex;align-items:center;gap:11px;min-height:52px;padding:0 15px;border:1px solid var(--line);border-radius:14px;font-size:.92rem;font-weight:600;text-decoration:none}
+.sheet .opts a:active{background:var(--sky-wash);border-color:var(--sky)}
+@media(max-width:1023px){.tabbar{display:block}}
+</style>
+
+<nav class="tabbar" aria-label="Mobile">
+  <ul>
+    <li><a href="#top" class="on"><svg width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4h-5v4H4a1 1 0 0 1-1-1V9.5Z"/></svg>Home</a></li>
+    <li><button type="button" id="sheetBtn" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3a13 13 0 0 1 0 14 13 13 0 0 1 0-14Z"/></svg>Country</button></li>
+    <li class="mid"><a href="#book-counseling" aria-label="Book Counseling"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="2"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4M7.5 12.5l1.8 1.8 3.2-3.4"/></svg>Book</a></li>
+    <li><a href="#services-page"><svg width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h14v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7ZM7.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/></svg>Service</a></li>
+    <li><a href="#about-us"><svg width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 9v4.5M10 6.6v.1"/></svg>About</a></li>
+  </ul>
+</nav>
+
+<div class="sheet" id="sheet">
+  <button class="scrim" type="button" aria-label="Close destinations" id="sheetClose"></button>
+  <div class="panel" role="dialog" aria-modal="true" aria-label="Destinations">
+    <div class="grab"></div>
+    <h2>Where do you want to study?</h2>
+    <ul class="opts">
+      <li><a href="#study-in-canada">🇨🇦 Canada</a></li><li><a href="#study-in-south-korea">🇰🇷 South Korea</a></li>
+      <li><a href="#study-in-europe">🇪🇺 Europe</a></li><li><a href="#study-in-australia">🇦🇺 Australia</a></li>
+      <li><a href="#study-in-malaysia">🇲🇾 Malaysia</a></li><li><a href="#study-in-newzealand">🇳🇿 New Zealand</a></li>
+      <li><a href="#study-in-uk">🇬🇧 UK</a></li><li><a href="#find-a-course">📚 Course Finder</a></li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const DESTS=[
+ {n:"Canada",f:"🇨🇦",img:"team",feat:1,h:"study-in-canada",b:"Work 24 hours a week while you study, stay up to three years after you graduate, and use that experience to apply for permanent residence."},
+ {n:"South Korea",h:"study-in-south-korea",f:"🇰🇷",img:"people1",b:"Low tuition, heavy government scholarships, and a tech industry that hires graduates."},
+ {n:"Australia",h:"study-in-australia",f:"🇦🇺",img:"australia",b:"Unlimited work rights in breaks and strong graduate visas."},
+ {n:"Malaysia",h:"study-in-malaysia",f:"🇲🇾",img:"malaysia",b:"British and Australian degrees at a fraction of the cost."},
+ {n:"New Zealand",h:"study-in-newzealand",f:"🇳🇿",img:"people2",b:"Small classes and a three-year post-study work visa."},
+ {n:"UK",h:"study-in-uk",f:"🇬🇧",img:"uk",b:"One-year master's degrees and two years of post-study work."},
+ {n:"Study in Europe",h:"study-in-europe",f:"🇪🇺",img:"people4",b:"Seven countries, low or no tuition, Schengen travel."}];
+
+const SERVICES=[
+ ["Student Counseling","A free session where we look at your results and tell you what is realistic — including when it is not."],
+ ["Course and University Selection","A shortlist built around your grades, budget and work plans, not around commission."],
+ ["University Admission","Application, documents, offer letter and deposit, handled end to end."],
+ ["Scholarship Support","Finding the awards you qualify for and preparing the application before the window closes."],
+ ["Visa Application Guidance","Financial documents, statement of purpose, biometrics and submission. This is where most files are lost."],
+ ["Pre-departure Briefing","What to pack, what to expect, and what to do in your first week."]];
+
+const COURSES=[
+ {name:"Bachelor of Computer Science",uni:"University of Toronto",ab:"UT",city:"Toronto",c:"Canada",lvl:"Bachelor",subj:"Computer Science and IT",intake:"September, January",entry:"HSC, GPA 4.0+ with Maths",eng:"IELTS 6.5",fee:"CAD 45,000 / year",sch:1},
+ {name:"Master of Data Science",uni:"University of British Columbia",ab:"UB",city:"Vancouver",c:"Canada",lvl:"Master's",subj:"Data Science",intake:"September",entry:"Bachelor in a quantitative field",eng:"IELTS 6.5",fee:"CAD 38,000 / year",sch:1},
+ {name:"MSc Computer Science",uni:"University of Manchester",ab:"UM",city:"Manchester",c:"UK",lvl:"Master's",subj:"Computer Science and IT",intake:"September, January",entry:"Bachelor in computing, 2:2 or above",eng:"IELTS 6.5",fee:"GBP 29,000 total",sch:1},
+ {name:"Master of Professional Accounting",uni:"Monash University",ab:"MU",city:"Melbourne",c:"Australia",lvl:"Master's",subj:"Accounting and Finance",intake:"February, July",entry:"Bachelor in any discipline",eng:"IELTS 6.5",fee:"AUD 46,000 / year",sch:1},
+ {name:"Bachelor of Electrical Engineering",uni:"KAIST",ab:"KA",city:"Daejeon",c:"South Korea",lvl:"Bachelor",subj:"Engineering",intake:"March, September",entry:"HSC Science, strong Physics and Maths",eng:"IELTS 5.5",fee:"KRW 7,500,000 / year",sch:1},
+ {name:"Bachelor of Computer Science (Hons)",uni:"Asia Pacific University",ab:"AP",city:"Kuala Lumpur",c:"Malaysia",lvl:"Bachelor",subj:"Computer Science and IT",intake:"January, May, September",entry:"HSC with Maths",eng:"IELTS 5.5",fee:"MYR 34,000 total",sch:1},
+ {name:"MSc Mechanical Engineering",uni:"RWTH Aachen University",ab:"RA",city:"Aachen",c:"Germany",lvl:"Master's",subj:"Engineering",intake:"October, April",entry:"Bachelor in Mechanical Engineering",eng:"IELTS 6.5",fee:"No tuition fee",sch:1},
+ {name:"Master of Information Technology",uni:"University of Auckland",ab:"UA",city:"Auckland",c:"New Zealand",lvl:"Master's",subj:"Computer Science and IT",intake:"February, July",entry:"Bachelor in computing or related",eng:"IELTS 6.5",fee:"NZD 42,000 / year",sch:1},
+ {name:"Bachelor of Nursing",uni:"University of Alberta",ab:"UA",city:"Edmonton",c:"Canada",lvl:"Bachelor",subj:"Health and Nursing",intake:"September",entry:"HSC Science with Biology and Chemistry",eng:"IELTS 6.5",fee:"CAD 34,000 / year",sch:1},
+ {name:"MSc Supply Chain Management",uni:"Hanze University",ab:"HU",city:"Groningen",c:"Netherlands",lvl:"Master's",subj:"Business and Management",intake:"September, February",entry:"Bachelor in business or engineering",eng:"IELTS 6.5",fee:"EUR 13,500 / year",sch:1},
+ {name:"MBA",uni:"Coventry University",ab:"CU",city:"Coventry",c:"UK",lvl:"Master's",subj:"Business and Management",intake:"September, January, May",entry:"Bachelor plus 2 years work experience",eng:"IELTS 6.5",fee:"GBP 18,500 total",sch:1},
+ {name:"MSc Software Engineering",uni:"Aalto University",ab:"AU",city:"Espoo",c:"Finland",lvl:"Master's",subj:"Computer Science and IT",intake:"August",entry:"Bachelor in CS or Engineering",eng:"IELTS 6.5",fee:"EUR 15,000 / year",sch:1}];
+
+const STORIES=[
+ {n:"Rashika Caldera",u:"The University of Auckland",c:"🇳🇿 New Zealand",t:"Student visa",q:"Visas granted for Rashika and her family, from the first consultation through to the grant letter."},
+ {n:"Faisal Murshed",u:"RMIT University",c:"🇦🇺 Australia",t:"Student visa",q:"Admission and student visa for RMIT, handled end to end."},
+ {n:"Fazilatun Nesa Fizma",u:"University of Tasmania",c:"🇦🇺 Australia",t:"Visa in 2 months",q:"Application to visa approval completed inside two months."},
+ {n:"Tamim Nur Rahman",u:"Central Queensland University",c:"🇦🇺 Australia",t:"Master of IT",q:"A complex case: admission to a Master of IT and a student visa granted."},
+ {n:"Alim Gharami",u:"Ravensbourne University",c:"🇬🇧 UK",t:"UK student visa",q:"Supported from the first consultation through to the UK student visa."}];
+
+const MEDIA=[
+ ["TV","2 Oct 2026","Outlet name","Replace with the real headline of the coverage","One or two lines on what the segment covered, linking to the original broadcast.","office3"],
+ ["Print","19 Aug 2026","Outlet name","Replace with the real headline of the coverage","One or two lines on what the article covered, linking to the original.","mission"],
+ ["Online","11 Jun 2026","Outlet name","Replace with the real headline of the coverage","One or two lines on what the piece covered, linking to the original.","vision"]];
+
+const EVENTS=[
+ ["14","Feb","Spot assessment","Canada Spot Assessment Day — Dhaka","Bring your transcripts and IELTS result and get an on-the-spot assessment for the September 2027 intakes.","Maximus Banani Office · Dhaka","goal"],
+ ["21","Feb","Seminar","UK January Intake Seminar — Sylhet","Choosing a university, the CAS process, and the 28-day maintenance rule that causes most refusals.","Maximus Sylhet Office · Sylhet","office2"],
+ ["06","Mar","Webinar","Study in Europe — Tuition, Scholarships, Schengen","All seven European destinations: where tuition is free, where scholarships cover it, and what a blocked account requires.","Online · Zoom","extra1"]];
+
+const NEWS=[
+ ["Guide","20 Dec 2026","How Much Money Do You Need for a Canada Study Permit?","What IRCC actually asks for, how the GIC works, and the three mistakes that cost students their permit.","people3"],
+ ["Guide","2 Dec 2026","The UK 28-Day Bank Statement Rule, Explained","The single rule that refuses more Bangladeshi UK applications than any other.","uk"],
+ ["Guide","10 Dec 2026","Can You Study in Europe Without IELTS?","Which universities accept a Medium of Instruction letter, and what skipping the test costs you later.","office1"],
+ ["News","22 Dec 2026","September 2027 Intake: Deadlines to Work To","A month-by-month timeline across Canada, the UK, Australia and Europe.","people4"]];
+
+const AR='<svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const STAR='<svg width="14" height="14" viewBox="0 0 16 16" fill="#E68A24" aria-hidden="true"><path d="m8 1.6 1.9 4 4.3.6-3.1 3 .7 4.3L8 11.5l-3.8 2 .7-4.3-3.1-3 4.3-.6L8 1.6Z"/></svg>';
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+
+document.getElementById('bento').innerHTML=DESTS.map(d=>`
+ <a class="dcard ${d.feat?'feature':'std'}" href="#${d.h}">
+   <img src="img/${d.img}.jpg" alt="Studying in ${esc(d.n)}" loading="lazy">
+   <span class="flag" aria-hidden="true">${d.f}</span>
+   <span class="inner"><h3>${esc(d.n)}</h3><p>${esc(d.b)}</p>
+     <span class="more">Explore ${AR}</span></span>
+ </a>`).join('');
+
+document.getElementById('svcGrid').innerHTML=SERVICES.map((s,i)=>`
+ <a class="svc" href="#services"><span class="n">${String(i+1).padStart(2,'0')}</span>
+ <h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><span class="go">Know more ${AR}</span></a>`).join('');
+
+const courseGrid=document.getElementById('courseGrid');
+function renderCourses(list){
+  if(!list.length){courseGrid.innerHTML=`<p class="empty">No courses match those filters in this sample. Our counselors work with far more programs than this — <a href="#book-counseling" style="color:var(--navy);font-weight:700">ask a counselor</a>.</p>`;return;}
+  courseGrid.innerHTML=list.slice(0,4).map(c=>`
+   <a class="course" href="#courses">
+     <span class="top"><span class="uni" aria-hidden="true">${esc(c.ab)}</span>
+       <span><p>${esc(c.uni)}</p><h3>${esc(c.name)}</h3></span></span>
+     <ul class="pills"><li class="pill">${esc(c.lvl)}</li><li class="pill grey">${esc(c.city)}, ${esc(c.c)}</li>${c.sch?'<li class="pill orange">Scholarship</li>':''}</ul>
+     <dl><div><dt>Next intake</dt><dd>${esc(c.intake)}</dd></div>
+       <div><dt>Entry</dt><dd>${esc(c.entry)}</dd></div>
+       <div><dt>English</dt><dd>${esc(c.eng)}</dd></div>
+       <div><dt>Tuition (2026)</dt><dd class="fee">${esc(c.fee)}</dd></div></dl>
+     <span class="go">View course ${AR}</span></a>`).join('');
+}
+renderCourses(COURSES);
+
+document.getElementById('tstRail').innerHTML=STORIES.map(s=>`
+ <article class="tcard">
+   <div class="who"><span class="av" aria-hidden="true">${esc(s.n.split(' ').slice(0,2).map(w=>w[0]).join(''))}</span>
+     <div><p>${esc(s.n)}</p><span>${esc(s.u)}</span></div></div>
+   <div class="stars" aria-label="5 out of 5">${STAR.repeat(5)}</div>
+   <p class="q">${esc(s.q)}</p>
+   <div class="tag"><span class="pill grey">${s.c}</span><span class="pill">${esc(s.t)}</span></div>
+ </article>`).join('');
+
+document.getElementById('mediaGrid').innerHTML=MEDIA.map(m=>`
+ <a class="mcard" href="#home-media">
+   <span class="thumb"><img src="img/${m[5]}.jpg" alt="${esc(m[3])}" loading="lazy"><span class="pill glass tag">${esc(m[0])}</span></span>
+   <span class="mbody"><span class="meta">${esc(m[1])}</span><p class="outlet">${esc(m[2])}</p>
+     <h3>${esc(m[3])}</h3><p>${esc(m[4])}</p></span></a>`).join('');
+
+document.getElementById('evGrid').innerHTML=EVENTS.map(e=>`
+ <article class="ecard">
+   <div class="thumb"><img src="img/${e[6]}.jpg" alt="${esc(e[3])}" loading="lazy">
+     <div class="date"><b>${e[0]}</b><span>${e[1]}</span></div></div>
+   <div class="ebody"><span class="pill orange" style="align-self:flex-start">${esc(e[2])}</span>
+     <h3>${esc(e[3])}</h3><p>${esc(e[4])}</p><p class="where">${esc(e[5])}</p>
+     <a href="#book-counseling" class="btn btn-primary" style="align-self:flex-start">Register ${AR}</a></div>
+ </article>`).join('');
+
+document.getElementById('newsGrid').innerHTML=NEWS.map(n=>`
+ <a class="ncard" href="#home-news">
+   <span class="thumb"><img src="img/${n[4]}.jpg" alt="${esc(n[2])}" loading="lazy"><span class="pill ${n[0]==='News'?'orange':''} tag">${esc(n[0])}</span></span>
+   <span class="nbody"><span class="meta">${esc(n[1])}</span><h3>${esc(n[2])}</h3><p>${esc(n[3])}</p>
+     <span class="go">Read ${AR}</span></span></a>`).join('');
+
+const logos=Array.from({length:16},(_,i)=>`<li><img src="img/partner-${String(i).padStart(2,'0')}.png" alt="Partner institution ${i+1}" loading="lazy"></li>`);
+document.getElementById('marqA').innerHTML=logos.slice(0,8).join('').repeat(2);
+document.getElementById('marqB').innerHTML=logos.slice(8).join('').repeat(2);
+
+/* ---- Behaviour ---- */
+const hdr=document.getElementById('hdr');
+const onScroll=()=>hdr.classList.toggle('stuck',scrollY>70);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const drop=document.getElementById('drop'),dropBtn=document.getElementById('dropBtn');
+dropBtn.addEventListener('click',e=>{e.stopPropagation();const o=drop.classList.toggle('open');dropBtn.setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{if(!drop.contains(e.target)){drop.classList.remove('open');dropBtn.setAttribute('aria-expanded','false')}});
+
+const sheet=document.getElementById('sheet'),sheetBtn=document.getElementById('sheetBtn');
+function closeSheet(){sheet.classList.remove('open');sheetBtn.setAttribute('aria-expanded','false');document.body.style.overflow=''}
+sheetBtn.addEventListener('click',()=>{const o=!sheet.classList.contains('open');sheet.classList.toggle('open',o);sheetBtn.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+document.getElementById('sheetClose').addEventListener('click',closeSheet);
+sheet.querySelectorAll('.opts a').forEach(a=>a.addEventListener('click',closeSheet));
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();drop.classList.remove('open');dropBtn.setAttribute('aria-expanded','false')}});
+
+document.querySelectorAll('.rbtn').forEach(b=>b.addEventListener('click',()=>{
+  const rail=document.getElementById(b.dataset.rail);
+  rail.scrollBy({left:(rail.firstElementChild.offsetWidth+22)*(+b.dataset.dir),behavior:'smooth'});
+}));
+
+/* Hero search filters the course grid */
+const hint=document.getElementById('searchHint');
+document.getElementById('courseSearch').addEventListener('submit',e=>{
+  e.preventDefault();
+  const d=f=>document.getElementById(f).value;
+  const out=COURSES.filter(c=>(!d('f-dest')||c.c===d('f-dest'))&&(!d('f-level')||c.lvl===d('f-level'))&&(!d('f-subject')||c.subj===d('f-subject')));
+  renderCourses(out);
+  hint.textContent=out.length?`${out.length} of ${COURSES.length} programs match — shown below`:'No match in this sample — a counselor can still find it';
+  document.getElementById('courses').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+const lead=document.getElementById('leadForm');
+lead.addEventListener('submit',e=>{e.preventDefault();lead.classList.add('sent')});
+
+/* Reveal on scroll + counting numbers */
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const counts=document.querySelectorAll('[data-count]');
+function runCount(el){
+  const target=+el.dataset.count,comma=el.dataset.comma,t0=performance.now(),dur=1400;
+  const step=now=>{
+    const p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3), v=Math.round(target*e);
+    el.textContent=comma?v.toLocaleString('en-US'):v;
+    if(p<1)requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+if(reduced){
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+  counts.forEach(el=>el.textContent=el.dataset.comma?(+el.dataset.count).toLocaleString('en-US'):el.dataset.count);
+}else{
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach((en,i)=>{
+      if(!en.isIntersecting)return;
+      setTimeout(()=>en.target.classList.add('in'),i*90);
+      io.unobserve(en.target);
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const co=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){runCount(en.target);co.unobserve(en.target)}}),{threshold:.5});
+  counts.forEach(el=>co.observe(el));
+  addEventListener('load',()=>document.querySelectorAll('.hero .reveal').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),120+i*110)));
+  setTimeout(()=>document.querySelectorAll('.hero .reveal').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),120+i*110)),50);
+}
+</script>
+
+<script type="module" src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

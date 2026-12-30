@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#15466C"/>
+  <rect x="80" y="80" width="90" height="90" rx="22" fill="#1C5A8C"/>
+  <path d="M103 148V85l22 20 22-20v63" stroke="#E68A24" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="80" y="300" font-family="Helvetica, Arial, sans-serif" font-size="66" font-weight="600" fill="#ffffff">Maximus Education &amp; Migration</text>
+  <text x="80" y="376" font-family="Helvetica, Arial, sans-serif" font-size="38" fill="#2B9AD3">Study Abroad from Bangladesh, Made Simple</text>
+  <text x="80" y="520" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="rgba(255,255,255,0.7)">Since 2014  ·  3,100 Visa Success  ·  7 Destinations</text>
+</svg>

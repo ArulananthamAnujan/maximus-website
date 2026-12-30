@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Self-hosted fonts.
+   Drop the .woff2 files into /public/fonts/ (see README → Fonts).
+   Until they are present the stack falls back to the system UI font,
+   so nothing breaks and nothing blocks first paint.
+   ------------------------------------------------------------------ */
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/GeneralSans-Variable.woff2") format("woff2-variations");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hind Siliguri";
+  src: url("/fonts/HindSiliguri-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0980-09FF, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: "Hind Siliguri";
+  src: url("/fonts/HindSiliguri-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0980-09FF, U+200C-200D, U+25CC;
+}
+
+@theme {
+  /* Brand colours — from the Maximus logo only (plan, p.3) */
+  --color-ink: #222222;
+  --color-ink-soft: #4a5560;
+  --color-ink-mute: #6b7684;
+  --color-navy: #1c5a8c;
+  --color-navy-deep: #15466c;
+  --color-navy-ink: #0f3451;
+  --color-sky: #2b9ad3;
+  --color-sky-soft: #e8f4fb;
+  --color-orange: #e68a24;
+  --color-orange-deep: #cb622b;
+  --color-orange-soft: #fdf2e4;
+  --color-mist: #f5f7fa;
+  --color-line: #e3e8ee;
+
+  --font-sans: "General Sans", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-bangla: "Hind Siliguri", "Noto Sans Bengali", var(--font-sans);
+
+  --radius-card: 12px;
+
+  --shadow-card: 0 1px 2px rgba(15, 52, 81, 0.04),
+    0 8px 24px -12px rgba(15, 52, 81, 0.16);
+  --shadow-lift: 0 2px 4px rgba(15, 52, 81, 0.06),
+    0 18px 40px -18px rgba(15, 52, 81, 0.28);
+}
+
+:root {
+  --tab-bar-h: 68px;
+}
+
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Header + sticky jump-link menu, so an anchor never lands under them */
+  scroll-padding-top: 124px;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 136px;
+  }
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Room for the mobile tab bar (plan, p.5) */
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: calc(var(--tab-bar-h) + env(safe-area-inset-bottom));
+  }
+}
+
+:lang(bn) {
+  font-family: var(--font-bangla);
+}
+
+/* Every interactive target is at least 44px on touch (plan, p.5) */
+@media (pointer: coarse) {
+  a[data-tap],
+  button[data-tap] {
+    min-height: 44px;
+  }
+}
+
+::selection {
+  background: var(--color-sky);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+
+/* Native select arrows are removed by appearance-none, so draw our own.
+   Inline SVG keeps it to zero extra requests. */
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' stroke='%236b7684' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-right: 2.25rem !important;
+}
+select:disabled {
+  opacity: 0.6;
+}
+/* Reversed arrow on the dark lead form */
+.form-dark select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' stroke='rgba(255,255,255,0.65)' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Date and time inputs on the dark form */
+.form-dark input[type="date"],
+.form-dark input[type="time"] {
+  color-scheme: dark;
+}
+
+/* Horizontal swipe rails — countries, events, testimonials */
+.rail {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+.rail > * {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+}
+
+/* Fine hairline used under eyebrow labels */
+.rule-eyebrow::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: var(--color-orange);
+  margin-top: 8px;
+  border-radius: 2px;
+}
+
+/* Prose defaults for long-form pages (blog, policy) */
+.prose-mx {
+  color: var(--color-ink-soft);
+  line-height: 1.75;
+}
+.prose-mx h2 {
+  color: var(--color-ink);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 2.25rem 0 0.75rem;
+}
+.prose-mx h3 {
+  color: var(--color-ink);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 1.75rem 0 0.5rem;
+}
+.prose-mx p {
+  margin: 0 0 1rem;
+}
+.prose-mx ul {
+  margin: 0 0 1rem 1.1rem;
+  list-style: disc;
+}
+.prose-mx li {
+  margin-bottom: 0.4rem;
+}
+.prose-mx a {
+  color: var(--color-navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Animations never block content and respect reduced motion (plan, p.17) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
