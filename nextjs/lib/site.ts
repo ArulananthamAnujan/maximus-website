@@ -60,7 +60,7 @@ export const countryMenu = [
   { label: "Study in Europe", href: "/study-in-europe" },
   { label: "Australia", href: "/study-in-australia" },
   { label: "Malaysia", href: "/study-in-malaysia" },
-  { label: "New Zealand", href: "/study-in-newzealand" },
+  { label: "New Zealand", href: "/study-in-new-zealand" },
   { label: "UK", href: "/study-in-uk" },
 ];
 
@@ -80,7 +80,7 @@ export const footerNav: { heading: string; links: { label: string; href: string 
       { label: "South Korea", href: "/study-in-south-korea" },
       { label: "Australia", href: "/study-in-australia" },
       { label: "Malaysia", href: "/study-in-malaysia" },
-      { label: "New Zealand", href: "/study-in-newzealand" },
+      { label: "New Zealand", href: "/study-in-new-zealand" },
       { label: "UK", href: "/study-in-uk" },
     ],
   },

@@ -253,7 +253,7 @@ export const COUNTRIES=[
       ["Do I need IELTS?","Often not. Many private universities accept a Medium of Instruction letter. Branch campuses usually do want IELTS."],
       ["Can I stay and work after graduating?","There is no automatic post-study work visa. You need an employer to sponsor an Employment Pass."]]}
 
-,{slug:"study-in-newzealand",name:"New Zealand",the:"New Zealand",flag:"🇳🇿",img:"people2",region:"core",
+,{slug:"study-in-new-zealand",name:"New Zealand",the:"New Zealand",flag:"🇳🇿",img:"people2",region:"core",
  blurb:"Small class sizes, a three-year post-study work visa, and open dependant work rights.",
  intro:"New Zealand takes fewer international students than Australia, so classes are smaller and attention is closer. All eight universities rank in the world's top 500.",
  why:[["Three years of post-study work","A Level 7 bachelor's or higher in an eligible field leads to a Post Study Work Visa of up to three years."],
@@ -825,12 +825,12 @@ const COURSE_ROWS=[
   ["Bachelor of Mass Communication", "UCSI University", "Kuala Lumpur", "study-in-malaysia", "Bachelor", "Mass Communication", 36, "January,May,September", 28000, "MYR", "HSC in any stream", "IELTS 5.5", 0],
 
   // ---- New Zealand ----
-  ["Master of Information Technology", "University of Auckland", "Auckland", "study-in-newzealand", "Master's", "Information Technology", 18, "February,July", 42000, "NZD", "Bachelor in computing or related", "IELTS 6.5", 1],
-  ["Bachelor of Construction", "Massey University", "Palmerston North", "study-in-newzealand", "Bachelor", "Construction", 36, "February,July", 32000, "NZD", "HSC with Maths", "IELTS 6.0", 1],
-  ["Master of Applied Finance", "Victoria University of Wellington", "Wellington", "study-in-newzealand", "Master's", "Business and Management", 18, "February,July", 40000, "NZD", "Bachelor degree with quantitative units", "IELTS 6.5", 0],
-  ["Bachelor of Engineering (Hons) Civil", "University of Canterbury", "Christchurch", "study-in-newzealand", "Bachelor", "Engineering", 48, "February", 43000, "NZD", "HSC Science with Physics and Maths", "IELTS 6.0", 1],
-  ["Postgraduate Diploma in Nursing", "Auckland University of Technology", "Auckland", "study-in-newzealand", "Diploma", "Nursing and Health", 12, "February,July", 29000, "NZD", "Bachelor of Nursing", "IELTS 7.0", 0],
-  ["PhD in Agricultural Science", "University of Otago", "Dunedin", "study-in-newzealand", "PhD", "Agriculture and Food Science", 36, "February,July", 8500, "NZD", "Master's degree with research", "IELTS 6.5", 1],
+  ["Master of Information Technology", "University of Auckland", "Auckland", "study-in-new-zealand", "Master's", "Information Technology", 18, "February,July", 42000, "NZD", "Bachelor in computing or related", "IELTS 6.5", 1],
+  ["Bachelor of Construction", "Massey University", "Palmerston North", "study-in-new-zealand", "Bachelor", "Construction", 36, "February,July", 32000, "NZD", "HSC with Maths", "IELTS 6.0", 1],
+  ["Master of Applied Finance", "Victoria University of Wellington", "Wellington", "study-in-new-zealand", "Master's", "Business and Management", 18, "February,July", 40000, "NZD", "Bachelor degree with quantitative units", "IELTS 6.5", 0],
+  ["Bachelor of Engineering (Hons) Civil", "University of Canterbury", "Christchurch", "study-in-new-zealand", "Bachelor", "Engineering", 48, "February", 43000, "NZD", "HSC Science with Physics and Maths", "IELTS 6.0", 1],
+  ["Postgraduate Diploma in Nursing", "Auckland University of Technology", "Auckland", "study-in-new-zealand", "Diploma", "Nursing and Health", 12, "February,July", 29000, "NZD", "Bachelor of Nursing", "IELTS 7.0", 0],
+  ["PhD in Agricultural Science", "University of Otago", "Dunedin", "study-in-new-zealand", "PhD", "Agriculture and Food Science", 36, "February,July", 8500, "NZD", "Master's degree with research", "IELTS 6.5", 1],
 
   // ---- UK ----
   ["MSc Computer Science", "University of Manchester", "Manchester", "study-in-uk", "Master's", "Computer Science and IT", 12, "September,January", 29000, "GBP", "Bachelor in a computing discipline, 2:2 or above", "IELTS 6.5", 1],

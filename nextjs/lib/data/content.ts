@@ -145,7 +145,7 @@ export function eventsForCountry(slug: string) {
 export const successStories: SuccessStory[] = [
   {
     slug: "rashika-caldera", consent: true, paraphrase: true,
-    student: "Rashika Caldera", countrySlug: "study-in-newzealand",
+    student: "Rashika Caldera", countrySlug: "study-in-new-zealand",
     university: "The University of Auckland", course: "Student visa — family visas granted",
     kind: "review", rating: 5, avatar: img.avatars["rashika-caldera"],
     quote: "Visas granted for Rashika and her family, from first consultation through to the grant letter.",

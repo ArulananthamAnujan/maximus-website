@@ -4,7 +4,7 @@ import { getCountry } from "@/lib/data/countries";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd, webPageSchema, faqSchema } from "@/components/Schema";
 
-const SLUG = "study-in-newzealand";
+const SLUG = "study-in-new-zealand";
 const TITLE = "Study in New Zealand 2027: Fees & Visa";
 const DESCRIPTION =
   "Study in New Zealand from Bangladesh: tuition fees, living costs, intakes, visa steps, scholarships and work rights. Book free counseling with Maximus.";

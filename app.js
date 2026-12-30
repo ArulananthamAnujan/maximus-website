@@ -14,6 +14,9 @@ const dateLong = d => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { da
 const initials = n => n.split(/\s+/).slice(0,2).map(w => w[0]).join("").toUpperCase();
 /* "Post-Graduation Work Permit of up to 3 years" → "Up to 3 years" */
 const NUMWORD = { one:"1", two:"2", three:"3", four:"4", five:"5", six:"6", nine:"9", twelve:"12", eighteen:"18" };
+/* Shorten a sentence to its first clause without cutting inside a number. */
+const clip = t => String(t).split(";")[0].replace(/,(?!\d)[\s\S]*$/, "").trim();
+
 const psShort = c => {
   const v = c.psWork.value;
   const m = v.match(/(\d+(?:\s*to\s*\d+)?|one|two|three|four|five|six|nine|twelve|eighteen)[\s-]*(year|month)s?/i);
@@ -96,7 +99,7 @@ const vStudyAbroad = () => {
   const core = COUNTRIES.filter(c => c.region === "core");
   const eu = COUNTRIES.filter(c => c.region === "europe");
   return pageHero({
-    eyebrow: "Study abroad", title: "Thirteen destinations. One honest conversation about which fits you.",
+    eyebrow: "Study abroad", title: "Study Abroad from Bangladesh",
     lede: "Every destination here is one we file applications for every week. Pick the one that matches your budget, your results and what you want after you graduate.",
     img: "hero", crumbs: [{ label: "Study Abroad" }],
     stats: [["13","Destinations"],["3,100","Visa successes"],["80+","Courses listed"],["2014","Serving students since"]]
@@ -147,31 +150,101 @@ const compareBand = () => `
 </section>`;
 
 /* ── 2. Country page — the 22-section template ───────────────────────── */
+/* ── Shared plan furniture ───────────────────────────────────────────── */
+/* Brand facts, plan p.3 — these appear in the home stats, the trust bar on
+   every country page, the About page and the footer badges. */
+const BRAND_FACTS = [["Since", "2014"], ["12 Years", "of Success"], ["3,100", "Visa Successes"], ["7+", "Destinations"]];
+const ACCREDITATIONS = ["FADCAB", "ASIC", "QEAC Australia", "ISANA", "Registered Migration Agent"];
+
+const trustBar = () => `
+<section class="trustbar" aria-label="Why students trust Maximus">
+  <div class="wrap">
+    <ul class="tb-facts">${BRAND_FACTS.map(f => `<li><b>${esc(f[0])}</b><span>${esc(f[1])}</span></li>`).join("")}</ul>
+    <ul class="tb-acc">${ACCREDITATIONS.map(a => `<li><span class="badge"><i></i>${esc(a)}</span></li>`).join("")}</ul>
+  </div>
+</section>`;
+
+/* Indicative BDT conversion. Plan p.8 asks for costs in local currency AND BDT,
+   and plan p.15 requires every number to carry a year and a source, so the rate
+   is declared here, dated, and flagged rather than buried in the copy. */
+const BDT_RATES = { CAD: 88, AUD: 80, NZD: 73, GBP: 155, EUR: 132, USD: 122, MYR: 27, KRW: 0.09, NOK: 11, HUF: 0.34, RON: 26 };
+const BDT_NOTE = "indicative rate, December 2026 — verify before launch";
+/* Bangladeshi readers think in lakh, so anything from a lakh up is shown that way. */
+const bdt = n => n >= 100000
+  ? "\u09f3" + (Math.round(n / 10000) / 10).toLocaleString("en-US") + " lakh"
+  : "\u09f3" + (Math.round(n / 100) * 100).toLocaleString("en-US");
+const toBDT = text => {
+  const m = String(text).match(/([A-Z]{3})\s*([\d,]+)(?:\s*[\u2013-]\s*([\d,]+))?/);
+  if (!m || !BDT_RATES[m[1]]) return "";
+  const r = BDT_RATES[m[1]], lo = +m[2].replace(/,/g, "");
+  return m[3] ? bdt(lo * r) + " \u2013 " + bdt(+m[3].replace(/,/g, "") * r) : bdt(lo * r);
+};
+
+/* The finder remembers a filter set by a link on another page. */
+let pendingFinder = null;
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-finder]");
+  if (a) pendingFinder = { country: a.dataset.finderCountry || "", subject: a.dataset.finderSubject || "", level: a.dataset.finderLevel || "" };
+});
+
+/* FAQs: the plan asks for 10–12 per country page. Five are written per country
+   in data.js; the rest are generated from that country's own figures, so every
+   answer stays consistent with the tables above it. */
+const countryFaqs = c => {
+  const have = c.faqs.map(f => f[0].toLowerCase());
+  const near = q => have.some(h => {
+    const w = q.toLowerCase().split(/\W+/).filter(x => x.length > 4);
+    return w.filter(x => h.includes(x)).length >= 2;
+  });
+  const gen = [
+    [`How long does a ${c.visaName} take to process?`, `${c.processing.value}. Processing times move with application volume, so treat this as a planning figure and confirm the current time with your counselor before you book flights.`],
+    [`How much does it cost to live in ${c.the} each month?`, `${c.living.value}. That covers rent, food, transport and phone, and it is the figure the visa authority expects you to be able to cover.`],
+    [`When can I start studying in ${c.the}?`, c.intakes.map(i => `${i[0]} starts in ${i[1]} and you apply by ${i[2].replace(/^Apply by /i, "")}`).join(". ") + "."],
+    [`Can I work while I study in ${c.the}?`, `${c.ptWork.value}. Plan your budget on your funds, not on part-time earnings — working beyond the limit puts your visa at risk.`],
+    [`What English score do I need for ${c.the}?`, c.english],
+    [`How much is tuition in ${c.the}?`, c.costs.map(r => `${r[0]}: ${r[1]}`).join(". ") + ". Confirm the exact fee with the institution before you pay a deposit."],
+    [`Which cities do Bangladeshi students choose in ${c.the}?`, c.cities.map(x => `${x[0]} — ${x[1].replace(/\.$/, "")}`).join(". ") + "."],
+    [`Is there a scholarship for Bangladeshi students in ${c.the}?`, `${c.scholarships[0][0]}: ${c.scholarships[0][2]} We prepare scholarship applications as part of the free admission support.`],
+    [`What can I do after I graduate in ${c.the}?`, `${c.psWork.value}. What you do with that window matters more than the window itself, so start looking for work in your final semester, not after it.`],
+    [`Do you charge a fee for ${c.name} applications?`, `No. Counseling, course selection, admission and visa documentation are free. You pay tuition to the institution and fees to the government directly, never to us.`]
+  ];
+  /* Prefer generated questions the country file does not already cover, then
+     top up from the rest so every destination reaches the plan's 10–12. */
+  const fresh = gen.filter(f => !near(f[0]));
+  const rest = gen.filter(f => near(f[0]));
+  const out = [...c.faqs, ...fresh];
+  for (const f of rest) { if (out.length >= 10) break; out.push(f); }
+  return out.slice(0, 12);
+};
+
 const COUNTRY_SECTIONS = [
-  ["intro","Overview"],["why","Why study here"],["edu","Education system"],["stats","Country facts"],
-  ["weather","Weather"],["subjects","Popular subjects"],["unis","Top universities"],["costs","Tuition"],
-  ["living","Cost of living"],["visa","Visa process"],["docs","Documents"],["funds","Proof of funds"],
-  ["intakes","Intakes"],["english","English requirement"],["scholarships","Scholarships"],
-  ["work","Work rights"],["sectors","Job sectors"],["cities","Cities"],["life","Student life"],
-  ["courses","Courses"],["faqs","FAQ"],["next","Next step"]
+  ["c-why", "Why study here"], ["c-facts", "Key facts"], ["c-form", "Free counseling"],
+  ["c-services", "Our services"], ["c-subjects", "Popular courses"], ["c-search", "Find your course"],
+  ["c-unis", "Top universities"], ["c-cost", "Cost of studying"], ["c-visa", "Visa process"],
+  ["c-intakes", "Intakes"], ["c-scholarships", "Scholarships"], ["c-jobs", "Jobs after study"],
+  ["c-cities", "Student cities"], ["c-life", "Student life"], ["c-events", "Events"],
+  ["c-reviews", "Student reviews"], ["c-why-max", "Why Maximus"], ["c-faq", "FAQs"]
 ];
 
 const vCountry = slug => {
   const c = byId(COUNTRIES, slug);
   if (!c) return v404();
-  const cs = COURSES.filter(x => x.country === slug).slice(0, 6);
-  const sc = flagshipScholarships.filter(s => s.countrySlug === slug);
+  const cs = COURSES.filter(x => x.country === slug);
   const ev = events.filter(e => e.countries.includes(slug));
   const st = successStories.filter(s => s.countrySlug === slug);
   const ps = posts.filter(p => p.countrySlug === slug);
+  const euro = COUNTRIES.filter(x => x.region === "europe" && x.slug !== slug);
+  const faqs = countryFaqs(c);
 
   const S = (id, n, eyebrow, title, lede, body, bg) => `
 <section class="sec" id="${id}"${bg ? ' style="background:var(--grey)"' : ""}>
-  <div class="wrap">${sectionHead(eyebrow, title, lede, n)}${body}</div>
-</section>`;
+  <div class="wrap">${sectionHead(eyebrow, title, lede, n)}${body}</div></section>`;
 
   return pageHero({
-    eyebrow: "Destination guide", title: `Study in ${c.name}`, lede: c.intro, img: c.img, flag: c.flag,
+    /* 1. Hero — H1 exactly as plan p.8 and p.12 specify */
+    eyebrow: "Destination guide",
+    title: `Study in ${c.name}: Fees, Intakes, Universities, Jobs`,
+    lede: c.intro, img: c.img, flag: c.flag,
     crumbs: [{ label: "Study Abroad", href: "#study-abroad" },
              ...(c.region === "europe" ? [{ label: "Study in Europe", href: "#study-in-europe" }] : []),
              { label: c.name }],
@@ -179,113 +252,206 @@ const vCountry = slug => {
             [c.costs[0][1].split(" ").slice(0, 2).join(" "), "From, tuition"],
             [psShort(c), "Stay after study"],
             [cs.length + "+", "Courses listed"]]
-  }) + `
-<div class="jump"><div class="wrap"><ul>
-  ${COUNTRY_SECTIONS.map(([id, label]) => `<li><a href="#${id}" data-jump>${esc(label)}</a></li>`).join("")}
-</ul></div></div>
+  })
 
-${S("intro", "01", "Overview", `Why ${c.the} is on the list`, "", `
-  <div class="split">
-    <div><p class="lede" style="margin-top:0">${esc(c.intro)}</p>
-      <ul class="ticks" style="margin-top:26px">${c.why.map(w => `<li><b>${esc(w[0])}.</b> ${esc(w[1])}</li>`).join("")}</ul>
-    </div>
-    <img src="${photo(c.img)}" alt="${esc(c.name)}" style="border-radius:var(--r);box-shadow:var(--sh-2);aspect-ratio:4/3;object-fit:cover;width:100%" loading="lazy">
-  </div>`)}
+  /* 2. Trust bar */
+  + trustBar()
 
-${S("why", "02", "Three reasons", `What ${c.the} gives you that others do not`, "", `
-  <div class="g3">${c.why.map((w, i) => `<article class="card reveal"><span class="n">0${i + 1}</span><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></article>`).join("")}</div>`, true)}
+  /* 3. Jump-link menu */
+  + `<div class="jump"><div class="wrap">
+      <span class="jump-label">What are you looking for?</span>
+      <ul>${COUNTRY_SECTIONS.map(([id, l]) => `<li><a href="#${id}" data-jump>${esc(l)}</a></li>`).join("")}</ul>
+    </div></div>`
 
-${S("edu", "03", "Education system", "How study is structured", "", `
-  <div class="split"><table class="tbl reveal">${c.edu.map(fact).join("")}</table>
-  <div class="note reveal"><b>Reading this table</b><p>Figures carrying a source line are the ones that change most often — intake dates, work-hour limits and funds thresholds. We mark every one of them so the counseling team re-checks it against the official source before a student acts on it.</p></div></div>`)}
+  /* 4. Why study here */
+  + S("c-why", "01", "Three reasons", `Why Study in ${c.name}?`, c.intro, `
+      <div class="g3">${c.why.map((w, i) => `<article class="card reveal"><span class="n">0${i + 1}</span>
+        <h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></article>`).join("")}</div>`)
 
-${S("stats", "04", "Country facts", `${c.name} at a glance`, "", `
-  <table class="tbl reveal">${c.stats.map(fact).join("")}</table>`, true)}
+  /* 5. Key facts — three tabs */
+  + S("c-facts", "02", "Key facts", `Key Facts to Study in ${c.name}`,
+      "Every figure carries the year it was published and the body that published it.", `
+      <div class="tabs reveal" data-tabs>
+        <div class="tablist" role="tablist" aria-label="Key facts">
+          <button role="tab" aria-selected="true" aria-controls="tb-edu-${slug}" id="tt-edu-${slug}">Education</button>
+          <button role="tab" aria-selected="false" aria-controls="tb-stat-${slug}" id="tt-stat-${slug}">Country Stats</button>
+          <button role="tab" aria-selected="false" aria-controls="tb-wx-${slug}" id="tt-wx-${slug}">Weather</button>
+        </div>
+        <div role="tabpanel" id="tb-edu-${slug}" aria-labelledby="tt-edu-${slug}"><table class="tbl">${c.edu.map(fact).join("")}</table></div>
+        <div role="tabpanel" id="tb-stat-${slug}" aria-labelledby="tt-stat-${slug}" hidden><table class="tbl">${c.stats.map(fact).join("")}</table></div>
+        <div role="tabpanel" id="tb-wx-${slug}" aria-labelledby="tt-wx-${slug}" hidden><table class="tbl">${c.weather.map(fact).join("")}</table></div>
+      </div>`, true)
 
-${S("weather", "05", "Weather", "What the year actually feels like", "Students underestimate this more than any other factor.", `
-  <table class="tbl reveal">${c.weather.map(fact).join("")}</table>`)}
-
-${S("subjects", "06", "Subjects", "What Bangladeshi students study here", "", `
-  <ul class="chips reveal">${c.subjects.map(s => `<li>${esc(s)}</li>`).join("")}</ul>`, true)}
-
-${S("unis", "07", "Universities", "Institutions we place students into", "Ranking claims carry their source and year, and are checked before each intake.", `
-  <div class="g3">${c.unis.map(u => `<article class="card reveal">
-    <h3>${esc(u[0])}</h3><p style="margin-bottom:10px">${esc(u[1])}</p>
-    <p class="pill grey">${esc(u[2])}</p>
-    ${u[3] ? `<span class="src">Source: ${esc(u[4])}, ${esc(u[3])} · <b>verify before launch</b></span>` : ""}
-  </article>`).join("")}</div>`)}
-
-${S("costs", "08", "Tuition", "What a year costs", "", `
-  <table class="tbl reveal">
-    <tr><th>Level</th><th style="background:none;color:var(--ink);font-family:var(--display)">Tuition</th><th style="background:none;color:var(--ink);font-family:var(--display)">Note</th></tr>
-    ${c.costs.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2] || "—")}</td></tr>`).join("")}
-  </table>`, true)}
-
-${S("living", "09", "Cost of living", "Living costs beyond tuition", "", `
-  <table class="tbl reveal">${fact(c.living)}${fact(c.funds)}</table>`)}
-
-${S("visa", "10", "Visa process", `The ${esc(c.visaName)}, step by step`, "", `
-  <ol class="steps reveal">${c.visa.map(v => `<li><b>${esc(v[0])}</b><span>${esc(v[1])}</span></li>`).join("")}</ol>`, true)}
-
-${S("docs", "11", "Documents", "What you need to have ready", "", `
-  <div class="split"><ul class="ticks">${c.docs.map(d => `<li>${esc(d)}</li>`).join("")}</ul>
-  <div class="note"><b>Start collecting early</b><p>Transcripts, legalisation and police clearances take longer than students expect. Missing one document is the most common reason an application misses an intake.</p></div></div>`)}
-
-${S("funds", "12", "Proof of funds", "The money question, answered plainly", "", `
-  <table class="tbl reveal">${fact(c.funds)}${fact(c.processing)}</table>`, true)}
-
-${S("intakes", "13", "Intakes", "When to apply", "", `
-  <div class="g3">${c.intakes.map(i => `<article class="card reveal">
-    <span class="n">${esc(i[0])}</span><h3>Starts ${esc(i[1])}</h3><p>${esc(i[2])}</p>
-    ${i[3] ? `<p style="margin-top:9px"><span class="pill">${esc(i[3])}</span></p>` : ""}</article>`).join("")}</div>`)}
-
-${S("english", "14", "English", "The test requirement", "", `
-  <div class="g2"><article class="card tint reveal"><h3>Standard requirement</h3><p>${esc(c.english)}</p></article>
-  <article class="card reveal"><h3>Without a test score</h3><p>${esc(c.noIelts || "A recognised English test is expected for this destination. Plan for IELTS or PTE from the start.")}</p></article></div>`, true)}
-
-${S("scholarships", "15", "Scholarships", "Funding worth applying for", "", `
-  <div class="g3">${c.scholarships.map(s => `<article class="card reveal"><h3>${esc(s[0])}</h3>
-    <p class="pill orange" style="margin-bottom:11px">${esc(s[1])}</p><p>${esc(s[2])}</p></article>`).join("")}</div>
-  ${sc.length ? `<p style="margin-top:26px"><a class="btn btn-ghost" href="#scholarships">All scholarships we track ${ARROW}</a></p>` : ""}`)}
-
-${S("work", "16", "Work rights", "During study, and after", "", `
-  <table class="tbl reveal">${fact(c.ptWork)}${fact(c.psWork)}</table>`, true)}
-
-${S("sectors", "17", "Employment", "Where graduates find work", "", `
-  <ul class="chips reveal">${c.sectors.map(s => `<li>${esc(s)}</li>`).join("")}</ul>`)}
-
-${S("cities", "18", "Cities", "Where to study", "", `
-  <div class="g2">${c.cities.map((ct, i) => `<article class="card reveal"><span class="n">0${i + 1}</span><h3>${esc(ct[0])}</h3><p>${esc(ct[1])}</p></article>`).join("")}</div>`, true)}
-
-${S("life", "19", "Student life", "Living there as a Bangladeshi student", "", `
-  <div class="split"><p class="lede" style="margin-top:0">${esc(c.life)}</p>
-  <img src="${photo("people" + ((COUNTRIES.indexOf(c) % 4) + 1))}" alt="" style="border-radius:var(--r);box-shadow:var(--sh-2);aspect-ratio:4/3;object-fit:cover;width:100%" loading="lazy"></div>
-  ${st.length ? `<div class="g3" style="margin-top:38px">${st.map(storyCard).join("")}</div>` : ""}`)}
-
-${S("courses", "20", "Courses", `Courses in ${c.name}`, "A sample from the live course finder.", `
-  ${cs.length ? cs.map(courseRow).join("") : `<p class="lede">Courses for this destination are added from the admin panel.</p>`}
-  <p style="margin-top:20px"><a class="btn btn-navy" href="#find-a-course">Open the course finder ${ARROW}</a></p>`, true)}
-
-${S("faqs", "21", "FAQ", `Questions about ${c.the}`, "", faqAcc(c.faqs))}
-
-<section class="sec" id="next" style="background:linear-gradient(150deg,var(--navy-ink),var(--navy-black));color:#fff">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <p class="eyebrow light">Next step</p>
-        <h2 class="h2">Talk to the counselor who files ${esc(c.name)} applications every week.</h2>
-        <p class="lede light">Bring your transcripts and your IELTS result if you have one. Forty-five minutes, free, and you leave knowing what you can actually get.</p>
-        ${ev.length ? `<p style="margin-top:24px"><span class="pill glass">Next event: ${esc(ev[0].title)} · ${dateLong(ev[0].date)}</span></p>` : ""}
-        ${ps.length ? `<p style="margin-top:14px"><a class="btn btn-glass" href="#post-${ps[0].slug}">Read: ${esc(ps[0].title)} ${ARROW}</a></p>` : ""}
+  /* 6. Counseling form — no heading, as specified */
+  + `<section class="sec" id="c-form"><div class="wrap">
+      <div class="formband reveal">
+        <div>
+          <p class="eyebrow light">Free, and no obligation</p>
+          <p class="formband-lead">Tell us your intake and your level. A counselor who files ${esc(c.name)} applications every week will call you within one working day.</p>
+          <ul class="ticks light">
+            <li>We tell you honestly whether ${esc(c.the)} is realistic for your results</li>
+            <li>You leave with a shortlist and the deadlines you need to hit</li>
+            <li>No service fee, ever — universities pay us, not you</li>
+          </ul>
+        </div>
+        <div class="formband-card">${counselForm(c)}</div>
       </div>
-      <div style="background:#fff;border-radius:var(--r);padding:32px;box-shadow:var(--sh-3)">
-        <h3 class="h3" style="margin-bottom:18px;color:var(--ink)">Book your free session</h3>
-        ${leadForm("Book my session")}
-      </div>
-    </div>
-  </div>
-</section>`;
+    </div></section>`
+
+  /* 7. Our services for this country */
+  + S("c-services", "03", "Services", `Our Services for ${c.name}`, "", `
+      <div class="g3">${services.map((sv, i) => `<article class="card reveal"><span class="n">0${i + 1}</span>
+        <h3>${esc(sv.title)}</h3><p>${esc(sv.short)}</p>
+        <a class="go" href="#services-page">Know More ${CARET}</a></article>`).join("")}</div>`, true)
+
+  /* 8. Popular courses — subject cards into the pre-filtered finder */
+  + S("c-subjects", "04", "Popular courses", `Popular Courses in ${c.name}`,
+      "Each card opens the course finder already filtered to this destination and subject.", `
+      <div class="g4">${c.subjects.slice(0, 8).map(sb => `
+        <a class="card subjcard reveal" href="#find-a-course" data-finder data-finder-country="${slug}" data-finder-subject="${esc(sb)}">
+          <h3>${esc(sb)}</h3>
+          <span class="go">${COURSES.filter(x => x.country === slug && x.subject === sb).length || ""} ${COURSES.filter(x => x.country === slug && x.subject === sb).length === 1 ? "course" : "courses"} ${CARET}</span>
+        </a>`).join("")}</div>`)
+
+  /* 9. Course search widget */
+  + S("c-search", "05", "Course search", `Find Your Course in ${c.name}`, "", `
+      <form class="csearch reveal" data-csearch data-country="${slug}">
+        <div class="field"><label for="cq-l-${slug}">Study level</label>
+          <select id="cq-l-${slug}" name="level"><option value="">Any level</option>
+            ${LEVELS.map(l => `<option>${esc(l)}</option>`).join("")}</select></div>
+        <div class="field"><label for="cq-s-${slug}">Subject area</label>
+          <select id="cq-s-${slug}" name="subject"><option value="">Any subject</option>
+            ${[...new Set(cs.map(x => x.subject))].sort().map(s => `<option>${esc(s)}</option>`).join("")}</select></div>
+        <button class="btn btn-primary" type="submit">Search ${cs.length} courses ${ARROW}</button>
+      </form>`, true)
+
+  /* 10. Top universities */
+  + S("c-unis", "06", "Universities", `Top Universities in ${c.name}`,
+      "Ranking claims carry their source and the year they were published.", `
+      <div class="g3">${c.unis.map(u => `<article class="card reveal">
+        <h3>${esc(u[0])}</h3><p style="margin-bottom:10px">${esc(u[1])}</p>
+        <p class="pill grey">${esc(u[2])}</p>
+        ${u[3] ? `<span class="src">Source: ${esc(u[4])}, ${esc(u[3])} · <b>verify before launch</b></span>` : ""}
+      </article>`).join("")}</div>`)
+
+  /* 11. Cost of studying — local currency and BDT */
+  + S("c-cost", "07", "Costs", `Cost of Studying in ${c.name}`, "", `
+      <table class="tbl reveal">
+        <tr><th>Level</th>
+          <th style="background:none;color:var(--ink);font-family:var(--display)">Tuition (${esc(c.cur)})</th>
+          <th style="background:none;color:var(--ink);font-family:var(--display)">Approx. in BDT</th></tr>
+        ${c.costs.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}${r[2] ? `<span class="src">${esc(r[2])}</span>` : ""}</td>
+          <td>${toBDT(r[1]) || "—"}</td></tr>`).join("")}
+        <tr><th>Living cost</th><td>${esc(c.living.value)}</td><td>${toBDT(c.living.value) || "—"}</td></tr>
+      </table>
+      <p class="cap">BDT figures are converted at an ${BDT_NOTE}. Tuition figures carry their own source above.</p>`, true)
+
+  /* 12. Visa process */
+  + S("c-visa", "08", "Visa", `${c.name} Student Visa Process`, `The ${esc(c.visaName)}, step by step.`, `
+      <ol class="steps reveal">${c.visa.map(v => `<li><b>${esc(v[0])}</b><span>${esc(v[1])}</span></li>`).join("")}</ol>
+      <div class="split" style="margin-top:38px">
+        <div><h3 class="h3" style="margin-bottom:14px">Documents you need</h3>
+          <ul class="ticks">${c.docs.map(d => `<li>${esc(d)}</li>`).join("")}</ul></div>
+        <div><h3 class="h3" style="margin-bottom:14px">Funds and timing</h3>
+          <table class="tbl">${fact(c.funds)}${fact(c.processing)}</table></div>
+      </div>`)
+
+  /* 13. Intakes */
+  + S("c-intakes", "09", "Intakes", `Upcoming Intakes in ${c.name}`, "", `
+      <div class="g3">${c.intakes.map(i => `<article class="card reveal">
+        <span class="n">${esc(i[0])}</span><h3>Starts ${esc(i[1])}</h3><p>${esc(i[2])}</p>
+        ${i[3] ? `<p style="margin-top:9px"><span class="pill">${esc(i[3])}</span></p>` : ""}
+        <p style="margin-top:12px"><span class="pill grey">English: ${esc(c.english.split(".")[0])}</span></p>
+      </article>`).join("")}</div>
+      <div class="g2" style="margin-top:28px">
+        <article class="card tint reveal"><h3>Eligibility</h3><p>${esc(c.edu.find(f => /Degree types/i.test(f.label))?.value || c.edu[1].value)}. Your counselor checks your results against each program before you apply.</p></article>
+        <article class="card reveal"><h3>Without a test score</h3><p>${esc(c.noIelts || "A recognised English test is expected for this destination. Plan for IELTS or PTE from the start.")}</p></article>
+      </div>`, true)
+
+  /* 14. Scholarships */
+  + S("c-scholarships", "10", "Scholarships", `Scholarships in ${c.name} for Bangladeshi Students`, "", `
+      <div class="g3">${c.scholarships.map(s => `<article class="card reveal"><h3>${esc(s[0])}</h3>
+        <p class="pill orange" style="margin-bottom:11px">${esc(s[1])}</p><p>${esc(s[2])}</p></article>`).join("")}</div>
+      <p style="margin-top:26px"><a class="btn btn-ghost" href="#scholarships">All scholarships we track ${ARROW}</a></p>`)
+
+  /* 15. Jobs and career */
+  + S("c-jobs", "11", "Careers", "Jobs and Career After Graduation", "", `
+      <div class="split">
+        <div><h3 class="h3" style="margin-bottom:14px">In-demand sectors</h3>
+          <ul class="chips">${c.sectors.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>
+        <div><h3 class="h3" style="margin-bottom:14px">Work rights</h3>
+          <table class="tbl">${fact(c.ptWork)}${fact(c.psWork)}</table></div>
+      </div>`, true)
+
+  /* 16. Cities */
+  + S("c-cities", "12", "Cities", `Top Student Cities in ${c.name}`, "", `
+      <div class="g2">${c.cities.map((ct, i) => `<article class="card reveal"><span class="n">0${i + 1}</span>
+        <h3>${esc(ct[0])}</h3><p>${esc(ct[1])}</p></article>`).join("")}</div>`)
+
+  /* 17. Student life */
+  + S("c-life", "13", "Student life", `Student Life in ${c.name}`, "", `
+      <div class="split">
+        <p class="lede" style="margin-top:0">${esc(c.life)}</p>
+        <img src="${photo("people" + ((COUNTRIES.indexOf(c) % 4) + 1))}" alt="Bangladeshi students in ${esc(c.name)}" style="border-radius:var(--r);box-shadow:var(--sh-2);aspect-ratio:4/3;object-fit:cover;width:100%" loading="lazy">
+      </div>`, true)
+
+  /* 18. Events, pulled by country tag */
+  + S("c-events", "14", "Events", `Upcoming and Recent ${c.name} Events`, "", `
+      ${ev.length ? `<div class="g2">${ev.map(eventCard).join("")}</div>`
+        : `<div class="card reveal" style="text-align:center;padding:44px">
+             <h3>No ${esc(c.name)} event is scheduled right now</h3>
+             <p>Spot assessments are announced a few weeks ahead. Book a counseling session in the meantime — it is the same assessment, one to one.</p>
+             <p style="margin-top:18px"><a class="btn btn-primary" href="#book-counseling">Book free counseling ${ARROW}</a></p></div>`}
+      <p style="margin-top:24px"><a class="btn btn-ghost" href="#events">See all events ${ARROW}</a></p>`)
+
+  /* 19. Testimonials */
+  + S("c-reviews", "15", "Reviews", `What Our ${c.name} Students Say`, "", `
+      ${st.length ? `<div class="g3">${st.map(storyCard).join("")}</div>`
+        : `<p class="lede" style="margin-top:0">Reviews from ${esc(c.name)} students are published here as each student gives written consent.</p>`}
+      <p style="margin-top:26px"><a class="btn btn-ghost" href="#success-stories">See All Success Stories ${ARROW}</a></p>`, true)
+
+  /* 20. Why Maximus */
+  + S("c-why-max", "16", "Why us", "Why Maximus?", "", `
+      <div class="g4">${BRAND_FACTS.map(f => `<article class="card tint reveal" style="text-align:center">
+        <h3 style="font-size:1.9rem;margin-bottom:4px">${esc(f[0])}</h3><p>${esc(f[1])}</p></article>`).join("")}</div>
+      <ul class="chips reveal" style="margin-top:26px;justify-content:center">${ACCREDITATIONS.map(a => `<li><span class="badge"><i></i>${esc(a)}</span></li>`).join("")}</ul>
+      ${ps.length ? `<p style="margin-top:28px;text-align:center"><a class="btn btn-ghost" href="#post-${ps[0].slug}">Read: ${esc(ps[0].title)} ${ARROW}</a></p>` : ""}`)
+
+  /* 21. CTA repeat */
+  + ctaBand("Book Your Free Study Abroad Counseling",
+      `Bring your transcripts and your IELTS result if you have one. Forty-five minutes, free, and you leave knowing what you can actually get in ${c.the}.`)
+
+  /* 22. FAQs with schema */
+  + S("c-faq", "17", "FAQ", `Study in ${c.name} FAQs`, "", faqAcc(faqs))
+
+  /* European country pages link back to the hub and to the other six */
+  + (c.region === "europe" ? `
+<section class="sec" style="background:var(--grey)"><div class="wrap">
+  ${sectionHead("Europe", "Explore Other European Countries", "Each uses the same 22-section guide, so you can compare them like for like.", "18")}
+  <div class="g3">${euro.map((x, i) => destCard(x, i + 4)).join("")}</div>
+  <p style="margin-top:28px"><a class="btn btn-navy" href="#study-in-europe">Back to the Study in Europe hub ${ARROW}</a></p>
+</div></section>` : "");
 };
+
+/* Country counseling form — plan p.8 item 6: name, phone, preferred intake,
+   start year, study level → "Start My Free Counseling" */
+const counselForm = c => { const u = "cf" + (++formSeq); return `
+<form class="form" data-lead>
+  <div class="field"><label for="${u}-n">Full name</label><input id="${u}-n" name="name" required autocomplete="name"></div>
+  <div class="field"><label for="${u}-p">Phone or WhatsApp</label><input id="${u}-p" name="phone" required autocomplete="tel"></div>
+  <div class="row">
+    <div class="field"><label for="${u}-i">Preferred intake</label><select id="${u}-i" name="intake">
+      ${c.intakes.map(i => `<option>${esc(i[0])} — ${esc(i[1])}</option>`).join("")}</select></div>
+    <div class="field"><label for="${u}-y">Start year</label><select id="${u}-y" name="year">
+      ${[2027, 2028, 2029].map(y => `<option>${y}</option>`).join("")}</select></div>
+  </div>
+  <div class="field"><label for="${u}-l">Study level</label><select id="${u}-l" name="level">
+    ${LEVELS.map(l => `<option>${esc(l)}</option>`).join("")}</select></div>
+  <input type="hidden" name="country" value="${esc(c.slug)}">
+  <div class="field hp" aria-hidden="true"><label for="${u}-co">Company</label><input id="${u}-co" name="company" tabindex="-1" autocomplete="off"></div>
+  <button class="btn btn-primary" type="submit">Start My Free Counseling ${ARROW}</button>
+  <p class="cap">Free. We reply within one working day.</p>
+</form>`; };
 
 const storyCard = s => `
 <article class="card reveal">
@@ -298,195 +464,367 @@ const storyCard = s => `
   ${s.paraphrase ? `<span class="src">Paraphrased with the student's consent.</span>` : ""}
 </article>`;
 
-const courseRow = c => `
-<a class="crow reveal" href="#course-${c.slug}">
-  <div class="top">
-    <div><h3>${esc(c.name)}</h3><div class="uni">${esc(c.university)} · ${esc(c.city)}</div></div>
-    <div class="fee">${money(c.tuition, c.cur)}<small>per year</small></div>
-  </div>
-  <div class="meta">
-    <span class="pill">${esc(c.level)}</span>
-    <span class="pill grey">${esc(c.subject)}</span>
-    <span class="pill grey">${c.months} months</span>
-    <span class="pill grey">${esc(c.intakes.join(" · "))}</span>
-    <span class="pill grey">${esc(c.english)}</span>
-    ${c.scholarship ? `<span class="pill orange">Scholarship available</span>` : ""}
-  </div>
-</a>`;
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+/* The next intake month from today, so cards can be sorted by it (plan p.10). */
+const nextIntake = c => {
+  const now = new Date().getMonth();
+  const idx = c.intakes.map(i => MONTHS.findIndex(m => i.trim().startsWith(m))).filter(i => i >= 0);
+  if (!idx.length) return { label: c.intakes[0] || "\u2014", away: 99 };
+  const away = idx.map(i => (i - now + 12) % 12);
+  const pick = away.indexOf(Math.min(...away));
+  return { label: MONTHS[idx[pick]], away: away[pick] };
+};
 
-/* ── 3. Europe hub — the 14-section template ─────────────────────────── */
+const courseRow = c => {
+  const country = byId(COUNTRIES, c.country);
+  const ni = nextIntake(c);
+  return `
+<article class="crow reveal">
+  <a class="crow-main" href="#course-${c.slug}">
+    <div class="top">
+      <div class="crow-id">
+        <span class="unilogo" aria-hidden="true">${esc(initials(c.university))}</span>
+        <div><h3>${esc(c.name)}</h3>
+          <div class="uni">${esc(c.university)} \u00b7 ${esc(c.city)} ${country ? country.flag : ""}</div></div>
+      </div>
+      <div class="fee">${money(c.tuition, c.cur)}<small>per year \u00b7 2027</small></div>
+    </div>
+    <div class="meta">
+      <span class="pill">${esc(c.level)}</span>
+      <span class="pill grey">${esc(c.subject)}</span>
+      <span class="pill grey">${c.months} months</span>
+      <span class="pill orange">Next intake: ${esc(ni.label)}</span>
+      <span class="pill grey">${esc(c.english)}</span>
+      ${c.scholarship ? `<span class="pill orange">Scholarship available</span>` : ""}
+    </div>
+  </a>
+  <div class="crow-acts">
+    <a class="btn btn-primary" href="#course-${c.slug}">Enquire Now ${ARROW}</a>
+    <a class="btn btn-ghost" href="#book-counseling">Free Counseling</a>
+  </div>
+</article>`;
+};
+
+/* ── Study in Europe hub — the 14 sections of plan p.9 ───────────────── */
 const vEurope = () => {
   const eu = COUNTRIES.filter(c => c.region === "europe");
+  const euSlugs = eu.map(c => c.slug);
+  const euCourses = COURSES.filter(c => euSlugs.includes(c.country));
+  const euEvents = events.filter(e => e.countries.some(s => euSlugs.includes(s)));
+  const euStories = successStories.filter(s => euSlugs.includes(s.countrySlug));
+  const euSubjects = [...new Set(euCourses.map(c => c.subject))].sort().slice(0, 8);
+
   const S = (id, n, eyebrow, title, lede, body, bg) => `
 <section class="sec" id="${id}"${bg ? ' style="background:var(--grey)"' : ""}>
   <div class="wrap">${sectionHead(eyebrow, title, lede, n)}${body}</div></section>`;
-  const JUMP = [["eu-intro","Overview"],["eu-why","Why Europe"],["eu-countries","The seven"],["eu-fees","Tuition"],
-    ["eu-living","Living costs"],["eu-schengen","Schengen"],["eu-scholarships","Scholarships"],["eu-intakes","Intakes"],
-    ["eu-language","Language"],["eu-visa","Visa routes"],["eu-work","Work rights"],["eu-after","After study"],
-    ["eu-faq","FAQ"],["eu-next","Next step"]];
 
   return pageHero({
-    eyebrow: "Regional guide", title: "Study in Europe", flag: "🇪🇺",
+    /* 1. Hero — H1 exactly as plan p.9 */
+    eyebrow: "Regional guide",
+    title: "Study in Europe: Low Tuition, Schengen Access, Work Rights",
+    flag: "🇪🇺",
     lede: "Seven destinations, one application season, and tuition that ranges from nothing at all to a fraction of what the UK charges. This page compares them so you can shortlist before you commit.",
     img: "office3", crumbs: [{ label: "Study Abroad", href: "#study-abroad" }, { label: "Study in Europe" }],
-    stats: [["7","Destinations"],["€0","Tuition in Germany"],["€400","Living, from, per month"],["Schengen","Travel access"]]
-  }) + `
-<div class="jump"><div class="wrap"><ul>${JUMP.map(([id, l]) => `<li><a href="#${id}" data-jump>${esc(l)}</a></li>`).join("")}</ul></div></div>
+    stats: [["7", "Destinations"], ["€0", "Tuition in Germany"], ["€400", "Living, from, per month"], ["Schengen", "Travel access"]]
+  })
 
-${S("eu-intro", "01", "Overview", "One region, seven very different answers", "", `
-  <div class="split">
-    <div><p class="lede" style="margin-top:0">Europe is not one decision. Germany charges no tuition but asks you to fund a blocked account in full. Finland charges tuition and then gives most of it back as a scholarship. Romania and Lithuania are simply cheap. The Netherlands teaches more degrees in English than anywhere else. Norway pays the highest wages and costs the most to live in.</p>
-    <p class="lede">The right answer depends on how much cash you can show up front, how much you need to earn while studying, and whether you want to stay afterwards.</p></div>
-    <img src="${photo("vision")}" alt="" style="border-radius:var(--r);box-shadow:var(--sh-2);aspect-ratio:4/3;object-fit:cover;width:100%" loading="lazy">
-  </div>`)}
+  /* 2. Trust bar */
+  + trustBar()
 
-${S("eu-why", "02", "Why Europe", "What the region gives a Bangladeshi student", "", `
-  <div class="g3">
-    <article class="card reveal"><span class="n">01</span><h3>The lowest total cost anywhere</h3><p>A year in Romania or Lithuania can cost less than a single semester in Australia, with the same European degree framework behind it.</p></article>
-    <article class="card reveal"><span class="n">02</span><h3>Degrees that move</h3><p>Every destination here sits inside the European Higher Education Area, so credits and qualifications are recognised across the member states.</p></article>
-    <article class="card reveal"><span class="n">03</span><h3>Post-study stay in most of them</h3><p>Germany gives 18 months, Finland two years, the Netherlands a full orientation year. Each is a real window to find work.</p></article>
-  </div>`, true)}
+  /* 3. Jump-link menu — one button per country, as specified */
+  + `<div class="jump"><div class="wrap">
+      <span class="jump-label">Jump to a country</span>
+      <ul>
+        ${eu.map(c => `<li><a href="#eu-${c.slug}" data-jump>${c.flag} ${esc(c.name)}</a></li>`).join("")}
+        <li><a href="#eu-compare" data-jump>Compare all</a></li>
+        <li><a href="#eu-faq" data-jump>FAQs</a></li>
+      </ul>
+    </div></div>`
 
-${S("eu-countries", "03", "The seven", "Compare them side by side", "", `
-  <div class="g3">${eu.map((c, i) => destCard(c, i + 9)).join("")}</div>
-  <div style="overflow:auto;margin-top:34px"><table class="tbl reveal">
-    <tr><th style="width:18%">Destination</th><th style="background:none;color:var(--ink);font-family:var(--display)">Headline facts</th></tr>
-    ${eu.map(c => `<tr><th><a href="#${c.slug}" style="text-decoration:none">${c.flag} ${esc(c.name)}</a></th>
-      <td>${(c.hub || []).map(h => `<span class="pill grey" style="margin:0 6px 6px 0">${esc(h)}</span>`).join("")}</td></tr>`).join("")}
-  </table></div>`)}
+  /* 4. Why study in Europe */
+  + S("eu-why", "01", "Why Europe", "Why Study in Europe?", "", `
+      <div class="g4">
+        <article class="card reveal"><span class="n">01</span><h3>Low or no tuition</h3><p>Germany's public universities charge nothing, Finland hands most of its tuition back as a scholarship, and Romania and Lithuania are simply cheap.</p></article>
+        <article class="card reveal"><span class="n">02</span><h3>Schengen travel</h3><p>A residence permit from any member lets you make short visits to the others without a separate visa.</p></article>
+        <article class="card reveal"><span class="n">03</span><h3>English-taught programs</h3><p>Hundreds of bachelor's and master's degrees are taught entirely in English, with the Netherlands and Finland offering them at scale.</p></article>
+        <article class="card reveal"><span class="n">04</span><h3>Part-time work</h3><p>From 16 hours a week in the Netherlands to 30 in Finland and Hungary, with wages that cover a real share of your rent.</p></article>
+      </div>`)
 
-${S("eu-fees", "04", "Tuition", "What each destination charges", "", `
-  <table class="tbl reveal">
-    <tr><th style="width:22%">Destination</th><th style="background:none;color:var(--ink);font-family:var(--display)">Bachelor</th><th style="background:none;color:var(--ink);font-family:var(--display)">Master's</th></tr>
-    ${eu.map(c => {
-      const b = c.costs.find(r => /Bachelor|Public|university/i.test(r[0])) || c.costs[0];
-      const m = c.costs.find(r => /Master/i.test(r[0])) || c.costs[c.costs.length - 1];
-      return `<tr><th>${c.flag} ${esc(c.name)}</th><td>${esc(b[1])}</td><td>${esc(m[1])}</td></tr>`;
-    }).join("")}
-  </table>
-  <p class="cap">Every figure is a planning guide and carries a verification flag until the counseling team confirms it against the institution.</p>`, true)}
+  /* 5. Full comparison table — every column the plan lists */
+  + S("eu-compare", "02", "Compare", "Compare European Study Destinations",
+      "Tuition, living cost, English requirement, intakes, work hours and post-study stay, side by side.", `
+      <div style="overflow:auto"><table class="tbl cmp reveal">
+        <tr>
+          <th style="width:13%">Country</th>
+          <th>Tuition range</th><th>Living / month</th><th>English test</th>
+          <th>Intakes</th><th>Part-time work</th><th>Post-study stay</th>
+        </tr>
+        ${eu.map(c => {
+          const b = c.costs.find(r => /Bachelor|Public|university/i.test(r[0])) || c.costs[0];
+          const m = c.costs.find(r => /Master/i.test(r[0])) || c.costs[c.costs.length - 1];
+          const range = b[1] === m[1] ? b[1] : b[1].replace(/ per year.*/, "") + " – " + m[1].replace(/^[A-Z]{3} /, "").replace(/ per year.*/, "");
+          return `<tr>
+            <th><a href="#${c.slug}" style="text-decoration:none">${c.flag} ${esc(c.name)}</a></th>
+            <td>${esc(range)}</td>
+            <td>${esc(clip(c.living.value))}</td>
+            <td>${esc(c.english.split(/[.,]/)[0])}${c.noIelts ? `<span class="src">no-IELTS route available</span>` : ""}</td>
+            <td>${esc(c.intakes.map(i => i[1]).join(", "))}</td>
+            <td>${esc(clip(c.ptWork.value))}</td>
+            <td>${esc(psShort(c))}</td>
+          </tr>`;
+        }).join("")}
+      </table></div>
+      <p class="cap">A planning guide only. Every figure carries its source on that country's own page and is checked before a student acts on it.</p>`, true)
 
-${S("eu-living", "05", "Living costs", "The number that decides your visa", "", `
-  <table class="tbl reveal">${eu.map(c => `<tr><th>${c.flag} ${esc(c.name)}</th><td>${esc(c.living.value)}<span class="src">Source: ${esc(c.living.source || "official")}, ${esc(c.living.year || "")} · <b>verify before launch</b></span></td></tr>`).join("")}</table>`)}
-
-${S("eu-schengen", "06", "Schengen", "Travel, and what the permit actually allows", "", `
-  <div class="g2">
-    <article class="card tint reveal"><h3>What you can do</h3><p>A residence permit from any Schengen member lets you make short visits to the others without a separate visa. Students use it for conferences, internships and, honestly, for travel.</p></article>
-    <article class="card reveal"><h3>What it does not do</h3><p>It is not a work permit for another country, and it is not permission to study elsewhere. Work rights stop at the border of the country that issued your permit.</p></article>
-  </div>`, true)}
-
-${S("eu-scholarships", "07", "Scholarships", "The funding that changes the decision", "", `
-  <div class="g3">
-    <article class="card reveal"><h3>Stipendium Hungaricum</h3><p class="pill orange" style="margin-bottom:11px">Hungary · all levels</p><p>Full tuition, a monthly stipend, accommodation contribution and insurance. Bangladesh is a partner country. Closes mid-January.</p></article>
-    <article class="card reveal"><h3>Finnish tuition scholarships</h3><p class="pill orange" style="margin-bottom:11px">Finland · bachelor's and master's</p><p>Most admitted non-EU students receive 50 to 100 percent of tuition, decided with admission rather than a separate application.</p></article>
-    <article class="card reveal"><h3>DAAD</h3><p class="pill orange" style="margin-bottom:11px">Germany · master's and PhD</p><p>A monthly stipend, travel and insurance for applicants who usually have work experience behind them.</p></article>
-    <article class="card reveal"><h3>Holland Scholarship</h3><p class="pill orange" style="margin-bottom:11px">Netherlands · first year</p><p>A one-off award of roughly EUR 5,000 for first-year students. Deadlines fall early, often February.</p></article>
-    <article class="card reveal"><h3>Romanian Government Scholarships</h3><p class="pill orange" style="margin-bottom:11px">Romania · non-EU applicants</p><p>Tuition, accommodation and a monthly allowance through the Ministry of Foreign Affairs. Closes around March.</p></article>
-    <article class="card reveal"><h3>Erasmus+ joint master's</h3><p class="pill orange" style="margin-bottom:11px">Region-wide</p><p>Fully funded joint degrees spanning several European universities, with their own application cycle.</p></article>
-  </div>`)}
-
-${S("eu-intakes", "08", "Intakes", "Deadlines you cannot move", "Europe's deadlines are earlier and stricter than Australia's or the UK's. This is where most students lose a year.", `
-  <ul class="mini reveal">${eu.map(c => `<li><b>${c.flag} ${esc(c.name)}</b><span>${esc(c.intakes.map(i => i[0] + ": " + i[1] + " — " + i[2]).join(" · "))}</span></li>`).join("")}</ul>`, true)}
-
-${S("eu-language", "09", "Language", "English-taught, and when the local language matters", "", `
-  <div class="g2">
-    <article class="card tint reveal"><h3>For the degree</h3><p>Every destination on this page offers English-taught programs, and the Netherlands and Finland offer them at scale. Typical requirement: IELTS 5.5 to 6.5 depending on the level.</p></article>
-    <article class="card reveal"><h3>For work and life</h3><p>German, Dutch, Finnish or Norwegian decides whether you get a part-time job and whether you can stay afterwards. Start learning in your first semester, not your last.</p></article>
-  </div>`)}
-
-${S("eu-visa", "10", "Visa routes", "How each process is structured", "", `
-  <ul class="mini reveal">${eu.map(c => `<li><b>${c.flag} ${esc(c.name)}</b><span>${esc(c.visaName)} · ${esc(c.processing.value)}</span></li>`).join("")}</ul>`, true)}
-
-${S("eu-work", "11", "Work rights", "Hours you may work during term", "", `
-  <table class="tbl reveal">${eu.map(c => `<tr><th>${c.flag} ${esc(c.name)}</th><td>${esc(c.ptWork.value)}</td></tr>`).join("")}</table>`)}
-
-${S("eu-after", "12", "After study", "How long you may stay to find work", "", `
-  <table class="tbl reveal">${eu.map(c => `<tr><th>${c.flag} ${esc(c.name)}</th><td>${esc(c.psWork.value)}</td></tr>`).join("")}</table>`, true)}
-
-${S("eu-faq", "13", "FAQ", "Questions about studying in Europe", "", faqAcc([
-    ["Which European country is cheapest overall?", "Romania and Lithuania have the lowest combined tuition and living costs. Germany charges no tuition at public universities but requires a fully funded blocked account before the visa."],
-    ["Can I study in Europe without IELTS?", "Several universities in Lithuania, Hungary and Romania accept a Medium of Instruction letter or their own online test. Germany, the Netherlands, Finland and Norway usually want a test score."],
-    ["Do I need to speak the local language?", "Not for an English-taught degree. For part-time work, internships and staying after graduation, it matters a great deal."],
-    ["Can I move between European countries after graduating?", "Your residence permit allows short Schengen visits, not work elsewhere. Moving for work means a new permit in that country, which is easier with an EU degree but is still a separate application."],
-    ["When should I start?", "For an autumn start, begin in the previous October or November. Romania's Letter of Acceptance alone takes six to twelve weeks, and Finland's application round closes in January."]
-  ]))}
-
-<section class="sec" id="eu-next" style="background:linear-gradient(150deg,var(--navy-ink),var(--navy-black));color:#fff">
-  <div class="wrap"><div class="split">
-    <div><p class="eyebrow light">Next step</p>
-      <h2 class="h2">Shortlist two, not seven.</h2>
-      <p class="lede light">Tell us your budget, your results and whether you need to work while studying. We will tell you which two of these seven are realistic, and which are not.</p>
-    </div>
-    <div style="background:#fff;border-radius:var(--r);padding:32px;box-shadow:var(--sh-3)">
-      <h3 class="h3" style="margin-bottom:18px;color:var(--ink)">Free Europe counseling</h3>${leadForm("Book my session")}
-    </div>
-  </div></div>
-</section>`;
-};
-
-/* ── 4. Course finder ────────────────────────────────────────────────── */
-const vFinder = () => pageHero({
-  eyebrow: "Course finder", title: "Search every course we place students into",
-  lede: "Filter by destination, level, subject and budget. Each course carries the entry requirement, the English requirement and whether a scholarship is attached.",
-  img: "team", crumbs: [{ label: "Find a Course" }], acts: false,
-  stats: [[COURSES.length + "", "Courses"], [COUNTRIES.length + "", "Destinations"], [SUBJECTS.length + "", "Subjects"], [COURSES.filter(c => c.scholarship).length + "", "With scholarships"]]
-}) + `
-<section class="sec">
+  /* 6. One section per country */
+  + eu.map((c, i) => {
+      const keyFacts = [
+        ["Tuition", (c.costs.find(r => /Master/i.test(r[0])) || c.costs[0])[1]],
+        ["Living cost", clip(c.living.value)],
+        ["Intakes", c.intakes.map(x => x[1]).join(", ")],
+        ["Work while studying", clip(c.ptWork.value)],
+        ["After graduation", psShort(c)]
+      ];
+      return `
+<section class="sec eu-country" id="eu-${c.slug}"${i % 2 ? ' style="background:var(--grey)"' : ""}>
   <div class="wrap">
-    <div class="finder">
-      <aside class="filters">
-        <h4>Search</h4>
-        <input type="search" id="f-q" placeholder="Course or university" aria-label="Search courses">
-        <h4>Destination</h4>
-        <select id="f-country" aria-label="Destination"><option value="">All destinations</option>
-          ${COUNTRIES.map(c => `<option value="${c.slug}">${c.flag} ${esc(c.name)}</option>`).join("")}</select>
-        <h4>Level</h4>
-        <div>${LEVELS.map(l => `<label><input type="checkbox" name="level" value="${esc(l)}">${esc(l)}</label>`).join("")}</div>
-        <h4>Subject</h4>
-        <div class="fscroll">${SUBJECTS.map(s => `<label><input type="checkbox" name="subject" value="${esc(s)}">${esc(s)}</label>`).join("")}</div>
-        <h4>Scholarship</h4>
-        <label><input type="checkbox" id="f-schol">Scholarship available only</label>
-        <h4>Sort</h4>
-        <select id="f-sort" aria-label="Sort"><option value="rel">Most relevant</option><option value="fee">Tuition, low to high</option><option value="dur">Duration, short to long</option><option value="az">Course name A–Z</option></select>
-        <p style="margin-top:18px"><button class="btn btn-ghost" type="button" id="f-reset" style="width:100%">Clear filters</button></p>
-      </aside>
+    <span class="wm" aria-hidden="true">${String(i + 3).padStart(2, "0")}</span>
+    <div class="prow${i % 2 ? " flip" : ""} reveal">
       <div>
-        <div class="fbar">
-          <p class="fcount" id="f-count">Loading…</p>
-          <a class="btn btn-primary" href="#free-assessment">Free eligibility assessment ${ARROW}</a>
-        </div>
-        <div id="f-results"></div>
+        <p class="flagline" aria-hidden="true">${c.flag}</p>
+        <h2 class="h2" style="font-size:clamp(1.8rem,3vw,2.5rem)">Study in ${esc(c.name)}</h2>
+        <p class="lede">${esc(c.blurb)}</p>
+        <ul class="mini" style="margin-top:22px">
+          ${keyFacts.map(f => `<li><b>${esc(f[0])}</b><span>${esc(f[1])}</span></li>`).join("")}
+        </ul>
+        <p style="margin-top:22px"><a class="btn btn-navy" href="#${c.slug}">View Full Details ${ARROW}</a></p>
       </div>
+      <img src="${photo(c.img, i + 9)}" alt="Study in ${esc(c.name)}" loading="lazy">
     </div>
   </div>
 </section>`;
+    }).join("")
+
+  /* 7. Counseling form — preferred European country, study level, intake */
+  + `<section class="sec" id="eu-form"><div class="wrap">
+      <div class="formband reveal">
+        <div>
+          <p class="eyebrow light">Free, and no obligation</p>
+          <p class="formband-lead">Shortlist two, not seven. Tell us your budget, your results and whether you need to work while studying.</p>
+          <ul class="ticks light">
+            <li>We tell you which two of the seven are realistic, and which are not</li>
+            <li>Europe's deadlines are earlier and stricter — we work backwards from them</li>
+            <li>No service fee, ever</li>
+          </ul>
+        </div>
+        <div class="formband-card">
+          <form class="form" data-lead>
+            <div class="field"><label for="euf-n">Full name</label><input id="euf-n" name="name" required autocomplete="name"></div>
+            <div class="field"><label for="euf-p">Phone or WhatsApp</label><input id="euf-p" name="phone" required autocomplete="tel"></div>
+            <div class="field"><label for="euf-c">Preferred European country</label><select id="euf-c" name="country">
+              <option value="">Not decided yet</option>
+              ${eu.map(c => `<option value="${c.slug}">${c.flag} ${esc(c.name)}</option>`).join("")}</select></div>
+            <div class="row">
+              <div class="field"><label for="euf-l">Study level</label><select id="euf-l" name="level">
+                ${LEVELS.map(l => `<option>${esc(l)}</option>`).join("")}</select></div>
+              <div class="field"><label for="euf-i">Intake</label><select id="euf-i" name="intake">
+                <option>Autumn (Sep/Oct)</option><option>Spring (Jan/Feb)</option><option>Not decided yet</option></select></div>
+            </div>
+            <div class="field hp" aria-hidden="true"><label for="euf-co">Company</label><input id="euf-co" name="company" tabindex="-1" autocomplete="off"></div>
+            <button class="btn btn-primary" type="submit">Start My Free Counseling ${ARROW}</button>
+            <p class="cap">Free. We reply within one working day.</p>
+          </form>
+        </div>
+      </div>
+    </div></section>`
+
+  /* 8. Popular courses in Europe */
+  + S("eu-courses", "10", "Courses", "Popular Courses in Europe",
+      "Each card opens the course finder already filtered to that subject across the European destinations.", `
+      <div class="g4">${euSubjects.map(sb => `
+        <a class="card subjcard reveal" href="#find-a-course" data-finder data-finder-subject="${esc(sb)}">
+          <h3>${esc(sb)}</h3>
+          <span class="go">${euCourses.filter(x => x.subject === sb).length} in Europe ${CARET}</span>
+        </a>`).join("")}</div>
+      <p style="margin-top:26px"><a class="btn btn-navy" href="#find-a-course">Open the course finder ${ARROW}</a></p>`, true)
+
+  /* 9. Scholarships */
+  + S("eu-scholarships", "11", "Scholarships", "Scholarships in Europe for Bangladeshi Students", "", `
+      <div class="g3">
+        <article class="card reveal"><h3>Stipendium Hungaricum</h3><p class="pill orange" style="margin-bottom:11px">🇭🇺 Hungary · all levels</p><p>Full tuition, a monthly stipend, accommodation contribution and insurance. Bangladesh is a partner country. Closes mid-January.</p></article>
+        <article class="card reveal"><h3>Finnish tuition scholarships</h3><p class="pill orange" style="margin-bottom:11px">🇫🇮 Finland · bachelor's and master's</p><p>Most admitted non-EU students receive 50 to 100 percent of tuition, decided with admission rather than a separate application.</p></article>
+        <article class="card reveal"><h3>DAAD Scholarships</h3><p class="pill orange" style="margin-bottom:11px">🇩🇪 Germany · master's and PhD</p><p>A monthly stipend, travel and insurance for applicants who usually have work experience behind them.</p></article>
+        <article class="card reveal"><h3>Holland Scholarship</h3><p class="pill orange" style="margin-bottom:11px">🇳🇱 Netherlands · first year</p><p>A one-off award of roughly EUR 5,000 for first-year students. Deadlines fall early, often February.</p></article>
+        <article class="card reveal"><h3>Romanian Government Scholarships</h3><p class="pill orange" style="margin-bottom:11px">🇷🇴 Romania · non-EU applicants</p><p>Tuition, accommodation and a monthly allowance through the Ministry of Foreign Affairs. Closes around March.</p></article>
+        <article class="card reveal"><h3>Erasmus+ joint master's</h3><p class="pill orange" style="margin-bottom:11px">🇪🇺 Region-wide</p><p>Fully funded joint degrees spanning several European universities, with their own application cycle.</p></article>
+      </div>
+      <p style="margin-top:26px"><a class="btn btn-ghost" href="#scholarships">All scholarships we track ${ARROW}</a></p>`)
+
+  /* 10. Schengen student visa process */
+  + S("eu-visa", "12", "Visa", "Schengen Student Visa Process",
+      "The steps are broadly the same across these seven. Where they differ, it is the money.", `
+      <ol class="steps reveal">
+        <li><b>Secure admission</b><span>Apply directly or through the national portal. European deadlines are earlier than you expect, and Romania's Letter of Acceptance alone takes six to twelve weeks.</span></li>
+        <li><b>Prove the money</b><span>Germany wants a blocked account funded in full for a year. Norway wants the maintenance amount in a Norwegian deposit account. Others accept a bank statement. This is the step that decides most applications.</span></li>
+        <li><b>Health insurance</b><span>Required everywhere, and in Germany it must be the public student scheme once you enrol.</span></li>
+        <li><b>Accommodation</b><span>Several countries want a signed housing contract in the file, so apply for student housing the day you accept your offer.</span></li>
+        <li><b>Book the appointment early</b><span>Embassy slots for Bangladesh fill months ahead. Missing the slot, not the paperwork, is what costs students the intake.</span></li>
+        <li><b>Register after arrival</b><span>Report to the local authority, collect your residence card and open a bank account in the first weeks.</span></li>
+      </ol>
+      <div class="split" style="margin-top:38px">
+        <div><h3 class="h3" style="margin-bottom:14px">Blocked account and proof of funds, by country</h3>
+          <ul class="mini">${eu.map(c => `<li><b>${c.flag} ${esc(c.name)}</b><span>${esc(c.funds.value)}</span></li>`).join("")}</ul></div>
+        <div class="note"><b>Where students lose a year</b><p>Not the forms. It is the embassy appointment booked too late, the blocked account funded after the deadline, and the Letter of Acceptance started in June for an October intake. Work backwards from the deadline, not forwards from today.</p></div>
+      </div>`, true)
+
+  /* 11. Events */
+  + S("eu-events", "13", "Events", "Upcoming and Recent Europe Events", "", `
+      ${euEvents.length ? `<div class="g2">${euEvents.map(eventCard).join("")}</div>`
+        : `<div class="card reveal" style="text-align:center;padding:44px">
+            <h3>No Europe event is scheduled right now</h3>
+            <p>Europe sessions are announced a few weeks ahead. Book a counseling session in the meantime.</p>
+            <p style="margin-top:18px"><a class="btn btn-primary" href="#book-counseling">Book free counseling ${ARROW}</a></p></div>`}
+      <p style="margin-top:24px"><a class="btn btn-ghost" href="#events">See all events ${ARROW}</a></p>`)
+
+  /* 12. Testimonials */
+  + S("eu-reviews", "14", "Reviews", "What Our Europe Students Say", "", `
+      ${euStories.length ? `<div class="g3">${euStories.map(storyCard).join("")}</div>`
+        : `<p class="lede" style="margin-top:0">Reviews from students in Europe are published here as each student gives written consent. We do not publish a quote we cannot evidence.</p>`}
+      <p style="margin-top:26px"><a class="btn btn-ghost" href="#success-stories">See All Success Stories ${ARROW}</a></p>`, true)
+
+  /* 13. CTA */
+  + ctaBand("Book Your Free Europe Counseling",
+      "Tell us your budget, your results and whether you need to work while studying. We will tell you which two of these seven are realistic.")
+
+  /* 14. FAQs — 10 to 12, with schema */
+  + S("eu-faq", "15", "FAQ", "Study in Europe FAQs", "", faqAcc([
+      ["Which European country is cheapest overall?", "Romania and Lithuania have the lowest combined tuition and living costs — roughly EUR 8,000 to 11,000 for a whole year. Germany charges no tuition at public universities, but requires a blocked account funded in full before the visa, so the up-front cash requirement is higher."],
+      ["Can I study in Europe without IELTS?", "Several universities in Lithuania, Hungary and Romania accept a Medium of Instruction letter or run their own online English test. Germany, the Netherlands, Finland and Norway usually want a test score. Confirm it in writing before you rely on it."],
+      ["What is a blocked account?", "A German bank account you fund before the visa with a full year of living costs, which you then draw from in monthly instalments after arrival. The amount is set annually by the German authorities."],
+      ["Do I need to speak the local language?", "Not for an English-taught degree. For part-time work, internships and staying after graduation it matters a great deal, so start learning in your first semester rather than your last."],
+      ["How much can I work while studying?", "It ranges from 16 hours a week in the Netherlands to 30 hours a week in Finland and Hungary, and 20 in most of the rest. Norway and Germany count it differently — Germany in days per year, not hours per week."],
+      ["Can I move to another European country after graduating?", "Your residence permit allows short Schengen visits, not work elsewhere. Moving for work means a new permit in that country. An EU degree makes it easier, but it is still a separate application."],
+      ["When should I start my application?", "For an autumn start, begin in the previous October or November. Finland's round closes in January, Germany's on 15 July but with embassy appointments booked months earlier, and Romania's Letter of Acceptance takes six to twelve weeks on its own."],
+      ["Which European country is easiest to get a scholarship in?", "Finland, by a distance — most admitted non-EU students receive 50 to 100 percent of tuition with no separate application. Hungary's Stipendium Hungaricum is fully funded but far more competitive."],
+      ["Is a European degree recognised in Bangladesh and the Gulf?", "Yes. All seven sit inside the European Higher Education Area, which uses one credit and qualification framework. For a regulated profession such as medicine or engineering, check the licensing requirement of the country where you intend to practise."],
+      ["How long can I stay after I graduate?", "Finland gives two years, Germany 18 months, the Netherlands a 12-month orientation year, Lithuania up to 12 months, Hungary up to 9 months and Norway up to a year. Romania sets its terms case by case."],
+      ["Can my spouse come with me?", "Rules differ by country and usually by study level, with research master's and doctoral students treated more generously than taught master's students. Ask your counselor before you make plans — this has tightened across Europe."],
+      ["Do you charge a fee for European applications?", "No. Counseling, course selection, admission and visa documentation are free for every destination. You pay tuition to the institution and fees to the government directly."]
+    ]));
+};
+
+/* ── 4. Course finder ────────────────────────────────────────────────── */
+const FEE_BANDS = [["any","Any budget",0,1e9],["a","Under 10,000",0,10000],["b","10,000 – 20,000",10000,20000],
+                   ["c","20,000 – 35,000",20000,35000],["d","Over 35,000",35000,1e9]];
+const ENG_TESTS = ["IELTS 5.0", "IELTS 5.5", "IELTS 6.0", "IELTS 6.5", "IELTS 7.0", "No IELTS / MOI"];
+const INTAKE_MONTHS = [...new Set(COURSES.flatMap(c => c.intakes))].sort((a, b) => MONTHS.indexOf(a) - MONTHS.indexOf(b));
+
+const vFinder = () => pageHero({
+  eyebrow: "Course finder", title: "Find Your Course Abroad",
+  lede: "Filter by destination, study level, subject, intake month, budget and English test. Every course carries the entry requirement and whether a scholarship is attached.",
+  img: "team", crumbs: [{ label: "Find a Course" }], acts: false,
+  stats: [[COURSES.length + "", "Courses"], [COUNTRIES.length + "", "Destinations"],
+          [SUBJECTS.length + "", "Subjects"], [COURSES.filter(c => c.scholarship).length + "", "With scholarships"]]
+}) + `
+<section class="sec"><div class="wrap">
+  <div class="finder">
+    <aside class="filters">
+      <h4>Search</h4>
+      <input type="search" id="f-q" placeholder="Course or subject" aria-label="Search courses">
+      <h4>Destination</h4>
+      <select id="f-country" aria-label="Destination"><option value="">All destinations</option>
+        ${COUNTRIES.map(c => `<option value="${c.slug}">${c.flag} ${esc(c.name)}</option>`).join("")}</select>
+      <h4>Study level</h4>
+      <div>${LEVELS.map(l => `<label><input type="checkbox" name="level" value="${esc(l)}">${esc(l)}</label>`).join("")}
+        <label><input type="checkbox" name="level" value="Language program">Language program</label></div>
+      <h4>Subject area</h4>
+      <div class="fscroll">${SUBJECTS.map(s => `<label><input type="checkbox" name="subject" value="${esc(s)}">${esc(s)}</label>`).join("")}</div>
+      <h4>Intake month</h4>
+      <select id="f-intake" aria-label="Intake month"><option value="">Any intake</option>
+        ${INTAKE_MONTHS.map(m => `<option>${esc(m)}</option>`).join("")}</select>
+      <h4>Tuition fee range</h4>
+      <select id="f-fee" aria-label="Tuition fee range">
+        ${FEE_BANDS.map(b => `<option value="${b[0]}">${esc(b[1])}</option>`).join("")}</select>
+      <h4>English test</h4>
+      <select id="f-eng" aria-label="English test"><option value="">Any requirement</option>
+        ${ENG_TESTS.map(t => `<option>${esc(t)}</option>`).join("")}</select>
+      <h4>Scholarship</h4>
+      <label><input type="checkbox" id="f-schol">Scholarship available only</label>
+      <h4>Sort</h4>
+      <select id="f-sort" aria-label="Sort">
+        <option value="rel">Relevance</option>
+        <option value="fee">Tuition, low to high</option>
+        <option value="intake">Next intake</option>
+        <option value="dur">Duration, short to long</option>
+        <option value="az">Course name A–Z</option></select>
+      <p style="margin-top:18px"><button class="btn btn-ghost" type="button" id="f-reset" style="width:100%">Clear filters</button></p>
+
+      <div class="sidebox">
+        <h4 style="margin-top:0">Scholarships for you</h4>
+        <p>${COURSES.filter(c => c.scholarship).length} of these courses have a scholarship attached, and most destinations run awards you can apply for separately.</p>
+        <a class="go" href="#scholarships">See all scholarships ${CARET}</a>
+      </div>
+    </aside>
+    <div>
+      <div class="fbar">
+        <p class="fcount" id="f-count">Loading…</p>
+        <a class="btn btn-primary" href="#free-assessment">Free eligibility assessment ${ARROW}</a>
+      </div>
+      <div id="f-results"></div>
+    </div>
+  </div>
+</div></section>`;
 
 const wireFinder = () => {
   const q = document.getElementById("f-q"); if (!q) return;
   const out = document.getElementById("f-results"), count = document.getElementById("f-count");
+  const $ = id => document.getElementById(id);
+  const engRank = t => { const m = String(t).match(/([\d.]+)/); return m ? +m[1] : 0; };
+
   const run = () => {
     const term = q.value.trim().toLowerCase();
-    const country = document.getElementById("f-country").value;
+    const country = $("f-country").value, intake = $("f-intake").value;
+    const band = FEE_BANDS.find(b => b[0] === $("f-fee").value) || FEE_BANDS[0];
+    const eng = $("f-eng").value, sch = $("f-schol").checked, sort = $("f-sort").value;
     const lv = [...document.querySelectorAll('input[name=level]:checked')].map(i => i.value);
     const sb = [...document.querySelectorAll('input[name=subject]:checked')].map(i => i.value);
-    const sch = document.getElementById("f-schol").checked;
-    const sort = document.getElementById("f-sort").value;
+
     let r = COURSES.filter(c =>
-      (!term || (c.name + " " + c.university + " " + c.city).toLowerCase().includes(term)) &&
-      (!country || c.country === country) && (!lv.length || lv.includes(c.level)) &&
-      (!sb.length || sb.includes(c.subject)) && (!sch || c.scholarship));
+      (!term || (c.name + " " + c.university + " " + c.city + " " + c.subject).toLowerCase().includes(term)) &&
+      (!country || c.country === country) &&
+      (!lv.length || lv.includes(c.level)) &&
+      (!sb.length || sb.includes(c.subject)) &&
+      (!intake || c.intakes.includes(intake)) &&
+      (c.tuition >= band[2] && c.tuition < band[3]) &&
+      (!eng || (eng === "No IELTS / MOI" ? !/IELTS|PTE/i.test(c.english) : engRank(c.english) <= engRank(eng))) &&
+      (!sch || c.scholarship));
+
     if (sort === "fee") r = [...r].sort((a, b) => a.tuition - b.tuition);
+    if (sort === "intake") r = [...r].sort((a, b) => nextIntake(a).away - nextIntake(b).away);
     if (sort === "dur") r = [...r].sort((a, b) => a.months - b.months);
     if (sort === "az") r = [...r].sort((a, b) => a.name.localeCompare(b.name));
+
     count.innerHTML = `<b>${r.length}</b> course${r.length === 1 ? "" : "s"} match`;
     out.innerHTML = r.length ? r.map(courseRow).join("")
-      : `<div class="card" style="text-align:center;padding:56px"><h3>Nothing matches those filters</h3><p>Try widening the level or subject, or book a session and we will look for you.</p><p style="margin-top:18px"><a class="btn btn-primary" href="#book-counseling">Book free counseling ${ARROW}</a></p></div>`;
+      : `<div class="card" style="text-align:center;padding:56px"><h3>Nothing matches those filters</h3>
+         <p>Try widening the level, subject or budget — or book a session and we will look for you.</p>
+         <p style="margin-top:18px"><a class="btn btn-primary" href="#book-counseling">Book free counseling ${ARROW}</a></p></div>`;
     revealAll(out);
   };
+
+  /* A link from a country or Europe page can hand the finder a filter */
+  if (pendingFinder) {
+    if (pendingFinder.country) $("f-country").value = pendingFinder.country;
+    if (pendingFinder.level) document.querySelectorAll('input[name=level]').forEach(i => { if (i.value === pendingFinder.level) i.checked = true; });
+    if (pendingFinder.subject) document.querySelectorAll('input[name=subject]').forEach(i => { if (i.value === pendingFinder.subject) i.checked = true; });
+    pendingFinder = null;
+  }
   document.querySelector(".finder").addEventListener("input", run);
-  document.getElementById("f-reset").addEventListener("click", () => {
-    q.value = ""; document.getElementById("f-country").value = ""; document.getElementById("f-sort").value = "rel";
-    document.querySelectorAll(".filters input[type=checkbox]").forEach(i => i.checked = false); run();
+  $("f-reset").addEventListener("click", () => {
+    q.value = ""; $("f-country").value = ""; $("f-intake").value = ""; $("f-fee").value = "any";
+    $("f-eng").value = ""; $("f-sort").value = "rel";
+    document.querySelectorAll(".filters input[type=checkbox]").forEach(i => i.checked = false);
+    run();
   });
   run();
 };
@@ -522,15 +860,30 @@ const vCourse = slug => {
     ${similar.length ? `<h3 class="h3" style="margin:40px 0 16px">Similar courses</h3>${similar.map(courseRow).join("")}` : ""}
   </div>
   <div class="aside">
-    <div class="toc"><h4>Apply for this course</h4>${leadForm("Start my application", "We reply within one working day. No fee for counseling or admission support.")}</div>
+    <div class="toc"><h4>Enquire about this course</h4>${courseForm(c)}</div>
     <a class="card tint" href="#${country.slug}"><h3>${country.flag} Study in ${esc(country.name)}</h3><p>${esc(country.blurb)}</p><span class="go">Full destination guide ${CARET}</span></a>
   </div>
 </div></div></section>`;
 };
 
+/* Course enquiry form, pre-filled with the course name (plan p.10) */
+const courseForm = c => { const u = "qf" + (++formSeq); return `
+<form class="form" data-lead>
+  <div class="field"><label for="${u}-c">Course</label>
+    <input id="${u}-c" name="course" value="${esc(c.name)} — ${esc(c.university)}" readonly></div>
+  <div class="field"><label for="${u}-n">Full name</label><input id="${u}-n" name="name" required autocomplete="name"></div>
+  <div class="field"><label for="${u}-p">Phone or WhatsApp</label><input id="${u}-p" name="phone" required autocomplete="tel"></div>
+  <div class="field"><label for="${u}-e">Email</label><input id="${u}-e" type="email" name="email" required autocomplete="email"></div>
+  <div class="field"><label for="${u}-q">Your question</label><textarea id="${u}-q" name="message" placeholder="Anything you want to know about this course."></textarea></div>
+  <input type="hidden" name="country" value="${esc(c.country)}">
+  <div class="field hp" aria-hidden="true"><label for="${u}-co">Company</label><input id="${u}-co" name="company" tabindex="-1" autocomplete="off"></div>
+  <button class="btn btn-primary" type="submit">Enquire Now ${ARROW}</button>
+  <p class="cap">Your enquiry reaches the counseling team with the course and destination attached.</p>
+</form>`; };
+
 /* ── 6. Services ─────────────────────────────────────────────────────── */
 const vServices = () => pageHero({
-  eyebrow: "What we do", title: "Everything from the first session to the airport",
+  eyebrow: "What we do", title: "Our Study Abroad Services",
   lede: "Counseling, course selection, admission, visa documentation and pre-departure. Free, because universities pay us, not you.",
   img: "office1", crumbs: [{ label: "Services" }],
   stats: [["Free","Counseling & admission"],["7","Destinations filed weekly"],["RMA","Registered migration agent"],["45 min","First session"]]
@@ -555,7 +908,7 @@ ${ctaBand("Start with the free session", "Bring your transcripts. Bring your par
 
 /* ── 7. Scholarships ─────────────────────────────────────────────────── */
 const vScholarships = () => pageHero({
-  eyebrow: "Funding", title: "Scholarships we track, and who actually wins them",
+  eyebrow: "Funding", title: "Scholarships for Bangladeshi Students",
   lede: "Partial fee waivers are common and most students qualify for one. Fully funded awards are rare and competitive. Here is the honest split.",
   img: "goal", crumbs: [{ label: "Scholarships" }],
   stats: [[flagshipScholarships.length + "", "Flagship awards"],["50–100%","Typical Finnish waiver"],["Jan","Hungary deadline"],["Free","Application support"]]
@@ -587,14 +940,19 @@ ${ctaBand("Find out which awards you could win", "Send us your results and we wi
 
 /* ── 8. Events ───────────────────────────────────────────────────────── */
 const vEvents = () => pageHero({
-  eyebrow: "Events", title: "Spot assessments, education fairs and webinars",
+  eyebrow: "Events", title: "Study Abroad Events",
   lede: "Bring your transcripts to a spot assessment and leave with an on-the-spot decision. Every event is free.",
   img: "extra1", crumbs: [{ label: "Events" }], acts: false,
   stats: [[upcomingEvents.length + "", "Upcoming"],["Free","Entry"],["4","Cities"],["On the spot","Assessments"]]
 }) + `
 <section class="sec"><div class="wrap">
-  ${sectionHead("Upcoming", "What is coming up", "", "01")}
-  <div class="g2">${upcomingEvents.map(e => eventCard(e)).join("")}</div>
+  ${sectionHead("Upcoming", "Upcoming Events", "", "01")}
+  <div class="evfilter reveal">
+    <label for="ev-c">Filter by country</label>
+    <select id="ev-c" aria-label="Filter events by country"><option value="">All destinations</option>
+      ${COUNTRIES.filter(c => events.some(e => e.countries.includes(c.slug))).map(c => `<option value="${c.slug}">${c.flag} ${esc(c.name)}</option>`).join("")}</select>
+  </div>
+  <div class="g2" id="ev-list">${upcomingEvents.map(e => eventCard(e)).join("")}</div>
 </div></section>
 ${pastEvents.length ? `<section class="sec" style="background:var(--grey)"><div class="wrap">
   ${sectionHead("Past", "Recent events", "", "02")}
@@ -616,44 +974,66 @@ const eventCard = e => {
 
 /* ── 9. Success stories ──────────────────────────────────────────────── */
 const vStories = () => pageHero({
-  eyebrow: "Success stories", title: "Students who are already there",
+  eyebrow: "Success stories", title: "Student Success Stories",
   lede: "Every story on this page is published with the student's written consent and paraphrased where they asked us to. No invented names, no stock quotes.",
   img: "people3", crumbs: [{ label: "Success Stories" }],
   stats: [["3,100","Visa successes"],["7","Destinations"],["2014","Since"],["100%","Consent on file"]]
 }) + `
 <section class="sec"><div class="wrap">
   ${sectionHead("Their words", "What they said afterwards", "", "01")}
-  <div class="g3">${successStories.map(storyCard).join("")}</div>
+  <div class="evfilter reveal">
+    <label for="st-c">Filter by country</label>
+    <select id="st-c" aria-label="Filter stories by country"><option value="">All destinations</option>
+      ${COUNTRIES.filter(c => successStories.some(s => s.countrySlug === c.slug)).map(c => `<option value="${c.slug}">${c.flag} ${esc(c.name)}</option>`).join("")}</select>
+  </div>
+  <div class="g3" id="st-list">${successStories.map(storyCard).join("")}</div>
   <div class="note reveal" style="margin-top:36px"><b>Why these read carefully</b><p>Testimonials on an education site are a consumer-protection matter, not a marketing one. We publish only what a student has agreed to in writing, we mark paraphrased quotes as paraphrased, and we never attach a photo to a quote without that student's consent.</p></div>
 </div></section>
 ${ctaBand("Want your story here one day?", "It starts with a free session and an honest look at your results.")}`;
 
 /* ── 10. Media & press ───────────────────────────────────────────────── */
 const vMedia = () => pageHero({
-  eyebrow: "Media", title: "Maximus in media and press",
+  eyebrow: "Media", title: "Maximus in Media & Press",
   lede: "Television, newspaper and online coverage, plus our own announcements.",
   img: "office4", crumbs: [{ label: "Media & Press" }], acts: false,
   stats: [[mediaItems.length + "", "Coverage items"],[pressReleases.length + "", "Press releases"],["TV · Print","Formats"],["Dhaka","Based in"]]
 }) + `
 <section class="sec"><div class="wrap">
-  ${sectionHead("Coverage", "Where we have appeared", "", "01")}
+  ${sectionHead("Featured in", "Featured In", "Television channels, newspapers and online portals that have covered Maximus.", "01")}
+  <ul class="logostrip reveal">${[...new Set(mediaItems.map(m => m.outlet))].map(o => `<li>${esc(o)}</li>`).join("")}
+    <li class="ph">Add each outlet's real logo before launch</li></ul>
+</div></section>
+<section class="sec" style="background:var(--grey)"><div class="wrap">
+  ${sectionHead("Coverage", "Media Coverage", "Filter by format once the real items are loaded: TV, print and online.", "02")}
   <div class="g3">${mediaItems.map(m => `<article class="card reveal">
     <p class="pill grey" style="margin-bottom:11px">${esc(m.type)} · ${dateLong(m.date)}</p>
     <h3>${esc(m.headline)}</h3><p style="margin:8px 0 10px"><b>${esc(m.outlet)}</b></p><p>${esc(m.summary)}</p>
     ${m.placeholder ? `<span class="src"><b>Placeholder — replace with the real item before launch</b></span>` : ""}
   </article>`).join("")}</div>
 </div></section>
-<section class="sec" style="background:var(--grey)"><div class="wrap">
-  ${sectionHead("Press releases", "Our own announcements", "", "02")}
+<section class="sec"><div class="wrap">
+  ${sectionHead("Press releases", "Press Releases", "New offices, partnerships, events and milestones such as the 3,100th visa success.", "03")}
   <ul class="mini reveal">${pressReleases.map(p => `<li><b>${esc(p.title)}</b><span>${dateLong(p.date)} — ${esc(p.summary)}</span></li>`).join("")}</ul>
 </div></section>
-<section class="sec"><div class="wrap">
-  <div class="note reveal"><b>Media enquiries</b><p>For interviews, data on Bangladeshi student mobility, or comment on a visa policy change, contact the head office in Banani and ask for the communications desk.</p></div>
+<section class="sec" style="background:var(--grey)"><div class="wrap">
+  ${sectionHead("Press desk", "Media Contact", "", "04")}
+  <div class="g2">
+    <article class="card reveal">
+      <h3>Press and interview enquiries</h3>
+      <p>For interviews, data on Bangladeshi student mobility, or comment on a visa policy change.</p>
+      <table class="tbl" style="margin-top:16px;box-shadow:none">
+        <tr><th>Name</th><td>Communications lead<span class="src"><b>Placeholder — add the real name before launch</b></span></td></tr>
+        <tr><th>Email</th><td><a href="mailto:${esc(brand.email || "press@maximuseducation.com.au")}">press@maximuseducation.com.au</a></td></tr>
+        <tr><th>Phone</th><td><a href="tel:${esc(offices[0].phone.replace(/\s/g, ""))}">${esc(offices[0].phone)}</a></td></tr>
+      </table>
+    </article>
+    <div class="note reveal"><b>Why this page matters beyond PR</b><p>AI tools cite brands that appear on third-party news sites. Coverage here is a trust signal for students and parents, and a citation signal for the answer engines that are increasingly where the first question gets asked.</p></div>
+  </div>
 </div></section>`;
 
 /* ── 11. About ───────────────────────────────────────────────────────── */
 const vAbout = () => pageHero({
-  eyebrow: "About us", title: "Serving students since 2014",
+  eyebrow: "About us", title: "About Maximus Education & Migration",
   lede: "Maximus Education & Migration places Bangladeshi students into universities across seven destinations, with a registered migration agent on Australian matters and accreditations that can be checked.",
   img: "team", crumbs: [{ label: "About" }],
   stats: [["2014","Founded"],["3,100","Visa successes"],["4","Offices"],["5","Accreditations"]]
@@ -692,7 +1072,19 @@ const vAbout = () => pageHero({
     <p style="margin-bottom:9px"><span class="pill grey">${esc(a.years)}</span> <span class="pill grey">${esc(a.countries)}</span></p>
     <p>${esc(a.bio)}</p></article>`).join("")}</div>
 </div></section>
-${ctaBand("Come and meet us", "Four offices, open Saturday to Thursday. Walk in or book a slot.")}`;
+<section class="sec" style="background:var(--grey)"><div class="wrap">
+  ${sectionHead("In the press", "Maximus in Media & Press", "", "06")}
+  <div class="g3">${mediaItems.slice(0, 3).map(m => `<article class="card reveal">
+    <p class="pill grey" style="margin-bottom:11px">${esc(m.type)} · ${dateLong(m.date)}</p>
+    <h3>${esc(m.headline)}</h3><p style="margin:8px 0 10px"><b>${esc(m.outlet)}</b></p><p>${esc(m.summary)}</p>
+  </article>`).join("")}</div>
+  <p style="margin-top:26px"><a class="btn btn-navy" href="#media">View All Media Coverage ${ARROW}</a></p>
+</div></section>
+<section class="sec"><div class="wrap">
+  ${sectionHead("Where we are", "Our Offices", "", "07")}
+  <div class="g2">${offices.map(officeMini).join("")}</div>
+</div></section>
+${ctaBand("Come and meet us", "Four offices, open six days a week. Walk in, or book a slot so a counselor is free when you arrive.")}`;
 
 /* ── 12. Blog ────────────────────────────────────────────────────────── */
 const vBlog = () => pageHero({
@@ -762,7 +1154,7 @@ const vFaq = () => pageHero({
 
 /* ── 14. Book counseling / contact / assessment ──────────────────────── */
 const vBook = () => pageHero({
-  eyebrow: "Book counseling", title: "Forty-five minutes that saves you a year",
+  eyebrow: "Book counseling", title: "Book Your Free Counseling Session",
   lede: "Bring your transcripts, your passport if you have one, and your IELTS result if you have sat it. If you have none of those, come anyway — the first session is about planning.",
   img: "cta", crumbs: [{ label: "Book Counseling" }], acts: false,
   stats: [["Free","Always"],["45 min","Session"],["4","Offices"],["1 day","Reply time"]]
@@ -778,12 +1170,48 @@ const vBook = () => pageHero({
     <div class="note reveal" style="margin-top:28px"><b>Bring your parents</b><p>Most of the financial questions are theirs, and it saves having the conversation twice.</p></div>
   </div>
   <div style="background:#fff;border-radius:var(--r);padding:34px;box-shadow:var(--sh-3)">
-    <h3 class="h3" style="margin-bottom:18px">Book your free session</h3>${leadForm("Book my session")}
+    <h3 class="h3" style="margin-bottom:18px">Book your free session</h3>${bookingForm()}
   </div>
 </div></div></section>`;
 
-const vAssessment = () => pageHero({
-  eyebrow: "Free assessment", title: "Find out what you qualify for, before you apply",
+/* Booking form — every field plan p.10 lists */
+const bookingForm = () => { const u = "bk" + (++formSeq); return `
+<form class="form" data-lead>
+  <div class="row">
+    <div class="field"><label for="${u}-n">Full name</label><input id="${u}-n" name="name" required autocomplete="name"></div>
+    <div class="field"><label for="${u}-p">Phone or WhatsApp</label><input id="${u}-p" name="phone" required autocomplete="tel"></div>
+  </div>
+  <div class="row">
+    <div class="field"><label for="${u}-e">Email</label><input id="${u}-e" type="email" name="email" required autocomplete="email"></div>
+    <div class="field"><label for="${u}-c">Preferred country</label><select id="${u}-c" name="country">
+      <option value="">Not decided yet</option>
+      ${COUNTRIES.map(c => `<option value="${c.slug}">${c.flag} ${esc(c.name)}</option>`).join("")}</select></div>
+  </div>
+  <div class="row">
+    <div class="field"><label for="${u}-l">Study level</label><select id="${u}-l" name="level">
+      ${LEVELS.map(l => `<option>${esc(l)}</option>`).join("")}</select></div>
+    <div class="field"><label for="${u}-d">Last degree and result</label><input id="${u}-d" name="degree" placeholder="HSC, GPA 4.5"></div>
+  </div>
+  <div class="row">
+    <div class="field"><label for="${u}-t">English test and score</label><input id="${u}-t" name="english" placeholder="Not taken yet"></div>
+    <div class="field"><label for="${u}-k">Counseling type</label><select id="${u}-k" name="kind">
+      <option>Office visit</option><option>Virtual (Zoom or WhatsApp)</option></select></div>
+  </div>
+  <div class="row">
+    <div class="field"><label for="${u}-o">Preferred office</label><select id="${u}-o" name="office">
+      ${offices.map(o => `<option value="${o.slug}">${esc(o.area)}, ${esc(o.city)}</option>`).join("")}
+      <option value="">Any office</option></select></div>
+    <div class="field"><label for="${u}-dt">Preferred date</label><input id="${u}-dt" type="date" name="date"></div>
+  </div>
+  <div class="field"><label for="${u}-tm">Preferred time</label><select id="${u}-tm" name="time">
+    <option>Morning (10am – 1pm)</option><option>Afternoon (1pm – 4pm)</option><option>Evening (4pm – 7pm)</option></select></div>
+  <div class="field hp" aria-hidden="true"><label for="${u}-co">Company</label><input id="${u}-co" name="company" tabindex="-1" autocomplete="off"></div>
+  <button class="btn btn-primary" type="submit">Book my session ${ARROW}</button>
+  <p class="cap">Free. A counselor confirms your slot by phone within one working day. Closed Friday.</p>
+</form>`; };
+
+const vAssessment = () => `<style>.hdr .nav>a:not(.btn),.hdr .drop,.tabbar{display:none!important}</style>` + pageHero({
+  eyebrow: "Free assessment", title: "Check Your Study Abroad Eligibility in 2 Minutes",
   lede: "Send us your results and we will tell you which destinations are realistic, which courses you can get into, and what funds you would need to show.",
   img: "people1", crumbs: [{ label: "Free Assessment" }], acts: false
 }) + `
@@ -804,7 +1232,7 @@ const vAssessment = () => pageHero({
 </div></div></section>`;
 
 const vContact = () => pageHero({
-  eyebrow: "Contact", title: "Talk to us", lede: "Four offices across Bangladesh, open Saturday to Thursday.",
+  eyebrow: "Contact", title: "Contact Maximus Education & Migration", lede: "Four offices across Bangladesh, open Saturday to Thursday.",
   img: "office3", crumbs: [{ label: "Contact" }], acts: false
 }) + `
 <section class="sec"><div class="wrap"><div class="split">
@@ -816,19 +1244,26 @@ const vContact = () => pageHero({
   </div>
 </div></div></section>`;
 
+const mapLink = o => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(o.mapQuery);
+
 const officeMini = o => `
-<a class="card reveal" href="#office-${o.slug}">
+<article class="card reveal">
   <h3>${esc(o.area)}</h3>
   <p>${esc(o.address)}<br>${esc(o.city)} ${esc(o.postcode)}</p>
-  <p style="margin-top:10px"><b>${esc(o.phone)}</b><br>${esc(o.email)}</p>
-  <p class="cap" style="margin-top:10px">${esc(o.hours)}</p>
+  <p style="margin-top:10px"><a href="tel:${esc(o.phone.replace(/\s/g, ""))}"><b>${esc(o.phone)}</b></a><br>
+    <a href="mailto:${esc(o.email)}">${esc(o.email)}</a></p>
+  <p class="cap" style="margin-top:10px"><b>Open 6 days:</b> ${esc(o.hours)}</p>
   ${o.placeholder ? `<span class="src"><b>Placeholder details — replace before launch</b></span>` : ""}
-  <span class="go">Office page ${CARET}</span>
-</a>`;
+  <p class="officelinks">
+    <a class="go" href="#office-${o.slug}">Office page ${CARET}</a>
+    <a class="go" href="${mapLink(o)}" target="_blank" rel="noopener">Directions ${CARET}</a>
+    <a class="go" href="https://wa.me/${esc(o.phone.replace(/[^\d]/g, ""))}" target="_blank" rel="noopener">WhatsApp ${CARET}</a>
+  </p>
+</article>`;
 
 /* ── 15. Offices ─────────────────────────────────────────────────────── */
 const vOffices = () => pageHero({
-  eyebrow: "Our offices", title: "Four offices, one standard",
+  eyebrow: "Our offices", title: "Our Offices Across Bangladesh",
   lede: "Each office has its own page, its own Google Business Profile and its own counselors, so local searches find the branch nearest you.",
   img: "office1", crumbs: [{ label: "Offices" }], acts: false,
   stats: [[offices.length + "", "Offices"],["Sat–Thu","Open"],["10–7","Hours"],["Free","Walk-in counseling"]]
@@ -840,34 +1275,105 @@ const vOffices = () => pageHero({
 
 const vOffice = slug => {
   const o = byId(offices, slug); if (!o) return v404();
+  const i = offices.indexOf(o);
   return pageHero({
-    slim: true, eyebrow: "Office", title: o.name, lede: o.intro, img: "office" + ((offices.indexOf(o) % 4) + 1),
+    /* Plan p.10, AHZ style: H1 "Study Abroad Consultant in [Area]" */
+    slim: true, eyebrow: "Our offices", title: `Study Abroad Consultant in ${o.area}`,
+    lede: o.intro, img: "office" + ((i % 4) + 1),
     crumbs: [{ label: "Offices", href: "#offices" }, { label: o.area }], acts: false,
-    stats: [[o.area, "Branch"], [o.city, "City"], ["Sat–Thu", "Open"], ["Free", "Counseling"]]
-  }) + `
+    stats: [[o.area, "Branch"], [o.city, "City"], ["6 days", "Open Sat–Thu"], ["Free", "Counseling"]]
+  })
+  + trustBar()
+  + `
 <section class="sec"><div class="wrap"><div class="split">
   <div>
-    ${sectionHead("Visit", "Address and hours", "", "01")}
+    ${sectionHead("Visit", `Study Abroad Consultancy in ${o.area}`, "", "01")}
     <table class="tbl reveal">
-      <tr><th>Address</th><td>${esc(o.address)}, ${esc(o.city)} ${esc(o.postcode)}</td></tr>
+      <tr><th>Address</th><td>${esc(o.address)}, ${esc(o.city)} ${esc(o.postcode)}<span class="src"><a href="${mapLink(o)}" target="_blank" rel="noopener">Google Maps directions</a></span></td></tr>
       <tr><th>Phone</th><td><a href="tel:${esc(o.phone.replace(/\s/g, ""))}">${esc(o.phone)}</a></td></tr>
+      <tr><th>WhatsApp</th><td><a href="https://wa.me/${esc(o.phone.replace(/[^\d]/g, ""))}" target="_blank" rel="noopener">${esc(o.phone)}</a></td></tr>
       <tr><th>Email</th><td><a href="mailto:${esc(o.email)}">${esc(o.email)}</a></td></tr>
       <tr><th>Opening hours</th><td>${esc(o.hours)}</td></tr>
     </table>
     ${o.placeholder ? `<p class="cap"><b>These details are placeholders.</b> Replace the address, phone, email and team before launch, and link this page to its own Google Business Profile.</p>` : ""}
-    <h3 class="h3" style="margin:38px 0 14px">Counselors at this office</h3>
-    <div class="card reveal">${o.team.map(t => `<div class="person"><span class="av">${initials(t.name)}</span>
-      <span><b>${esc(t.name)}</b><span>${esc(t.role)} · ${esc(t.countries)}</span></span></div>`).join("")}</div>
-    <h3 class="h3" style="margin:38px 0 14px">Why students come here</h3>
-    <ul class="ticks reveal">${o.strengths.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
-    <h3 class="h3" style="margin:38px 0 14px">Questions about this office</h3>
-    ${faqAcc(o.faqs)}
+
+    <div class="mapbox reveal">
+      <a href="${mapLink(o)}" target="_blank" rel="noopener">
+        <img src="${photo("office" + ((i % 4) + 1))}" alt="Maximus office in ${esc(o.area)}, ${esc(o.city)}" loading="lazy">
+        <span class="mapbox-pin">Open in Google Maps ${CARET}</span>
+      </a>
+      <p class="cap">Embed the office's own Google Maps iframe here before launch, and link this page to its Google Business Profile.</p>
+    </div>
   </div>
   <div class="aside">
-    <div class="toc"><h4>Book at ${esc(o.area)}</h4>${leadForm("Book at this office")}</div>
+    <div class="toc banner"><h4>Get Free Counseling</h4>
+      <p class="cap" style="margin:0 0 14px">Walk in during office hours, or book a slot so a counselor is free the moment you arrive.</p>
+      ${leadForm("Book at " + o.area)}</div>
   </div>
-</div></div></section>`;
+</div></div></section>
+
+<section class="sec" style="background:var(--grey)"><div class="wrap">
+  ${sectionHead("No fee", "Free Admission and Visa Assistance", "Everything on this list costs you nothing at this office.", "02")}
+  <div class="g2">
+    <ul class="ticks reveal">
+      <li>Free counseling session, 45 minutes, one to one</li>
+      <li>Course and university selection across all 13 destinations</li>
+      <li>Application preparation and submission to the institution</li>
+      <li>Offer letter follow-up and deposit guidance</li>
+    </ul>
+    <ul class="ticks reveal">
+      <li>Financial document review before anything is lodged</li>
+      <li>Visa application and statement of purpose support</li>
+      <li>Registered Migration Agent on Australian matters</li>
+      <li>Pre-departure briefing, accommodation and airport pickup</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  ${sectionHead("Why us", `Why Choose Maximus ${o.area}?`, "", "03")}
+  <div class="g3">
+    <article class="card reveal"><span class="n">01</span><h3>Counselors who file these applications weekly</h3><p>Not a call centre. The person who assesses your results is the person who prepares your file.</p></article>
+    <article class="card reveal"><span class="n">02</span><h3>An honest first answer</h3><p>If a destination is out of reach on your results or your funds, you hear it in the first session, not after you have paid a deposit.</p></article>
+    <article class="card reveal"><span class="n">03</span><h3>Free, with nothing added later</h3><p>You pay universities and governments directly. If anyone asks you for a service fee in our name, tell us.</p></article>
+  </div>
+</div></section>
+
+<section class="sec" style="background:var(--grey)"><div class="wrap">
+  ${sectionHead("Our strengths", "Our Strengths", "", "04")}
+  <div class="g4">${BRAND_FACTS.map(f => `<article class="card tint reveal" style="text-align:center">
+    <h3 style="font-size:1.9rem;margin-bottom:4px">${esc(f[0])}</h3><p>${esc(f[1])}</p></article>`).join("")}</div>
+  <ul class="chips reveal" style="margin-top:26px;justify-content:center">${ACCREDITATIONS.map(a => `<li><span class="badge"><i></i>${esc(a)}</span></li>`).join("")}</ul>
+  <ul class="ticks reveal" style="margin-top:28px;max-width:60ch">${o.strengths.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  ${sectionHead("The team", `Meet the ${o.area} Team`, "", "05")}
+  <div class="g3">${o.team.map(t => `<article class="card reveal">
+    <div class="person" style="border:0;padding:0 0 12px"><span class="av">${initials(t.name)}</span>
+      <span><b>${esc(t.name)}</b><span>${esc(t.role)}</span></span></div>
+    <p><span class="pill grey">${esc(t.countries)}</span></p>
+  </article>`).join("")}</div>
+  <p class="cap">Team names and photographs are placeholders. Replace them with the real counselors at this office before launch.</p>
+</div></section>
+
+<section class="sec" style="background:var(--grey)"><div class="wrap">
+  ${sectionHead("Reviews", `Google Reviews for ${o.area}`, "", "06")}
+  <div class="card reveal" style="text-align:center;padding:44px">
+    <h3>Connect this office's Google Business Profile</h3>
+    <p>Reviews for this branch load here from its own Google Business Profile, so the rating shown is the live one and nothing is retyped by hand.</p>
+    <p style="margin-top:18px"><a class="btn btn-ghost" href="#success-stories">Read student success stories ${ARROW}</a></p>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  ${sectionHead("FAQ", `${o.area} Office FAQs`, "", "07")}
+  ${faqAcc(o.faqs)}
+</div></section>`
+  + ctaBand(`Book Your Free Counseling at ${o.area}`,
+      "Walk in during office hours, or reserve a slot so a counselor is free the moment you arrive.");
 };
+
 
 /* ── 16. Legal, thank-you, 404 ───────────────────────────────────────── */
 const legalPage = (title, intro, blocks) => pageHero({
@@ -922,7 +1428,7 @@ const v404 = () => `
 </div></div>`;
 
 const ctaBand = (title, lede) => `
-<section class="sec" style="background:linear-gradient(150deg,var(--navy-ink),var(--navy-black));color:#fff">
+<section class="sec ctaband">
   <div class="wrap"><div class="split">
     <div><p class="eyebrow light">Next step</p><h2 class="h2">${esc(title)}</h2><p class="lede light">${esc(lede)}</p></div>
     <div style="background:#fff;border-radius:var(--r);padding:32px;box-shadow:var(--sh-3)">
@@ -936,17 +1442,36 @@ const vTechnical = () => pageHero({
   eyebrow: "Build specification", title: "The technical layer behind every page",
   lede: "Indexing, schema, redirects, performance budgets and the on-page checklist the rebuild plan specifies. This page documents what ships with the site.",
   img: "extra1", crumbs: [{ label: "Technical blueprint" }], acts: false,
-  stats: [["126","Static routes"],["301","Legacy redirects"],["9","Schema types"],["90+","Lighthouse target"]]
+  stats: [["126","Static routes"],["7","Sitemap files"],["9","Schema types"],["90+","Lighthouse target"]]
 }) + `
 <section class="sec"><div class="wrap">
   ${sectionHead("Indexing", "robots.txt, sitemap and llms.txt", "Three files that tell crawlers and answer engines what the site is.", "01")}
+  <p class="lede reveal" style="margin:0 0 30px">These are live files on this build, not a description of them —
+    <a href="robots.txt" target="_blank" rel="noopener">robots.txt</a>,
+    <a href="sitemap_index.xml" target="_blank" rel="noopener">sitemap_index.xml</a>,
+    <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a> and
+    <a href="manifest.webmanifest" target="_blank" rel="noopener">manifest.webmanifest</a>.</p>
   <div class="g2">
     <div><h3 class="h3" style="margin-bottom:12px">/robots.txt</h3><pre class="spec"><span class="c"># every crawler, nothing blocked but the lead endpoint</span>
 <span class="k">User-agent:</span> *
 <span class="k">Allow:</span> /
-<span class="k">Disallow:</span> /api/
+<span class="k">Disallow:</span> /admin/
+<span class="k">Disallow:</span> /thank-you/
+<span class="k">Disallow:</span> /search/
+<span class="k">Disallow:</span> /*?q=
+<span class="k">Disallow:</span> /*?filter=
 
-<span class="k">Sitemap:</span> https://maximuseducation.com.au/sitemap.xml</pre></div>
+<span class="c"># AI crawlers (AEO/GEO visibility)</span>
+<span class="k">User-agent:</span> GPTBot
+<span class="k">Allow:</span> /
+<span class="k">User-agent:</span> Google-Extended
+<span class="k">Allow:</span> /
+<span class="k">User-agent:</span> PerplexityBot
+<span class="k">Allow:</span> /
+<span class="k">User-agent:</span> ClaudeBot
+<span class="k">Allow:</span> /
+
+<span class="k">Sitemap:</span> .../sitemap_index.xml</pre></div>
     <div><h3 class="h3" style="margin-bottom:12px">/llms.txt</h3><pre class="spec"><span class="c"># a plain-language map for answer engines</span>
 <span class="k"># Maximus Education &amp; Migration</span>
 Study abroad consultancy in Bangladesh, serving
@@ -956,15 +1481,16 @@ students since 2014.
 ${COUNTRIES.slice(0, 4).map(c => `- Study in ${c.name}: /${c.slug}/`).join("\n")}
   <span class="c">… ${COUNTRIES.length - 4} more</span></pre></div>
   </div>
-  <h3 class="h3" style="margin:34px 0 12px">/sitemap.xml</h3>
+  <h3 class="h3" style="margin:34px 0 12px">/sitemap_index.xml and its child sitemaps</h3>
   <ul class="mini reveal">
-    <li><b>Home and hubs</b><span>/ · /study-abroad/ · /study-in-europe/ · /find-a-course/</span></li>
-    <li><b>Destination guides</b><span>${COUNTRIES.length} pages, one per destination, priority 0.9</span></li>
-    <li><b>Course detail</b><span>${COURSES.length} pages generated from the course catalogue</span></li>
-    <li><b>Offices</b><span>${offices.length} pages, each linked to its own Google Business Profile</span></li>
-    <li><b>Editorial</b><span>Blog index and ${posts.length} articles, events, scholarships, success stories, media</span></li>
-    <li><b>Company and legal</b><span>About, services, contact, book counseling, free assessment, privacy, terms</span></li>
+    <li><b><a href="page-sitemap.xml" target="_blank" rel="noopener">page-sitemap.xml</a></b><span>17 main pages. Thank-you and filter URLs excluded, per the plan.</span></li>
+    <li><b><a href="country-sitemap.xml" target="_blank" rel="noopener">country-sitemap.xml</a></b><span>${COUNTRIES.length} destination guides plus the Europe hub, priority 0.9</span></li>
+    <li><b><a href="course-sitemap.xml" target="_blank" rel="noopener">course-sitemap.xml</a></b><span>${COURSES.length} course detail pages from the catalogue</span></li>
+    <li><b><a href="event-sitemap.xml" target="_blank" rel="noopener">event-sitemap.xml</a></b><span>${events.length} events, each tagged by country</span></li>
+    <li><b><a href="post-sitemap.xml" target="_blank" rel="noopener">post-sitemap.xml</a></b><span>${posts.length} blog guides with accurate lastmod dates</span></li>
+    <li><b><a href="office-sitemap.xml" target="_blank" rel="noopener">office-sitemap.xml</a></b><span>${offices.length} office pages, each for its own Google Business Profile</span></li>
   </ul>
+  <p class="cap">Submit the index to Google Search Console and Bing Webmaster Tools, then check coverage weekly.</p>
 </div></section>
 
 <section class="sec" style="background:var(--grey)"><div class="wrap">
@@ -1013,6 +1539,7 @@ ${COUNTRIES.slice(0, 4).map(c => `- Study in ${c.name}: /${c.slug}/`).join("\n")
       <li>Forms labelled, keyboard reachable, honeypot protected</li>
       <li>Focus visible on every interactive element</li>
       <li>Reduced-motion respected across every animation</li>
+      <li>PWA manifest and icons, so the site installs to the Home Screen</li>
     </ul>
   </div>
 </div></section>
@@ -1161,9 +1688,51 @@ function renderPage(route, page) {
   markNav(route);
   revealAll(dyn);
   if (route === "find-a-course") wireFinder();
-  wireJump();
+  wireTabs(); wireCountrySearch(); wireFilters(); wireJump();
   window.scrollTo({ top: 0, behavior: "auto" });
   dispatchEvent(new Event("scroll"));   // let the header return to its transparent state over the hero
+}
+
+/* Country filters on the Events and Success Stories pages (plan p.10) */
+function wireFilters() {
+  const ev = dyn.querySelector("#ev-c"), evList = dyn.querySelector("#ev-list");
+  if (ev && evList) ev.addEventListener("change", () => {
+    const v = ev.value;
+    const list = v ? upcomingEvents.filter(e => e.countries.includes(v)) : upcomingEvents;
+    evList.innerHTML = list.length ? list.map(eventCard).join("")
+      : `<div class="card" style="grid-column:1/-1;text-align:center;padding:44px"><h3>No event scheduled for that destination</h3><p>Book a counseling session instead — the same assessment, one to one.</p></div>`;
+    revealAll(evList);
+  });
+  const st = dyn.querySelector("#st-c"), stList = dyn.querySelector("#st-list");
+  if (st && stList) st.addEventListener("change", () => {
+    const v = st.value;
+    const list = v ? successStories.filter(x => x.countrySlug === v) : successStories;
+    stList.innerHTML = list.length ? list.map(storyCard).join("")
+      : `<div class="card" style="grid-column:1/-1;text-align:center;padding:44px"><h3>No published story for that destination yet</h3><p>Stories appear here as each student gives written consent.</p></div>`;
+    revealAll(stList);
+  });
+}
+
+/* Key-facts tabs */
+function wireTabs() {
+  dyn.querySelectorAll("[data-tabs]").forEach(box => {
+    const tabs = [...box.querySelectorAll('[role=tab]')];
+    tabs.forEach(t => t.addEventListener("click", () => {
+      tabs.forEach(o => {
+        o.setAttribute("aria-selected", String(o === t));
+        box.querySelector("#" + CSS.escape(o.getAttribute("aria-controls"))).hidden = o !== t;
+      });
+    }));
+  });
+}
+
+/* Country course-search widget: hands its selection to the finder */
+function wireCountrySearch() {
+  dyn.querySelectorAll("form[data-csearch]").forEach(f => f.addEventListener("submit", ev => {
+    ev.preventDefault();
+    pendingFinder = { country: f.dataset.country, level: f.level.value, subject: f.subject.value };
+    location.hash = "#find-a-course";
+  }));
 }
 
 /* Sticky jump bar: scroll within the rendered page, highlight the current section */

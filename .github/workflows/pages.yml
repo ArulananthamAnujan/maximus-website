@@ -29,6 +29,8 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html app.js data.js content.js pages.css .nojekyll _site/
+          cp robots.txt llms.txt manifest.webmanifest _site/
+          cp ./*.xml _site/
           cp -r img _site/img
       - uses: actions/upload-pages-artifact@v3
         with:

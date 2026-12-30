@@ -8,7 +8,17 @@
 <meta name="claude:search" content="The full Maximus Education &amp; Migration website rebuild: home page, a destinations hub, 13 destination guides each with 22 sections, a Study in Europe hub, a filterable course finder over 80 courses with course detail pages, services, scholarships, events, success stories, media and press, about, blog with article pages, FAQ, book counseling, free assessment, contact, four office pages, privacy, terms, thank-you, a 404 and a technical SEO blueprint. Client-side hash routing, JSON-LD per page type.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Plan p.3 asks for General Sans + Hind Siliguri. General Sans is a Fontshare
+     font and cannot be loaded here, so Figtree stands in for it. To ship the real
+     thing, self-host General Sans (plan p.11) and change --display/--body below. -->
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1C5A8C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Maximus">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="img/icon-512.png">
 <link rel="stylesheet" href="pages.css">
 <style>
 /* Maximus — palette from the logo mark (plan p.3). Layout: cinematic full-bleed
@@ -18,11 +28,12 @@
   --navy:#1C5A8C; --navy-deep:#14466C; --navy-ink:#0C2C47; --navy-black:#071C2E;
   --sky:#2B9AD3; --sky-soft:#6FC2EA; --sky-wash:#EDF6FC;
   --orange:#E68A24; --orange-deep:#CB622B; --orange-wash:#FDF4E8;
-  --ink:#1A2027; --ink-soft:#4E5966; --ink-mute:#7C8794;
-  --paper:#FFFFFF; --grey:#F6F8FB; --line:#E6EBF2;
-  --display:"Instrument Sans",system-ui,sans-serif;
-  --body:"Plus Jakarta Sans",system-ui,sans-serif;
-  --r:18px; --r-sm:14px;
+  --ink:#222222; --ink-soft:#4E5966; --ink-mute:#7C8794;
+  --paper:#FFFFFF; --grey:#F5F7FA; --line:#E6EBF2;
+  --display:"General Sans","Figtree",system-ui,sans-serif;
+  --body:"General Sans","Figtree",system-ui,sans-serif;
+  --bangla:"Hind Siliguri","General Sans","Figtree",system-ui,sans-serif;
+  --r:12px; --r-sm:10px;
   --sh-1:0 1px 2px rgba(12,44,71,.05),0 8px 20px -10px rgba(12,44,71,.18);
   --sh-2:0 2px 6px rgba(12,44,71,.07),0 20px 44px -18px rgba(12,44,71,.3);
   --sh-3:0 8px 18px rgba(12,44,71,.09),0 40px 80px -30px rgba(12,44,71,.42);
@@ -33,6 +44,7 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
+:lang(bn),.bn{font-family:var(--bangla)}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 22px}
 .sec{position:relative;padding:104px 0}
@@ -135,13 +147,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;op
           <a href="#study-in-europe"><span>🇪🇺</span>Study in Europe</a>
           <a href="#study-in-australia"><span>🇦🇺</span>Australia</a>
           <a href="#study-in-malaysia"><span>🇲🇾</span>Malaysia</a>
-          <a href="#study-in-newzealand"><span>🇳🇿</span>New Zealand</a>
+          <a href="#study-in-new-zealand"><span>🇳🇿</span>New Zealand</a>
           <a href="#study-in-uk"><span>🇬🇧</span>UK</a>
           <a href="#study-abroad" class="all">All destinations</a>
         </div>
       </div>
-      <a href="#services-page">Services</a>
-      <a href="#find-a-course">Courses</a>
+      <a href="#services-page">Service</a>
       <a href="#about-us">About</a>
       <a href="#book-counseling" class="btn btn-primary">Book Counseling</a>
     </nav>
@@ -702,7 +713,7 @@ select:focus,input:focus,textarea:focus{outline:none;background:#fff;border-colo
       <div><h3>Study Destinations</h3><ul class="links">
         <li><a href="#study-abroad">All Destinations</a></li><li><a href="#study-in-canada">Canada</a></li>
         <li><a href="#study-in-south-korea">South Korea</a></li><li><a href="#study-in-australia">Australia</a></li>
-        <li><a href="#study-in-malaysia">Malaysia</a></li><li><a href="#study-in-newzealand">New Zealand</a></li>
+        <li><a href="#study-in-malaysia">Malaysia</a></li><li><a href="#study-in-new-zealand">New Zealand</a></li>
         <li><a href="#study-in-uk">UK</a></li></ul></div>
       <div><h3>Study in Europe</h3><ul class="links">
         <li><a href="#study-in-europe">Study in Europe</a></li><li><a href="#study-in-norway">Norway</a></li>
@@ -775,7 +786,7 @@ select:focus,input:focus,textarea:focus{outline:none;background:#fff;border-colo
     <ul class="opts">
       <li><a href="#study-in-canada">🇨🇦 Canada</a></li><li><a href="#study-in-south-korea">🇰🇷 South Korea</a></li>
       <li><a href="#study-in-europe">🇪🇺 Europe</a></li><li><a href="#study-in-australia">🇦🇺 Australia</a></li>
-      <li><a href="#study-in-malaysia">🇲🇾 Malaysia</a></li><li><a href="#study-in-newzealand">🇳🇿 New Zealand</a></li>
+      <li><a href="#study-in-malaysia">🇲🇾 Malaysia</a></li><li><a href="#study-in-new-zealand">🇳🇿 New Zealand</a></li>
       <li><a href="#study-in-uk">🇬🇧 UK</a></li><li><a href="#find-a-course">📚 Course Finder</a></li>
     </ul>
   </div>
@@ -787,7 +798,7 @@ const DESTS=[
  {n:"South Korea",h:"study-in-south-korea",f:"🇰🇷",img:"people1",b:"Low tuition, heavy government scholarships, and a tech industry that hires graduates."},
  {n:"Australia",h:"study-in-australia",f:"🇦🇺",img:"australia",b:"Unlimited work rights in breaks and strong graduate visas."},
  {n:"Malaysia",h:"study-in-malaysia",f:"🇲🇾",img:"malaysia",b:"British and Australian degrees at a fraction of the cost."},
- {n:"New Zealand",h:"study-in-newzealand",f:"🇳🇿",img:"people2",b:"Small classes and a three-year post-study work visa."},
+ {n:"New Zealand",h:"study-in-new-zealand",f:"🇳🇿",img:"people2",b:"Small classes and a three-year post-study work visa."},
  {n:"UK",h:"study-in-uk",f:"🇬🇧",img:"uk",b:"One-year master's degrees and two years of post-study work."},
  {n:"Study in Europe",h:"study-in-europe",f:"🇪🇺",img:"people4",b:"Seven countries, low or no tuition, Schengen travel."}];
 

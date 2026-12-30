@@ -1,7 +1,7 @@
 import type { Country } from "../types";
 
 export const newZealand: Country = {
-  slug: "study-in-newzealand",
+  slug: "study-in-new-zealand",
   name: "New Zealand",
   flag: "🇳🇿",
   region: "core",

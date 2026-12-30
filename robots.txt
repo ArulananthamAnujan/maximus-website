@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /thank-you/
+Disallow: /search/
+Disallow: /*?q=
+Disallow: /*?filter=
+
+# AI crawlers (for AEO/GEO visibility)
+User-agent: GPTBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://maximuseducation.com.au/sitemap_index.xml

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://maximuseducation.com.au/page-sitemap.xml</loc>
+    <lastmod>2026-12-30</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://maximuseducation.com.au/country-sitemap.xml</loc>
+    <lastmod>2026-12-30</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://maximuseducation.com.au/course-sitemap.xml</loc>
+    <lastmod>2026-12-30</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://maximuseducation.com.au/event-sitemap.xml</loc>
+    <lastmod>2026-12-30</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://maximuseducation.com.au/post-sitemap.xml</loc>
+    <lastmod>2026-12-30</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://maximuseducation.com.au/office-sitemap.xml</loc>
+    <lastmod>2026-12-30</lastmod>
+  </sitemap>
+</sitemapindex>

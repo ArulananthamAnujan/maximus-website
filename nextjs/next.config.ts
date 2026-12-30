@@ -54,6 +54,8 @@ const nextConfig: NextConfig = {
       { source: "/news-events", destination: "/blog", statusCode: 301 },
       { source: "/news-and-events", destination: "/blog", statusCode: 301 },
       { source: "/privacy", destination: "/privacy-policy", statusCode: 301 },
+      // the slug was corrected to match the plan's URL table (p.6)
+      { source: "/study-in-newzealand", destination: "/study-in-new-zealand", statusCode: 301 },
     ];
   },
 };

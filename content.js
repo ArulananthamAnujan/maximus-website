@@ -518,7 +518,7 @@ var successStories = [
     consent: true,
     paraphrase: true,
     student: "Rashika Caldera",
-    countrySlug: "study-in-newzealand",
+    countrySlug: "study-in-new-zealand",
     university: "The University of Auckland",
     course: "Student visa \u2014 family visas granted",
     kind: "review",
@@ -1075,7 +1075,7 @@ var malaysia = {
 
 // lib/data/countries/new-zealand.ts
 var newZealand = {
-  slug: "study-in-newzealand",
+  slug: "study-in-new-zealand",
   name: "New Zealand",
   flag: "\u{1F1F3}\u{1F1FF}",
   region: "core",

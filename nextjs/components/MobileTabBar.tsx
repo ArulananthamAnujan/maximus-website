@@ -16,7 +16,7 @@ const flags: Record<string, string> = {
   "/study-in-europe": "🇪🇺",
   "/study-in-australia": "🇦🇺",
   "/study-in-malaysia": "🇲🇾",
-  "/study-in-newzealand": "🇳🇿",
+  "/study-in-new-zealand": "🇳🇿",
   "/study-in-uk": "🇬🇧",
 };
 
