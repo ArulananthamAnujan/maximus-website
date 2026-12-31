@@ -49,7 +49,7 @@ export function Header() {
         scrolled ? "border-line shadow-[0_1px_12px_rgba(15,52,81,0.07)]" : "border-transparent"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-6 lg:h-[72px] lg:px-8">
+      <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 sm:px-7 lg:h-[72px] lg:px-[22px]">
         <Logo />
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">

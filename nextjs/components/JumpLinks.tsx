@@ -32,7 +32,7 @@ export function JumpLinks({ items }: { items: { id: string; label: string }[] })
 
   return (
     <div className="sticky top-16 z-40 border-b border-line bg-white/96 backdrop-blur lg:top-[72px]">
-      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-7 lg:px-[22px]">
         <p className="sr-only">What are you looking for?</p>
         <div className="rail py-3">
           {items.map((i) => (

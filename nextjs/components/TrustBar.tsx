@@ -5,7 +5,7 @@ import { AccreditationRow } from "./ui";
 export function TrustBar() {
   return (
     <div className="border-y border-line bg-mist">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-6 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+      <div className="mx-auto flex max-w-[1240px] flex-col gap-6 px-5 py-6 sm:px-7 lg:flex-row lg:items-center lg:justify-between lg:px-[22px]">
         <dl className="grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-4 lg:gap-x-10">
           {brandStats.map((s) => (
             <div key={s.label}>

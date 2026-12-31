@@ -8,7 +8,7 @@ export function Footer() {
 
   return (
     <footer className="bg-navy-deep text-white">
-      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 lg:px-8 lg:py-16">
+      <div className="mx-auto max-w-[1240px] px-5 py-14 sm:px-7 lg:px-[22px] lg:py-16">
         <div className="grid gap-10 lg:grid-cols-[1.15fr_repeat(4,1fr)]">
           <div>
             <Logo variant="light" />
@@ -83,7 +83,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/12">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-6 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+        <div className="mx-auto flex max-w-[1240px] flex-col gap-4 px-5 py-6 sm:px-7 lg:flex-row lg:items-center lg:justify-between lg:px-[22px]">
           <ul className="flex flex-wrap items-center gap-2">
             {accreditations.map((a) => (
               <li
