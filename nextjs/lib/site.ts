@@ -1,3 +1,4 @@
+import { countries } from "./data/countries";
 /**
  * Single source of truth for brand facts, navigation and contact details.
  * Everything that appears in more than one place lives here so a change
@@ -14,7 +15,8 @@ export const brand = {
   yearsLabel: "12 Years of Success",
   visaSuccess: "3,100",
   visaSuccessLabel: "3,100 Visa Success",
-  destinationsCount: 7,
+  /** Read from the data, so it cannot drift from the country pages again. */
+  destinationsCount: countries.length,
   tagline: "Course selection to visa, under one roof.",
   domain: "maximuseducation.com.au",
 } as const;
@@ -24,7 +26,7 @@ export const brandStats = [
   { value: "2014", label: "Serving students since" },
   { value: "12", label: "Years of success" },
   { value: "3,100", label: "Visa successes" },
-  { value: "7", label: "Study destinations" },
+  { value: String(countries.length), label: "Study destinations" },
 ];
 
 /** Accreditation badges — home stats row, country trust bar, About, footer. */

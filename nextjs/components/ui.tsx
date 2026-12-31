@@ -25,21 +25,33 @@ export function Section({
   tone = "white",
   className = "",
   width = "normal",
+  watermark,
 }: {
   children: ReactNode;
   id?: string;
-  tone?: "white" | "mist" | "navy" | "orange";
+  tone?: "white" | "mist" | "rise" | "fall" | "navy" | "orange";
   className?: string;
   width?: "normal" | "narrow" | "wide";
+  /** The big faint numeral in the corner, as on the reviewed build. */
+  watermark?: string;
 }) {
   const tones = {
-    white: "bg-white",
-    mist: "bg-mist",
-    navy: "bg-navy-deep text-white",
+    white: "mx-about-wrap",
+    mist: "mx-ev",
+    /* The two gradient tints from the review build: cool grey lifting to white
+       under the destinations, white settling into grey under the stories. */
+    rise: "mx-dest-wrap",
+    fall: "mx-tst",
+    navy: "mx-proc",
     orange: "bg-orange text-white",
   } as const;
   return (
-    <section id={id} className={`${tones[tone]} py-14 sm:py-18 lg:py-22 ${className}`}>
+    <section id={id} className={`mx-sec ${tones[tone]} ${className}`}>
+      {watermark ? (
+        <span className="mx-wm" aria-hidden>
+          {watermark}
+        </span>
+      ) : null}
       <Container width={width}>{children}</Container>
     </section>
   );
@@ -52,11 +64,7 @@ export function Section({
 /** Small label above a section heading. Plain text, never a heading tag. */
 export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
   return (
-    <p
-      className={`rule-eyebrow text-[0.78rem] font-semibold uppercase tracking-[0.14em] ${
-        light ? "text-sky" : "text-navy"
-      }`}
-    >
+    <p className={`mx-eyebrow${light ? " mx-light" : ""}`}>
       {children}
     </p>
   );
@@ -64,9 +72,7 @@ export function Eyebrow({ children, light = false }: { children: ReactNode; ligh
 
 export function H2({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <h2
-      className={`mt-4 text-[1.7rem] leading-[1.2] font-semibold tracking-[-0.02em] sm:text-[2.1rem] ${className}`}
-    >
+    <h2 className={`mx-h2 ${className}`}>
       {children}
     </h2>
   );
@@ -79,7 +85,7 @@ export function H3({ children, className = "" }: { children: ReactNode; classNam
 }
 
 export function Lede({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <p className={`mt-3 max-w-2xl text-[1.02rem] leading-7 text-ink-soft ${className}`}>{children}</p>;
+  return <p className={`mx-lede ${className}`}>{children}</p>;
 }
 
 /* ---------------------------------------------------------------- */

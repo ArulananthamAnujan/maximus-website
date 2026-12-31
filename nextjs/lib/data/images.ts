@@ -48,6 +48,9 @@ export const img = {
   vision: "/img/vision.jpg",
   goal: "/img/goal.jpg",
 
+  /** The Study in Europe card, which has no single country photograph. */
+  europe: "/img/extra1.jpg",
+
   /** Director's portrait for the welcome message. */
   director: "/img/director.png",
 
@@ -67,15 +70,19 @@ export const partnerLogos: string[] = Array.from(
 
 /**
  * A photograph for any country card: the real one where it exists, otherwise
- * a stable pick from the people photographs so no card falls back to a
- * placeholder block. Add country photographs to `img.country` as they are
- * shot and they take over automatically.
+ * a distinct picture from the people set. Assigned by position rather than by
+ * hashing the slug, because hashing gave three destination cards the same
+ * photograph on the home page.
  */
+const assigned = new Map<string, string>();
 export function countryPhoto(slug: string): string {
   if (img.country[slug]) return img.country[slug];
-  let hash = 0;
-  for (let i = 0; i < slug.length; i++) hash = (hash * 31 + slug.charCodeAt(i)) >>> 0;
-  return img.people[hash % img.people.length];
+  if (!assigned.has(slug)) {
+    const taken = new Set(assigned.values());
+    const free = img.people.find((p) => !taken.has(p)) ?? img.people[assigned.size % img.people.length];
+    assigned.set(slug, free);
+  }
+  return assigned.get(slug) as string;
 }
 
 /** The flag graphic for a country card, if one exists on the CMS. */

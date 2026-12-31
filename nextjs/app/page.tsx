@@ -15,6 +15,7 @@ import {
   ArrowRight, StatBlock, AccreditationRow, Photo,
 } from "@/components/ui";
 import { CountryEmblem, CourseCard, EventCard, StoryCard, MediaCard, PostCard } from "@/components/cards";
+import { Flag } from "@/components/Flag";
 import { HeroSearch } from "@/components/HeroSearch";
 import { GeoChip } from "@/components/GeoChip";
 import { LeadForm } from "@/components/LeadForm";
@@ -197,67 +198,66 @@ export default function HomePage() {
 
       {/* 3. About + stats — the mission block from the current site, with its
           row of four photographs under it */}
-      <Section>
-        <div className="grid gap-10 lg:grid-cols-[1fr_0.85fr] lg:gap-16">
-          <div>
+      <Section watermark="01">
+        <div className="mx-glow" aria-hidden />
+        <div className="mx-about">
+          <Reveal>
             <Eyebrow>About Maximus</Eyebrow>
-            <H2>Hello, We Are Maximus Education</H2>
+            <H2>
+              Hello, We Are
+              <br />
+              Maximus Education
+            </H2>
             <Lede>
               We have been placing Bangladeshi students since {brand.since}. In that time{" "}
               {brand.visaSuccess} students have received their visas through our offices,
               across {brand.destinationsCount} destinations. We tell you in the first session
               what is realistic, and we say no when a plan will not work.
             </Lede>
-            <div className="mt-7">
-              <p className="text-[0.78rem] font-semibold uppercase tracking-[0.13em] text-ink-mute">
-                Accredited by
-              </p>
-              <div className="mt-3">
-                <AccreditationRow items={accreditations} />
-              </div>
+            <Lede className="mt-3.5">
+              Counseling, admission support and visa guidance are free. You pay universities
+              and governments directly, never through us.
+            </Lede>
+
+            <div className="mx-stat-row">
+              {brandStats.slice(1).map((s) => (
+                <div className="mx-stat" key={s.label}>
+                  <b>{s.value}</b>
+                  <span>{s.label}</span>
+                </div>
+              ))}
             </div>
-            <div className="mt-7">
+
+            <p className="mt-8">
               <Button href="/about" variant="ghost">
                 Read our story <ArrowRight />
               </Button>
-            </div>
-          </div>
+            </p>
+          </Reveal>
 
-          <Reveal>
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-8 rounded-[14px] border border-line bg-mist p-7">
-              {brandStats.map((s) => (
-                <div key={s.label}>
-                  <dt className="sr-only">{s.label}</dt>
-                  <dd>
-                    <StatBlock value={s.value} label={s.label} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
+          <Reveal className="mx-collage">
+            <span className="mx-dot" aria-hidden>
+              <ArrowRight />
+            </span>
+            <figure className="mx-a">
+              <Image src={img.aboutGallery[0]} alt="A counseling session at the Maximus Banani office" fill sizes="(max-width:900px) 50vw, 25vw" className="object-cover" />
+            </figure>
+            <figure className="mx-b">
+              <Image src={img.aboutGallery[1]} alt="Maximus counselors reviewing a student file" fill sizes="(max-width:900px) 50vw, 20vw" className="object-cover" />
+            </figure>
+            <figure className="mx-c">
+              <Image src={img.aboutGallery[3]} alt="Students at a Maximus pre-departure briefing" fill sizes="(max-width:900px) 50vw, 20vw" className="object-cover" />
+            </figure>
+            <div className="mx-chip">
+              <b>{brand.since}</b>
+              <span>Serving students since</span>
+            </div>
           </Reveal>
         </div>
-
-        {/* Row of four photographs */}
-        <ul className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {img.people.slice(0, 4).map((src, i) => (
-            <li key={src}>
-              <Reveal delay={i * 0.05}>
-                <Photo
-                  seed={`mission-${i}`}
-                  src={src}
-                  alt="Maximus students and counselors"
-                  ratio="aspect-[4/3]"
-                  rounded="rounded-[12px]"
-                  sizes="(max-width: 1024px) 50vw, 25vw"
-                />
-              </Reveal>
-            </li>
-          ))}
-        </ul>
       </Section>
 
       {/* 4. Destinations */}
-      <Section tone="mist">
+      <Section tone="rise" watermark="02">
         <Eyebrow>Destinations</Eyebrow>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -272,43 +272,37 @@ export default function HomePage() {
           </Button>
         </div>
 
-        <ul className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-bento mt-9">
           {destinationCards.map((d, i) => (
-            <li key={d.href}>
-              <Reveal delay={i * 0.04} className="h-full">
-                <LinkCard href={d.href} className="flex h-full flex-col p-0">
-                  <div className="relative">
-                    <Photo
-                      seed={d.seed}
-                      src={d.photo}
-                      alt={`Studying in ${d.name}`}
-                      ratio="aspect-[16/10]"
-                      rounded="rounded-t-[12px]"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    />
-                    <CountryEmblem
-                      country={{ slug: d.seed, name: d.name, flag: d.flag }}
-                      graphic={countryGraphic(d.seed)}
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-5 pt-7">
-                    <p className="text-[1.05rem] font-semibold text-ink">
-                      {d.name}
-                    </p>
-                    <p className="mt-2 flex-1 text-[0.87rem] leading-6 text-ink-soft">{d.blurb}</p>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-navy group-hover:text-sky">
-                      Explore <ArrowRight />
-                    </span>
-                  </div>
-                </LinkCard>
-              </Reveal>
-            </li>
+            <Link
+              key={d.href}
+              href={d.href}
+              className={`mx-dcard ${i === 0 ? "mx-feature" : "mx-std"}`}
+            >
+              <Image
+                src={d.photo}
+                alt={`Studying in ${d.name}`}
+                fill
+                sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw"
+                className="object-cover"
+              />
+              <span className="mx-flag">
+                <Flag code={d.flag} className="h-[1.1rem]" />
+              </span>
+              <div className="mx-inner">
+                <h3>{d.name}</h3>
+                <p>{d.blurb}</p>
+                <span className="mx-more">
+                  Explore <ArrowRight />
+                </span>
+              </div>
+            </Link>
           ))}
-        </ul>
+        </div>
       </Section>
 
       {/* 5. Services */}
-      <Section>
+      <Section watermark="03">
         <Eyebrow>What we do</Eyebrow>
         <H2>Services for Students</H2>
         <Lede>
@@ -337,7 +331,7 @@ export default function HomePage() {
       </Section>
 
       {/* 6. Process */}
-      <Section tone="mist">
+      <Section tone="navy">
         <Eyebrow>The process</Eyebrow>
         <H2>How We Work</H2>
         <Lede>Three steps, nine to twelve months from first session to departure.</Lede>
@@ -364,7 +358,7 @@ export default function HomePage() {
       </Section>
 
       {/* 7. Featured courses and universities */}
-      <Section>
+      <Section watermark="04">
         <Eyebrow>Courses</Eyebrow>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -392,7 +386,7 @@ export default function HomePage() {
 
       {/* 8. Testimonials */}
       {successStories.length ? (
-        <Section tone="mist">
+        <Section tone="fall" watermark="05">
           <Eyebrow>Students</Eyebrow>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -539,7 +533,7 @@ export default function HomePage() {
       </section>
 
       {/* 13. Partners */}
-      <Section>
+      <Section tone="mist">
         <Eyebrow>Partners</Eyebrow>
         <H2>Our Partner Universities</H2>
         <Lede>

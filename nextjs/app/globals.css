@@ -1205,3 +1205,13 @@ a.mx-card{text-decoration:none;display:block;color:inherit}
   appearance: none;
   -webkit-appearance: none;
 }
+
+/* next/image with `fill` positions against the nearest positioned ancestor.
+   The collage figures were not positioned, so all three images stacked over
+   the whole collage and only the last one was visible. */
+.mx-collage figure {
+  position: relative;
+}
+.mx-collage figure img {
+  object-fit: cover;
+}

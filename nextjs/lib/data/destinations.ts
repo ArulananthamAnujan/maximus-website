@@ -31,6 +31,6 @@ export const destinationCards: DestinationCard[] = [
     blurb:
       "Seven countries, low or no tuition, Schengen travel and English-taught degrees.",
     seed: "study-in-europe",
-    photo: img.people[2],
+    photo: img.europe,
   },
 ];
