@@ -1295,3 +1295,83 @@ a[href^="tel:"] {
 main :is(h1, h2, h3, h4, p, dd, dt, li) {
   overflow-wrap: break-word;
 }
+
+/* ── Hero: less dead air, more photograph ──────────────────────────────────
+   The hero ran 150px of padding above the first line, under a 73px sticky
+   header — 223px of empty navy before anything was said. And the scrim over
+   the photograph was heavy enough (94% at its darkest) that the graduation
+   shot behind it barely read, which is most of what made the page look
+   drab. */
+.mx-hero {
+  min-height: 76vh;
+  padding: 88px 0 104px;
+}
+.mx-hero::before {
+  background:
+    radial-gradient(86% 68% at 12% 44%,
+      rgb(7 28 46 / 0.88) 0%, rgb(7 28 46 / 0.7) 40%,
+      rgb(7 28 46 / 0.3) 74%, rgb(7 28 46 / 0.08) 100%),
+    linear-gradient(180deg,
+      rgb(7 28 46 / 0.6) 0%, rgb(7 28 46 / 0.04) 26%,
+      rgb(7 28 46 / 0.2) 68%, rgb(7 28 46 / 0.78) 100%);
+}
+/* The photograph itself was flat. A little saturation and contrast puts the
+   gold of the confetti and the sky back into it. */
+.mx-hero .mx-shot img {
+  filter: saturate(1.18) contrast(1.06);
+}
+@media (max-width: 900px) {
+  .mx-hero {
+    min-height: auto;
+    padding: 64px 0 76px;
+  }
+}
+
+/* ── Swipeable rails on a phone (plan p.5) ─────────────────────────────────
+   Countries, events and testimonials become one-handed horizontal carousels
+   below 760px instead of a long vertical stack, snapping card by card and
+   bleeding to the screen edge so the next card is visibly there. */
+@media (max-width: 760px) {
+  main .mx-swipe {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    grid-template-columns: none;
+    gap: 0.9rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    padding: 2px 1.25rem 10px;
+    margin: 0 -1.25rem;
+    scrollbar-width: none;
+  }
+  main .mx-swipe::-webkit-scrollbar {
+    display: none;
+  }
+  main .mx-swipe > * {
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+  /* The bento's feature tile spans two columns on a desktop grid; in a rail
+     every card is one slide. */
+  main .mx-swipe > .mx-feature,
+  main .mx-swipe > .mx-std {
+    grid-column: auto;
+    grid-row: auto;
+    min-height: 260px;
+  }
+}
+
+/* Footer links sat 17px tall, well under the 44px the plan asks of a tap
+   target (p.5). Padding gives them a real hit area without moving anything
+   on a desktop. */
+@media (max-width: 1023px) {
+  footer a[data-tap],
+footer nav a {
+  display: inline-flex;
+  align-items: center;
+  /* Short labels — UK, FAQ — were only 20px wide even once tall enough. */
+  min-width: 44px;
+  min-height: 44px;
+}
+}

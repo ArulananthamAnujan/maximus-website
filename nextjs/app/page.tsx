@@ -273,7 +273,7 @@ export default function HomePage() {
           </Button>
         </div>
 
-        <div className="mx-bento mt-9">
+        <div className="mx-bento mx-swipe mt-9">
           {destinationCards.map((d, i) => (
             <Link
               key={d.href}
@@ -372,7 +372,7 @@ export default function HomePage() {
           </Button>
         </div>
 
-        <ul className="mt-9 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <ul className="mx-swipe mt-9 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {featured.map((c, i) => (
             <li key={c.slug}>
               <Reveal delay={i * 0.04} className="h-full">
@@ -397,7 +397,7 @@ export default function HomePage() {
             </Button>
           </div>
 
-          <ul className="mt-9 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          <ul className="mx-swipe mt-9 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {successStories.slice(0, 4).map((s) => (
               <li key={s.slug}>
                 <StoryCard story={s} />
@@ -445,7 +445,7 @@ export default function HomePage() {
             </Button>
           </div>
 
-          <ul className="mt-9 grid gap-5 md:grid-cols-3">
+          <ul className="mx-swipe mt-9 grid gap-5 md:grid-cols-3">
             {upcomingEvents.slice(0, 3).map((e) => (
               <li key={e.slug}>
                 <EventCard event={e} />
@@ -471,7 +471,7 @@ export default function HomePage() {
           </Button>
         </div>
 
-        <ul className="mt-9 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <ul className="mx-swipe mt-9 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {news.map((p) => (
             <li key={p.slug}>
               <PostCard post={p} />
