@@ -226,7 +226,7 @@ export default function HomePage() {
           <div>
             <H2>Where Do You Want to Study?</H2>
             <Lede>
-              Seven destinations, each with its own fees, intakes, work rights and visa rules.
+              Thirteen countries across seven guides, each with its own fees, intakes, work rights and visa rules.
               Open any one to see the current figures and their sources.
             </Lede>
           </div>
