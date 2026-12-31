@@ -147,7 +147,7 @@ export function EventCard({ event }: { event: MxEvent }) {
 export function StoryCard({ story }: { story: SuccessStory }) {
   const country = getCountry(story.countrySlug);
   return (
-    <article className="flex h-full flex-col rounded-[12px] border border-line bg-white p-5 shadow-[var(--shadow-card)]">
+    <article className="mx-tcard h-full">
       <div className="flex items-center gap-3.5">
         <Avatar src={story.avatar} name={story.student} size={52} />
         <div className="min-w-0">

@@ -1229,3 +1229,10 @@ a.mx-card{text-decoration:none;display:block;color:inherit}
 .mx-proc-head .mx-eyebrow {
   justify-content: center;
 }
+
+/* The story card keeps the quote mark from the reviewed build, but its
+   contents are laid out with utilities, so they have to sit above it. */
+.mx-tcard > * {
+  position: relative;
+  z-index: 2;
+}
