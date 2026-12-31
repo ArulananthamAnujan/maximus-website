@@ -22,9 +22,9 @@ export function Accordion({ items, defaultOpen = 0 }: { items: Faq[]; defaultOpe
                 data-tap
                 onClick={() => setOpen(isOpen ? null : i)}
                 aria-expanded={isOpen}
-                className="flex w-full items-start justify-between gap-4 py-4 text-left"
+                className="flex w-full items-start justify-between gap-5 py-4 pr-1 text-left"
               >
-                <span className="text-[0.98rem] font-medium leading-6 text-ink">{item.q}</span>
+                <span className="min-w-0 text-[0.98rem] font-medium leading-6 text-ink">{item.q}</span>
                 <span
                   aria-hidden
                   className={`mt-0.5 shrink-0 text-navy transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`}

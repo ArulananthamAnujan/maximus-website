@@ -90,9 +90,19 @@ export function countryGraphic(slug: string): string | undefined {
   return img.countryGraphic[slug];
 }
 
-/** A stable pick from the people photographs, for any other spot. */
+/**
+ * A picture for any other spot. Hashing the seed collided often enough that
+ * two news cards side by side showed the same photograph, so pictures are
+ * handed out in turn and only repeat once the set is used up.
+ */
+const handedOut = new Map<string, string>();
 export function photoFor(seed: string): string {
-  let hash = 0;
-  for (let i = 0; i < seed.length; i++) hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
-  return img.people[hash % img.people.length];
+  if (!handedOut.has(seed)) {
+    const taken = new Set(handedOut.values());
+    const free =
+      img.people.find((p) => !taken.has(p)) ??
+      img.people[handedOut.size % img.people.length];
+    handedOut.set(seed, free);
+  }
+  return handedOut.get(seed) as string;
 }

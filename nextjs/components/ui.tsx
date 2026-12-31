@@ -15,8 +15,8 @@ export function Container({
   width?: "normal" | "narrow" | "wide";
 }) {
   const max =
-    width === "narrow" ? "max-w-3xl" : width === "wide" ? "max-w-[1320px]" : "max-w-6xl";
-  return <div className={`${max} mx-auto px-5 sm:px-6 lg:px-8 ${className}`}>{children}</div>;
+    width === "narrow" ? "max-w-[820px]" : width === "wide" ? "max-w-[1400px]" : "max-w-[1240px]";
+  return <div className={`${max} mx-auto px-5 sm:px-7 lg:px-[22px] ${className}`}>{children}</div>;
 }
 
 export function Section({
@@ -70,12 +70,21 @@ export function Eyebrow({ children, light = false }: { children: ReactNode; ligh
   );
 }
 
-export function H2({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return (
-    <h2 className={`mx-h2 ${className}`}>
-      {children}
-    </h2>
-  );
+export function H2({
+  children,
+  className = "",
+  size = "display",
+}: {
+  children: ReactNode;
+  className?: string;
+  /** "display" is the section heading. "sm" is for an H2 inside a card or
+   *  side box: a text-size utility cannot override .mx-h2, which is declared
+   *  later in the stylesheet, so the variant is chosen here rather than
+   *  patched on — that mismatch was rendering "Scholarships for you" at
+   *  display size inside a 240px box, clipped by 93px. */
+  size?: "display" | "sm";
+}) {
+  return <h2 className={`${size === "sm" ? "mx-h2-sm" : "mx-h2"} ${className}`}>{children}</h2>;
 }
 
 export function H3({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -170,7 +179,7 @@ export function Card({
 }) {
   return (
     <As
-      className={`rounded-[12px] border border-line bg-white p-5 shadow-[var(--shadow-card)] ${className}`}
+      className={`rounded-[12px] border border-line bg-white p-6 shadow-[var(--shadow-card)] ${className}`}
     >
       {children}
     </As>
@@ -190,7 +199,7 @@ export function LinkCard({
     <Link
       href={href}
       data-tap
-      className={`group block rounded-[12px] border border-line bg-white p-5 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-sky hover:shadow-[var(--shadow-lift)] ${className}`}
+      className={`group block rounded-[12px] border border-line bg-white p-6 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-sky hover:shadow-[var(--shadow-lift)] ${className}`}
     >
       {children}
     </Link>

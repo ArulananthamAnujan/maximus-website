@@ -42,7 +42,7 @@ export default function BookCounselingPage() {
 
           <aside className="space-y-5">
             <Card>
-              <H2 className="text-[1.15rem]">What happens next</H2>
+              <H2 size="sm">What happens next</H2>
               <ol className="mt-3 space-y-3 text-[0.88rem] leading-6 text-ink-soft">
                 {[
                   "A counselor calls to confirm your slot, usually the same working day.",
@@ -63,7 +63,7 @@ export default function BookCounselingPage() {
             </Card>
 
             <Card>
-              <H2 className="text-[1.15rem]">Bring with you</H2>
+              <H2 size="sm">Bring with you</H2>
               <ul className="mt-3 space-y-2 text-[0.88rem] leading-6 text-ink-soft">
                 {["Academic transcripts and certificates", "Passport, if you have one", "IELTS or PTE result, if you have sat it", "A rough idea of your yearly budget"].map((t) => (
                   <li key={t} className="flex items-start gap-2.5">
@@ -80,7 +80,7 @@ export default function BookCounselingPage() {
             </Card>
 
             <Card className="bg-sky-soft">
-              <H2 className="text-[1.15rem]">Offices</H2>
+              <H2 size="sm">Offices</H2>
               <ul className="mt-3 space-y-3 text-[0.86rem] leading-6 text-ink-soft">
                 {offices.map((o) => (
                   <li key={o.slug}>

@@ -182,7 +182,7 @@ export default function HomePage() {
                       rounded="rounded-t-[14px]"
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
-                    <div className="flex flex-1 flex-col p-5">
+                    <div className="flex flex-1 flex-col p-6">
                       <H3>{card.t}</H3>
                       <p className="mt-2 flex-1 text-[0.88rem] leading-6 text-ink-soft">{card.b}</p>
                       <span className="mt-4 inline-flex items-center gap-1.5 text-[0.86rem] font-semibold text-navy group-hover:text-sky">
@@ -372,7 +372,7 @@ export default function HomePage() {
           </Button>
         </div>
 
-        <ul className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-9 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {featured.map((c, i) => (
             <li key={c.slug}>
               <Reveal delay={i * 0.04} className="h-full">
@@ -397,7 +397,7 @@ export default function HomePage() {
             </Button>
           </div>
 
-          <ul className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-9 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {successStories.slice(0, 4).map((s) => (
               <li key={s.slug}>
                 <StoryCard story={s} />
@@ -471,7 +471,7 @@ export default function HomePage() {
           </Button>
         </div>
 
-        <ul className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-9 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {news.map((p) => (
             <li key={p.slug}>
               <PostCard post={p} />

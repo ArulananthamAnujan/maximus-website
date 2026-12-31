@@ -210,7 +210,7 @@ export default function StudyInEuropePage() {
         <div className="mt-9 space-y-5">
           {europeanCountries.map((c, i) => (
             <Reveal key={c.slug} delay={i * 0.03}>
-              <article className="grid gap-6 rounded-[14px] border border-line bg-white p-5 shadow-[var(--shadow-card)] sm:grid-cols-[13rem_1fr] sm:p-6">
+              <article className="grid gap-6 rounded-[14px] border border-line bg-white p-6 shadow-[var(--shadow-card)] sm:grid-cols-[13rem_1fr] sm:p-7">
                 <div className="relative">
                   <Photo
                     seed={c.slug}

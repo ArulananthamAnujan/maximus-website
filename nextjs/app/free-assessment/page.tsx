@@ -62,7 +62,7 @@ export default function FreeAssessmentPage() {
           </div>
 
           <div className="rounded-[16px] border border-line bg-white p-6 shadow-[var(--shadow-lift)] sm:p-7">
-            <H2 className="text-[1.15rem]">Your free eligibility check</H2>
+            <H2 size="sm">Your free eligibility check</H2>
             <div className="mt-5">
               <LeadForm
                 fields={["name", "phone", "lastDegree", "result", "englishTest", "country", "budget"]}

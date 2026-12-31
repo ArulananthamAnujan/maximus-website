@@ -140,7 +140,7 @@ export default function AboutPage() {
                   rounded="rounded-t-[12px]"
                   sizes="(max-width: 768px) 100vw, 33vw"
                 />
-                <div className="p-5">
+                <div className="p-6">
                   <H3>{x.t}</H3>
                   <p className="mt-2.5 text-[0.9rem] leading-6 text-ink-soft">{x.b}</p>
                 </div>
@@ -256,7 +256,7 @@ export default function AboutPage() {
               <Link
                 href={`/offices/${o.slug}`}
                 data-tap
-                className="group block h-full rounded-[12px] border border-line bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-sky hover:shadow-[var(--shadow-card)]"
+                className="group block h-full rounded-[12px] border border-line bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-sky hover:shadow-[var(--shadow-card)]"
               >
                 <H3>{o.area}</H3>
                 <address className="mt-2 not-italic text-[0.86rem] leading-6 text-ink-soft">

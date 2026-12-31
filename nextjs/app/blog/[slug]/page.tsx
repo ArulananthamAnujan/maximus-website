@@ -82,13 +82,13 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
       <Container className="py-10 sm:py-12" width="narrow">
         {/* Quick answer box for AEO */}
-        <div className="rounded-[12px] border-l-[3px] border-l-sky bg-sky-soft p-5">
+        <div className="rounded-[12px] border-l-[3px] border-l-sky bg-sky-soft p-6">
           <p className="text-[0.76rem] font-semibold uppercase tracking-[0.13em] text-navy">Quick answer</p>
           <p className="mt-2 text-[0.97rem] leading-7 text-ink">{post.quickAnswer}</p>
         </div>
 
         {longEnough ? (
-          <nav aria-label="Table of contents" className="mt-8 rounded-[12px] border border-line p-5">
+          <nav aria-label="Table of contents" className="mt-8 rounded-[12px] border border-line p-6">
             <p className="text-[0.76rem] font-semibold uppercase tracking-[0.13em] text-ink-mute">On this page</p>
             <ol className="mt-3 space-y-2">
               {post.sections.map((s, i) => (
@@ -114,7 +114,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         </article>
 
         {post.tip ? (
-          <div className="mt-9 rounded-[12px] border-l-[3px] border-l-orange bg-orange-soft p-5">
+          <div className="mt-9 rounded-[12px] border-l-[3px] border-l-orange bg-orange-soft p-6">
             <p className="text-[0.76rem] font-semibold uppercase tracking-[0.13em] text-orange-deep">
               Maximus tip
             </p>

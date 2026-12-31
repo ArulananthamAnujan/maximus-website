@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
         crumbs={[{ name: "Privacy Policy", href: "/privacy-policy" }]}
       />
       <Container className="py-10 sm:py-14" width="narrow">
-        <div className="rounded-[12px] border-l-[3px] border-l-orange bg-orange-soft p-5">
+        <div className="rounded-[12px] border-l-[3px] border-l-orange bg-orange-soft p-6">
           <p className="text-[0.9rem] leading-6 text-ink">
             <span className="font-semibold">Before launch:</span> have this policy reviewed by a
             lawyer against Bangladeshi law and, where applicable, the data protection rules of

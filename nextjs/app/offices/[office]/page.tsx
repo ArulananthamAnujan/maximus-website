@@ -68,7 +68,7 @@ export default async function OfficePage({ params }: { params: Promise<{ office:
                 { k: "Email", v: office.email, href: `mailto:${office.email}` },
                 { k: "Opening hours", v: office.hours },
               ].map((row) => (
-                <div key={row.k} className="rounded-[12px] border border-line bg-white p-5">
+                <div key={row.k} className="rounded-[12px] border border-line bg-white p-6">
                   <dt className="text-[0.76rem] font-semibold uppercase tracking-wider text-ink-mute">{row.k}</dt>
                   <dd className="mt-1.5 text-[0.93rem] leading-6 text-ink">
                     {row.href ? (

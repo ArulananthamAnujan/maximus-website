@@ -20,7 +20,7 @@ export default function TermsPage() {
         crumbs={[{ name: "Terms", href: "/terms" }]}
       />
       <Container className="py-10 sm:py-14" width="narrow">
-        <div className="rounded-[12px] border-l-[3px] border-l-orange bg-orange-soft p-5">
+        <div className="rounded-[12px] border-l-[3px] border-l-orange bg-orange-soft p-6">
           <p className="text-[0.9rem] leading-6 text-ink">
             <span className="font-semibold">Before launch:</span> have these terms reviewed by a
             lawyer. The clauses below are a starting point, not legal advice.

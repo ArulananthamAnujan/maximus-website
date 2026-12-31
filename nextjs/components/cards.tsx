@@ -23,7 +23,7 @@ export function CountryCard({ country }: { country: Country }) {
         />
         <CountryEmblem country={country} graphic={countryGraphic(country.slug)} />
       </div>
-      <div className="flex flex-1 flex-col p-5 pt-7">
+      <div className="flex flex-1 flex-col p-6 pt-7">
         <p className="text-[1.05rem] font-semibold text-ink">{country.name}</p>
         <p className="mt-2 flex-1 text-[0.87rem] leading-6 text-ink-soft">{country.blurb}</p>
         <span className="mt-4 inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-navy group-hover:text-sky">
@@ -44,7 +44,7 @@ export function CourseCard({ course }: { course: Course }) {
      Counseling (p.10), so the card cannot be one big link — a link inside a
      link is invalid. The course name is the link instead. */
   return (
-    <article className="group flex h-full flex-col rounded-[12px] border border-line bg-white p-5 shadow-[var(--shadow-card)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]">
+    <article className="group flex h-full flex-col rounded-[12px] border border-line bg-white p-6 shadow-[var(--shadow-card)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]">
       <div className="flex items-start gap-3">
         <span
           aria-hidden
@@ -54,7 +54,7 @@ export function CourseCard({ course }: { course: Course }) {
           {initials(course.university)}
         </span>
         <div className="min-w-0">
-          <p className="truncate text-[0.8rem] text-ink-mute">{course.university}</p>
+          <p className="line-clamp-2 text-[0.78rem] leading-4 text-ink-mute">{course.university}</p>
           <h3 className="mt-0.5 text-[0.98rem] font-semibold leading-6 text-ink">
             <Link
               href={`/find-a-course/${course.slug}`}
@@ -66,16 +66,21 @@ export function CourseCard({ course }: { course: Course }) {
         </div>
       </div>
 
-      <div className="mt-3.5 flex flex-wrap gap-1.5">
+      <div className="mt-4 flex flex-wrap items-center gap-1.5">
         <Badge>{course.level}</Badge>
-        <Badge tone="line">
-          {country ? <Flag code={country.flag} className="mr-1 h-[0.72rem]" /> : null}
-          {course.city}, {country?.name}
-        </Badge>
         {course.scholarshipAvailable ? <Badge tone="orange">Scholarship</Badge> : null}
       </div>
 
-      <dl className="mt-4 flex-1 space-y-1.5 border-t border-line pt-3.5 text-[0.84rem]">
+      <dl className="mt-5 flex-1 space-y-3 border-t border-line pt-4 text-[0.86rem]">
+        <div>
+          <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-ink-mute">
+            Where
+          </dt>
+          <dd className="mt-0.5 flex items-center gap-1.5 leading-5 text-ink-soft">
+            {country ? <Flag code={country.flag} className="h-[0.7rem]" /> : null}
+            {course.city}, {country?.name}
+          </dd>
+        </div>
         <Row label="Next intake" value={course.intakeMonths.join(", ")} />
         <Row label="Entry" value={course.entryRequirement} />
         <Row
@@ -85,16 +90,16 @@ export function CourseCard({ course }: { course: Course }) {
         <Row label={`Tuition (${course.tuitionYear})`} value={formatTuition(course)} strong />
       </dl>
 
-      <div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
+      <div className="mt-5 grid grid-cols-2 gap-2 border-t border-line pt-4">
         <Link
           href={`/find-a-course/${course.slug}#enquire`}
-          className="inline-flex items-center gap-1.5 rounded-[9px] bg-orange px-3.5 py-2 text-[0.82rem] font-semibold text-white transition-colors hover:bg-orange-deep"
+          className="inline-flex items-center justify-center rounded-[9px] bg-orange px-2 py-2.5 text-center text-[0.78rem] font-semibold whitespace-nowrap text-white transition-colors hover:bg-orange-deep"
         >
           Enquire Now
         </Link>
         <Link
           href="/book-counseling"
-          className="inline-flex items-center gap-1.5 rounded-[9px] border border-line px-3.5 py-2 text-[0.82rem] font-semibold text-navy transition-colors hover:border-sky"
+          className="inline-flex items-center justify-center rounded-[9px] border border-line px-2 py-2.5 text-center text-[0.78rem] font-semibold whitespace-nowrap text-navy transition-colors hover:border-sky"
         >
           Free Counseling
         </Link>
@@ -105,9 +110,13 @@ export function CourseCard({ course }: { course: Course }) {
 
 function Row({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
   return (
-    <div className="flex items-baseline justify-between gap-4">
-      <dt className="shrink-0 text-ink-mute">{label}</dt>
-      <dd className={`text-right ${strong ? "font-semibold text-navy" : "text-ink-soft"}`}>{value}</dd>
+    <div>
+      <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-ink-mute">
+        {label}
+      </dt>
+      <dd className={`mt-0.5 leading-5 ${strong ? "font-semibold text-navy" : "text-ink-soft"}`}>
+        {value}
+      </dd>
     </div>
   );
 }
@@ -129,7 +138,7 @@ export function EventCard({ event }: { event: MxEvent }) {
   return (
     <article
       id={event.slug}
-      className="flex h-full flex-col rounded-[12px] border border-line bg-white p-5 shadow-[var(--shadow-card)]"
+      className="flex h-full flex-col rounded-[12px] border border-line bg-white p-6 shadow-[var(--shadow-card)]"
     >
       <div className="flex items-start gap-4">
         <div className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-[10px] bg-navy text-white">
@@ -212,7 +221,7 @@ export function MediaCard({ item }: { item: MediaItem }) {
   const body = (
     <>
       <Photo seed={item.slug} src={photoFor(item.slug)} alt={item.headline} ratio="aspect-[16/9]" rounded="rounded-t-[12px]" />
-      <div className="p-5">
+      <div className="p-6">
         <div className="flex items-center gap-2">
           <Badge tone="line">{item.type}</Badge>
           <span className="text-[0.78rem] text-ink-mute">
@@ -251,7 +260,7 @@ export function PostCard({ post }: { post: Post }) {
   return (
     <LinkCard href={`/blog/${post.slug}`} className="flex h-full flex-col p-0">
       <Photo seed={post.slug} src={photoFor(post.slug)} alt={post.title} ratio="aspect-[16/9]" rounded="rounded-t-[12px]" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" />
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-6">
         <div className="flex items-center gap-2">
           <Badge tone={post.kind === "news" ? "orange" : "sky"}>
             {post.kind === "news" ? "News" : "Guide"}

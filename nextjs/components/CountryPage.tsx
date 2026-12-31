@@ -487,7 +487,7 @@ export function CountryPage({ country: c }: { country: Country }) {
                   rounded="rounded-t-[12px]"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 />
-                <div className="p-5">
+                <div className="p-6">
                   <H3>{city.name}</H3>
                   <p className="mt-2 text-[0.87rem] leading-6 text-ink-soft">{city.body}</p>
                 </div>

@@ -18,10 +18,10 @@ export function CtaBand({ source }: { source: string }) {
               alt=""
               fill
               sizes="100vw"
-              className="-z-10 object-cover object-center"
+              className="-z-10 object-cover object-center opacity-35"
             />
-            <div aria-hidden className="absolute inset-0 -z-10 bg-orange/88 mix-blend-multiply" />
-            <div aria-hidden className="absolute inset-0 -z-10 bg-navy-ink/35" />
+            <div aria-hidden className="absolute inset-0 -z-10 bg-orange/92" />
+            <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-br from-orange-deep/35 via-transparent to-orange-deep/45" />
 
             <Container className="py-16 lg:py-20">
               <div className="grid items-center gap-9 lg:grid-cols-[1fr_0.85fr] lg:gap-14">

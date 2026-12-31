@@ -197,7 +197,7 @@ export function CourseFinder() {
 
         {/* Side box (plan, p.10) */}
         <Card className="mt-5 bg-sky-soft">
-          <H2 className="text-[1.05rem]">Scholarships for you</H2>
+          <H2 size="sm">Scholarships for you</H2>
           <p className="mt-2 text-[0.87rem] leading-6 text-ink-soft">
             Government and university awards across all thirteen destinations, with the application
             windows that decide whether you can apply at all.

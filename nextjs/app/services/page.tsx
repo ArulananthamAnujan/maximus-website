@@ -43,7 +43,7 @@ export default function ServicesPage() {
           </div>
 
           <aside className="lg:sticky lg:top-24 lg:self-start">
-            <nav aria-label="Services" className="rounded-[12px] border border-line bg-mist p-5">
+            <nav aria-label="Services" className="rounded-[12px] border border-line bg-mist p-6">
               <p className="text-[0.76rem] font-semibold uppercase tracking-[0.13em] text-ink-mute">
                 On this page
               </p>

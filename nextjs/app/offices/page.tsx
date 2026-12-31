@@ -45,7 +45,7 @@ export default function OfficesPage() {
                   rounded="rounded-t-[12px]"
                   sizes="(max-width: 640px) 100vw, 50vw"
                 />
-                <div className="flex flex-1 flex-col p-5">
+                <div className="flex flex-1 flex-col p-6">
                   <H3>{o.area}</H3>
                   <address className="mt-2 not-italic text-[0.88rem] leading-6 text-ink-soft">
                     {o.address}, {o.city} {o.postcode}
