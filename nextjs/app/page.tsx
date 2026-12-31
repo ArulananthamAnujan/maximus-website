@@ -5,6 +5,8 @@ import { brand, brandStats, accreditations } from "@/lib/site";
 import { destinationCards } from "@/lib/data/destinations";
 import { services, upcomingEvents, successStories, mediaItems } from "@/lib/data/content";
 import { courses } from "@/lib/data/courses";
+import { countries } from "@/lib/data/countries";
+import { offices } from "@/lib/data/offices";
 import { postsByDate } from "@/lib/data/posts";
 import { img, partnerLogos, countryGraphic } from "@/lib/data/images";
 import Image from "next/image";
@@ -14,6 +16,7 @@ import {
 } from "@/components/ui";
 import { CountryEmblem, CourseCard, EventCard, StoryCard, MediaCard, PostCard } from "@/components/cards";
 import { HeroSearch } from "@/components/HeroSearch";
+import { GeoChip } from "@/components/GeoChip";
 import { LeadForm } from "@/components/LeadForm";
 import { Reveal } from "@/components/Reveal";
 import { JsonLd, webPageSchema } from "@/components/Schema";
@@ -26,6 +29,16 @@ export const metadata: Metadata = buildMetadata({
   description: DESCRIPTION,
   path: "/",
 });
+
+/** The ticker under the hero. Figures come from the content data, never typed
+ *  twice, so they cannot drift from the rest of the site. */
+const TICKER = [
+  { n: `${countries.length}`, label: "destinations" },
+  { n: `${offices.length}`, label: "offices across Bangladesh" },
+  { n: `${courses.length}+`, label: "courses listed" },
+  { n: "Free", label: "counseling, admission and visa support" },
+  { n: `Since ${brand.since}`, label: "serving students" },
+];
 
 export default function HomePage() {
   const featured = courses.filter((c) => c.scholarshipAvailable).slice(0, 4);
@@ -42,67 +55,91 @@ export default function HomePage() {
       />
 
       {/* 2. Hero — full-bleed photograph with the headline over it */}
-      <div className="relative isolate overflow-hidden bg-gradient-to-br from-navy-ink via-navy-deep to-navy text-white">
-        <Image
-          src={img.hero}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="-z-10 object-cover object-center"
-        />
-        {/* Readability scrim: dark from the left so the headline always holds
-            contrast, whatever the photograph behind it is doing. */}
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-ink/92 via-navy-ink/75 to-navy-ink/40"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-ink/60 via-transparent to-navy-ink/35"
-        />
+      <section className="mx-hero">
+        <div className="mx-shot">
+          <Image
+            src={img.hero}
+            alt="Maximus students celebrating at graduation"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+          <p className="mx-shot-cap">Graduation day · students we placed, now abroad</p>
+        </div>
 
-        <Container className="relative py-16 sm:py-20 lg:py-28">
-          <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-            <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[0.78rem] font-medium text-white backdrop-blur-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-orange" aria-hidden />
-                Serving students since {brand.since} · {brand.visaSuccessLabel}
-              </p>
+        <Container className="mx-hero-in">
+          <div>
+            <p className="mx-eyebrow-hero">
+              <span className="mx-bn">স্বাগতম</span>
+              <i>·</i>Est. {brand.since}
+              <i>·</i>Dhaka
+            </p>
 
-              <h1 className="mt-5 max-w-2xl text-[2.2rem] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[3rem] lg:text-[3.5rem]">
-                Study Abroad from Bangladesh,
-                <span className="block text-sky"> Made Simple</span>
-              </h1>
+            <h1>
+              Study abroad from Bangladesh,
+              <br />
+              <em>made simple</em>
+            </h1>
 
-              <p className="mt-5 max-w-xl text-[1.05rem] leading-7 text-white/85">
-                Course selection to visa, under one roof. Sit with a counselor, find out
-                what your results and budget can actually get you, and get the file
-                prepared properly the first time.
-              </p>
+            <p className="mx-sub">
+              Course selection to visa, under one roof — carried by counselors who file
+              these applications every week. Free, because universities pay us, not you.
+            </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Button href="/book-counseling" size="lg" className="w-full sm:w-auto">
-                  Book Free Counseling <ArrowRight />
-                </Button>
-                <Button href="/study-abroad" variant="white" size="lg" className="w-full sm:w-auto">
-                  Compare destinations
-                </Button>
-              </div>
+            <GeoChip />
+
+            <div className="mx-hero-cta">
+              <Link href="/book-counseling" className="mx-btn mx-btn-primary">
+                Start Your Journey <ArrowRight />
+              </Link>
+              <Link href="/study-abroad" className="mx-btn mx-btn-glass">
+                Explore our destinations
+              </Link>
             </div>
 
-            <div className="lg:pl-4">
-              <HeroSearch />
+            <div className="mx-trust">
+              <span className="mx-lbl">Accredited by</span>
+              <ul>
+                {accreditations.map((a) => (
+                  <li key={a.short} title={a.name}>
+                    {a.short}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
+
+          <HeroSearch />
         </Container>
+
+        <div className="mx-scrollcue" aria-hidden>
+          <i />
+          Scroll
+        </div>
+      </section>
+
+      {/* The ticker: the numbers that matter, moving, straight under the hero. */}
+      <div className="mx-statstrip">
+        <div className="mx-statstrip-rail">
+          {[0, 1].map((copy) => (
+            <ul key={copy} aria-hidden={copy === 1 || undefined}>
+              {TICKER.map((t) => (
+                <li key={t.label}>
+                  <b>{t.n}</b> {t.label}
+                  <span className="mx-sep" aria-hidden> ◆ </span>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
       </div>
 
       {/* Quick routes — the three promo cards from the current site.
           Not one of the plan's numbered sections; it is the device that makes
           the current home page work, so it sits between the hero and the
           About block. Delete this section to follow the plan exactly. */}
-      <section className="relative z-10 -mt-10 pb-2 sm:-mt-14">
+      <section className="relative z-10 pt-14 pb-2 sm:pt-16">
         <Container>
           <ul className="grid gap-5 md:grid-cols-3">
             {[
