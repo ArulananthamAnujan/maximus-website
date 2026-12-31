@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 import { footerNav, contact, accreditations, brand } from "@/lib/site";
 import { offices } from "@/lib/data/offices";
+import { YourOffice } from "@/components/YourOffice";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -95,6 +96,7 @@ export function Footer() {
               </li>
             ))}
           </ul>
+              <div className="mt-5"><YourOffice compact /></div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.8rem] text-white/55">
             <Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-white">Terms</Link>

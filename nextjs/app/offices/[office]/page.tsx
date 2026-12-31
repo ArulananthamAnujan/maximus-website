@@ -184,10 +184,13 @@ export default async function OfficePage({ params }: { params: Promise<{ office:
         </div>
       </Section>
 
+      {/* The plan asks for this section on every office page (p.10). It
+          stands even where no team member is published yet. */}
       <Section tone="mist">
         <Eyebrow>People</Eyebrow>
         <H2>Meet the {office.area} Team</H2>
-        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {office.team.length ? (
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {office.team.map((m, i) => (
             <li key={`${m.name}-${i}`}>
               <Card className="h-full">
@@ -197,8 +200,18 @@ export default async function OfficePage({ params }: { params: Promise<{ office:
                 <p className="mt-1 text-[0.84rem] text-ink-mute">{m.countries}</p>
               </Card>
             </li>
-          ))}
-        </ul>
+            ))}
+          </ul>
+        ) : (
+          <Card className="mt-8">
+            <p className="text-[0.97rem] leading-7 text-ink-soft">
+              The counselors who work from {office.area} are listed here with the
+              destinations each of them handles, so you know who you will be sitting
+              with before you come in. Call or email the office in the meantime and
+              you will be put with the right person.
+            </p>
+          </Card>
+        )}
 
         <div className="mt-9 grid gap-4 sm:grid-cols-3">
           {[0, 1, 2].map((i) => (

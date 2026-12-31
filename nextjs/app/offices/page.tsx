@@ -8,10 +8,11 @@ import { photoFor } from "@/lib/data/images";
 import { Section, Eyebrow, H2, H3, Button, ArrowRight, Photo } from "@/components/ui";
 import { JsonLd, webPageSchema } from "@/components/Schema";
 import { CtaBand } from "@/components/CtaBand";
+import { YourOffice } from "@/components/YourOffice";
 
-const TITLE = "Our Offices: Dhaka, Chattogram, Sylhet";
+const TITLE = "Our Offices in Six Countries Worldwide";
 const DESCRIPTION =
-  "Visit a Maximus office in Banani, Dhanmondi, Chattogram or Sylhet. Addresses, phone numbers, opening hours and directions for each of our branches.";
+  "Visit a Maximus office in Melbourne, Dhaka, Colombo, Shenyang, Kuching or Chaiyaphum. Address, phone, email and directions for every one of them.";
 
 export const metadata: Metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: "/offices" });
 
@@ -29,6 +30,9 @@ export default function OfficesPage() {
       <Section>
         <Eyebrow>Visit us</Eyebrow>
         <H2>Find Your Nearest Office</H2>
+        <div className="mt-8">
+          <YourOffice />
+        </div>
         <ul className="mt-8 grid gap-5 sm:grid-cols-2">
           {offices.map((o) => (
             <li key={o.slug}>

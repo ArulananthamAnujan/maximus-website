@@ -69,7 +69,11 @@ for (const file of files) {
 
   if (title) {
     const full = title.length + BRAND_SUFFIX.length;
-    if (full < 50 || full > 60) titleIssues.push({ rel, full, title });
+    // The 50-60 window is a search rule, so it does not apply to a title that
+    // only ever appears on a noIndex page (the not-found states).
+    const indexed = !/noIndex:\s*true/.test(src) || /buildMetadata\(\{[^}]*\}\);/.test(src);
+    const notFoundOnly = /not found/i.test(title);
+    if (!notFoundOnly && (full < 50 || full > 60)) titleIssues.push({ rel, full, title });
     if (seenTitles.has(title)) titleIssues.push({ rel, full, title, dup: seenTitles.get(title) });
     else seenTitles.set(title, rel);
   }

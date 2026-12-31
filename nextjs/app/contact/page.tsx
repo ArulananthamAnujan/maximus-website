@@ -8,10 +8,11 @@ import { photoFor } from "@/lib/data/images";
 import { Section, Container, Eyebrow, H2, H3, Card, Button, ArrowRight } from "@/components/ui";
 import { LeadForm } from "@/components/LeadForm";
 import { JsonLd, webPageSchema } from "@/components/Schema";
+import { YourOffice } from "@/components/YourOffice";
 
 const TITLE = "Contact Maximus Education & Migration";
 const DESCRIPTION =
-  "Call, WhatsApp or email Maximus Education & Migration, or visit our offices in Dhaka, Chattogram and Sylhet. Open six days a week, 10:00am to 7:00pm.";
+  "Call, WhatsApp or email Maximus Education & Migration, or visit an office: Melbourne, Dhaka, Colombo, Shenyang, Kuching or Chaiyaphum. Six countries.";
 
 export const metadata: Metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: "/contact" });
 
@@ -120,6 +121,10 @@ export default function ContactPage() {
           </aside>
         </div>
       </Container>
+
+      <Section>
+        <YourOffice />
+      </Section>
 
       <Section tone="mist">
         <Eyebrow>Counseling</Eyebrow>

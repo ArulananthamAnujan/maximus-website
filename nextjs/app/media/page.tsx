@@ -41,10 +41,12 @@ export default function MediaPage() {
         photo={photoFor("media")}
       />
 
-      {outlets.length ? (
-        <Section>
+      {/* The plan asks for this section (p.11); it stands with or without
+          outlets, rather than disappearing when none are listed yet. */}
+      <Section>
           <Eyebrow>As seen in</Eyebrow>
           <H2>Featured In</H2>
+          {outlets.length ? (
           <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {outlets.map((o) => (
               <li
@@ -55,18 +57,37 @@ export default function MediaPage() {
               </li>
             ))}
           </ul>
+          ) : (
+            <p className="mt-6 max-w-2xl text-[0.97rem] leading-7 text-ink-soft">
+              The outlets that cover Maximus are listed here with their logos. Nothing is
+              shown until a piece actually runs.
+            </p>
+          )}
         </Section>
-      ) : null}
 
       <Section tone="mist">
         <Eyebrow>Coverage</Eyebrow>
         <H2>Media Coverage</H2>
-        <Lede>Filter by television, print or online. Each card links to the original.</Lede>
-        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {mediaItems.map((m) => (
-            <li key={m.slug}><MediaCard item={m} /></li>
-          ))}
-        </ul>
+        {mediaItems.length ? (
+          <>
+            <Lede>Filter by television, print or online. Each card links to the original.</Lede>
+            <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {mediaItems.map((m) => (
+                <li key={m.slug}><MediaCard item={m} /></li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          /* Nothing invented here. Press coverage goes in as it happens. */
+          <Card className="mt-8">
+            <p className="text-[0.97rem] leading-7 text-ink-soft">
+              We list coverage here once it is published, with a link to the original
+              broadcast or article every time. Journalists writing about international
+              education in any of the six countries we work in are welcome to get in
+              touch using the media contact below.
+            </p>
+          </Card>
+        )}
       </Section>
 
       <Section>

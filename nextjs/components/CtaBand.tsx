@@ -37,7 +37,7 @@ export function CtaBand({ source }: { source: string }) {
                     your results to the session and you will leave with a shortlist, not a brochure.
                   </p>
                   <ul className="mt-6 space-y-2.5 text-[0.94rem] text-white/90">
-                    {["No fee for counseling, admission or visa guidance", "Offices in Dhaka, Chattogram and Sylhet", "Office visit or virtual session"].map((t) => (
+                    {["No fee for counseling, admission or visa guidance", "Offices in six countries, head office in Melbourne", "Office visit or virtual session"].map((t) => (
                       <li key={t} className="flex items-start gap-2.5">
                         <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden className="mt-0.5 shrink-0">
                           <circle cx="9" cy="9" r="8" fill="rgba(255,255,255,0.28)" />

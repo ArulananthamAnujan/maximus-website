@@ -22,6 +22,7 @@ import { GeoChip } from "@/components/GeoChip";
 import { LeadForm } from "@/components/LeadForm";
 import { Reveal } from "@/components/Reveal";
 import { JsonLd, webPageSchema } from "@/components/Schema";
+import { LeadWithYourCountry } from "@/components/LeadWithYourCountry";
 
 const DESCRIPTION =
   "Free study abroad counseling from Bangladesh for Canada, South Korea, Europe, Australia, Malaysia, New Zealand and the UK. Since 2014, 3,100 visas.";
@@ -273,6 +274,7 @@ export default function HomePage() {
           </Button>
         </div>
 
+        <LeadWithYourCountry />
         <div className="mx-bento mx-swipe mt-9">
           {destinationCards.map((d, i) => (
             <Link
@@ -407,20 +409,21 @@ export default function HomePage() {
         </Section>
       ) : null}
 
-      {/* 9. Maximus in Media */}
-      {mediaItems.length ? (
-        <Section>
-          <Eyebrow>Press</Eyebrow>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <H2>Maximus in Media &amp; Press</H2>
-              <Lede>Television, newspaper and online coverage of our students and our work.</Lede>
-            </div>
-            <Button href="/media" variant="ghost">
-              View All Media Coverage <ArrowRight />
-            </Button>
+      {/* 9. Maximus in Media — the plan asks for this section (p.7 §9), so it
+          stands whether or not coverage has been published yet. */}
+      <Section>
+        <Eyebrow>Press</Eyebrow>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <H2>Maximus in Media &amp; Press</H2>
+            <Lede>Television, newspaper and online coverage of our students and our work.</Lede>
           </div>
+          <Button href="/media" variant="ghost">
+            View All Media Coverage <ArrowRight />
+          </Button>
+        </div>
 
+        {mediaItems.length ? (
           <ul className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {mediaItems.slice(0, 3).map((m) => (
               <li key={m.slug}>
@@ -428,8 +431,21 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-        </Section>
-      ) : null}
+        ) : (
+          <Card className="mt-9">
+            <p className="text-[0.97rem] leading-7 text-ink-soft">
+              Coverage goes here as it is published, each card linking to the original
+              broadcast or article. Our own announcements — new offices, partnerships and
+              migration programme updates — are on the press page in the meantime.
+            </p>
+            <div className="mt-5">
+              <Button href="/media" variant="ghost">
+                Read our announcements <ArrowRight />
+              </Button>
+            </div>
+          </Card>
+        )}
+      </Section>
 
       {/* 10. Events */}
       {upcomingEvents.length ? (

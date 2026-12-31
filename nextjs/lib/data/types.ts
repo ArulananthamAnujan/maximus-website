@@ -162,6 +162,13 @@ export interface Office {
   slug: string;
   placeholder?: boolean;
   area: string;
+  /** ISO country code, used to show a visitor the office in their country. */
+  countryCode: string;
+  country: string;
+  /** Second number where the office publishes one. */
+  phone2?: string;
+  /** True while the opening hours are our assumption, not published. */
+  hoursUnconfirmed?: boolean;
   name: string;
   address: string;
   city: string;

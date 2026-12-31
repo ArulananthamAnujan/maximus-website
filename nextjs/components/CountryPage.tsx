@@ -20,6 +20,7 @@ import { CourseCard, EventCard, StoryCard } from "./cards";
 import { countryPhoto, photoFor } from "@/lib/data/images";
 import Image from "next/image";
 import { Flag } from "@/components/Flag";
+import { InYourCurrency } from "@/components/InYourCurrency";
 
 /**
  * The 22-section country page template (plan, p.8). All 13 country pages
@@ -312,7 +313,10 @@ export function CountryPage({ country: c }: { country: Country }) {
                         <span className="mt-1 block text-[0.8rem] font-normal text-ink-mute">{row.note}</span>
                       ) : null}
                     </th>
-                    <td className="px-5 py-4 align-top font-semibold text-navy">{row.tuition}</td>
+                    <td className="px-5 py-4 align-top font-semibold text-navy">
+                      {row.tuition}
+                      <InYourCurrency text={row.tuition} from={c.currency.code} />
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -321,7 +325,10 @@ export function CountryPage({ country: c }: { country: Country }) {
 
           <Card className="h-fit bg-sky-soft">
             <H3>Living costs</H3>
-            <p className="mt-2.5 text-[0.93rem] leading-7 text-ink-soft">{c.livingCost.value}</p>
+            <p className="mt-2.5 text-[0.93rem] leading-7 text-ink-soft">
+              {c.livingCost.value}
+              <InYourCurrency text={c.livingCost.value} from={c.currency.code} />
+            </p>
             <SourceNote year={c.livingCost.year} source={c.livingCost.source} />
             <p className="mt-4 border-t border-sky/25 pt-4 text-[0.86rem] leading-6 text-ink-soft">
               Ask your counselor for the figure in BDT at today&apos;s rate. We work it out with you

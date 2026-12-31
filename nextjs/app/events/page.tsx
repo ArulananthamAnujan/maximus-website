@@ -10,7 +10,7 @@ import { JsonLd, webPageSchema, eventSchema } from "@/components/Schema";
 
 const TITLE = "Study Abroad Events and Fairs 2027";
 const DESCRIPTION =
-  "Spot assessment days, seminars, fairs and webinars for Bangladeshi students at our Dhaka, Chattogram and Sylhet offices and online. Free to attend.";
+  "Spot assessment days, seminars, fairs and webinars at our Melbourne, Dhaka, Colombo, Shenyang, Kuching and Thailand offices, and online. Free to attend.";
 
 export const metadata: Metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: "/events" });
 

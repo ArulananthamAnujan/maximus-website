@@ -16,7 +16,7 @@ import { CtaBand } from "@/components/CtaBand";
 
 const TITLE = "About Maximus Education & Migration";
 const DESCRIPTION =
-  "Maximus Education & Migration has placed Bangladeshi students since 2014, with 3,100 visa successes and offices in Dhaka, Chattogram and Sylhet.";
+  "Maximus Education & Migration has placed students since 2014, with 3,100 visa successes and offices in Australia, Bangladesh, Sri Lanka, China and more.";
 
 export const metadata: Metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: "/about" });
 
@@ -43,7 +43,7 @@ export default function AboutPage() {
                 will not work.
               </p>
               <p>
-                Twelve years later we run offices in Dhaka, Chattogram and Sylhet, and we handle
+                Twelve years later we run offices in six countries, from our head office in Melbourne, and we handle
                 thirteen destinations end to end. {brand.visaSuccess} students have received their
                 visas through us. Many came because a friend told them we had said no to
                 something, and then explained what to do instead.

@@ -1,10 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { countries } from "@/lib/data/countries";
 import { subjects, courses } from "@/lib/data/courses";
 import { STUDY_LEVELS } from "@/lib/data/types";
+import { DEST, visitorCountry } from "@/lib/geo";
 
 /** Quick course search in the hero — hands off to the Course Finder (plan, p.7). */
 export function HeroSearch() {
@@ -12,6 +13,16 @@ export function HeroSearch() {
   const [destination, setDestination] = useState("");
   const [level, setLevel] = useState("");
   const [subject, setSubject] = useState("");
+
+  /* Start the search on the visitor's own destination, so someone in Canada
+     does not have to pick Canada before searching. Everything stays
+     changeable; this only sets where the dropdown opens. */
+  useEffect(() => {
+    const cc = visitorCountry();
+    if (!cc || !DEST[cc]) return;
+    const slug = DEST[cc][1].replace(/^\//, "");
+    setDestination((d) => (d === "" ? slug : d));
+  }, []);
 
   function go(e: React.FormEvent) {
     e.preventDefault();

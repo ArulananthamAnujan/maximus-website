@@ -63,11 +63,11 @@ export const events: MxEvent[] = [
       "Bring your transcripts and IELTS result and get an on-the-spot assessment for September 2027 college and university intakes. Representatives from partner institutions attend.",
   },
   {
-    slug: "uk-january-intake-seminar-sylhet",
-    title: "UK January Intake Seminar — Sylhet",
+    slug: "uk-january-intake-seminar-dhaka",
+    title: "UK January Intake Seminar — Dhaka",
     date: "2027-02-21",
-    venue: "Maximus Sylhet Office",
-    city: "Sylhet",
+    venue: "Maximus Dhaka Office",
+    city: "Dhaka",
     countries: ["study-in-uk"],
     type: "Seminar",
     summary:
@@ -89,11 +89,11 @@ export const events: MxEvent[] = [
       "One session covering all seven European destinations: where tuition is free, where scholarships cover it, and what the blocked account actually requires.",
   },
   {
-    slug: "australia-education-fair-chattogram",
-    title: "Australia Education Fair — Chattogram",
+    slug: "australia-education-fair-melbourne",
+    title: "Australia Education Fair — Melbourne",
     date: "2027-03-20",
-    venue: "Maximus Chattogram Office",
-    city: "Chattogram",
+    venue: "Maximus Melbourne Office",
+    city: "Melbourne",
     countries: ["study-in-australia"],
     type: "Education fair",
     summary:
@@ -103,7 +103,7 @@ export const events: MxEvent[] = [
     slug: "south-korea-gks-briefing",
     title: "Global Korea Scholarship Briefing",
     date: "2027-01-17",
-    venue: "Maximus Dhanmondi Office",
+    venue: "Maximus Dhaka Office",
     city: "Dhaka",
     countries: ["study-in-south-korea"],
     type: "Seminar",
@@ -124,6 +124,34 @@ export const events: MxEvent[] = [
     past: true,
   },
 ];
+
+/* The two events Maximus actually ran, listed on the old site. */
+events.push(
+  {
+    slug: "spot-assessment-day-2026-australia-uk-new-zealand",
+    title: "Study Abroad Spot Assessment Day 2026 — Australia, UK and New Zealand",
+    date: "2026-04-04",
+    venue: "Maximus Dhaka Office",
+    city: "Dhaka",
+    countries: ["study-in-australia", "study-in-uk", "study-in-new-zealand"],
+    type: "Spot assessment",
+    summary:
+      "On-the-spot assessment with institution representatives for Australia, the UK and New Zealand. Students brought transcripts and English test results and left with an indicative offer position.",
+    past: true,
+  },
+  {
+    slug: "south-korea-scholarships-spot-assessment-day",
+    title: "South Korea Scholarships and Spot Assessment Day",
+    date: "2026-04-10",
+    venue: "Maximus Dhaka Office",
+    city: "Dhaka",
+    countries: ["study-in-south-korea"],
+    type: "Spot assessment",
+    summary:
+      "A session on Korean government and university scholarships, with on-the-spot assessment for the following intake.",
+    past: true,
+  }
+);
 
 export const upcomingEvents = events.filter((e) => !e.past);
 export const pastEvents = events.filter((e) => e.past);
@@ -189,13 +217,27 @@ export function storiesForCountry(slug: string) {
 /* ------------------------------------------------------------------ */
 
 export const mediaItems: MediaItem[] = [
-  { slug: "placeholder-tv-1", placeholder: true, outlet: "Outlet name", type: "TV", date: "2026-10-02", headline: "Replace with the real headline of the coverage", summary: "One or two lines describing what the segment covered. Link to the original broadcast or article." },
-  { slug: "placeholder-print-1", placeholder: true, outlet: "Outlet name", type: "Print", date: "2026-08-19", headline: "Replace with the real headline of the coverage", summary: "One or two lines describing what the article covered. Link to the original." },
-  { slug: "placeholder-online-1", placeholder: true, outlet: "Outlet name", type: "Online", date: "2026-06-11", headline: "Replace with the real headline of the coverage", summary: "One or two lines describing what the piece covered. Link to the original." },
+  /* The old site carries no third-party press coverage, so there is nothing
+     to bring across. Rather than invent outlets and headlines, the Media page
+     stands with an honest empty state until real coverage exists. Add rows
+     here as they appear and the page fills itself. */
 ];
 
 export const pressReleases: PressRelease[] = [
-  { slug: "placeholder-release-1", placeholder: true, title: "Replace with a real announcement", date: "2026-11-05", summary: "New office, partnership, event or milestone announcement. Keep one paragraph here and the full text on the page." },
+  {
+    slug: "victoria-skilled-migration-program-open",
+    title: "Victoria's 2024–2025 Skilled Migration Program Now Open",
+    date: "2024-08-14",
+    summary:
+      "Victoria opened its skilled migration nomination program for 2024–2025. Our registered migration agent in Melbourne reviewed the occupation lists and nomination criteria for clients already holding a skills assessment.",
+  },
+  {
+    slug: "south-australia-skilled-migration-program-open",
+    title: "South Australia's 2024–2025 Skilled Migration Program Now Open",
+    date: "2024-08-16",
+    summary:
+      "South Australia followed with its own 2024–2025 nomination program, including its pathways for international graduates of South Australian institutions.",
+  },
 ];
 
 /* ------------------------------------------------------------------ */
