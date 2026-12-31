@@ -332,29 +332,27 @@ export default function HomePage() {
 
       {/* 6. Process */}
       <Section tone="navy">
-        <Eyebrow>The process</Eyebrow>
-        <H2>How We Work</H2>
-        <Lede>Three steps, nine to twelve months from first session to departure.</Lede>
+        <Reveal className="mx-proc-head">
+          <Eyebrow light>The process</Eyebrow>
+          <H2>How We Work</H2>
+          <Lede className="mx-light">
+            Three steps, nine to twelve months from the first session to departure.
+          </Lede>
+        </Reveal>
 
-        <ol className="mt-9 grid gap-5 md:grid-cols-3">
+        <Reveal className="mx-rail">
           {[
-            { n: "01", t: "Consult", b: "A free 45-minute session. We look at your results, budget and plans, and give you a shortlist you can actually get into." },
-            { n: "02", t: "Apply", b: "We prepare the applications, check every document, chase the admissions office, and get your offer and deposit sorted." },
+            { n: "01", t: "Consult", b: "A free 45-minute session. We look at your results, your budget and your plans after graduation, and give you a shortlist you can actually get into." },
+            { n: "02", t: "Apply", b: "We prepare the applications, check every document before it goes, chase the admissions office, and get your offer and deposit sorted." },
             { n: "03", t: "Fly", b: "Financial documents, statement of purpose, biometrics and submission. Then the pre-departure briefing before you leave." },
-          ].map((step, i) => (
-            <li key={step.n}>
-              <Reveal delay={i * 0.06} className="h-full">
-                <Card className="h-full">
-                  <span className="text-[2.1rem] font-semibold leading-none tracking-[-0.04em] text-sky/35">
-                    {step.n}
-                  </span>
-                  <H3 className="mt-3">{step.t}</H3>
-                  <p className="mt-2 text-[0.89rem] leading-6 text-ink-soft">{step.b}</p>
-                </Card>
-              </Reveal>
-            </li>
+          ].map((step) => (
+            <div className="mx-stepc mx-on" key={step.n}>
+              <div className="mx-mark">{step.n}</div>
+              <h3>{step.t}</h3>
+              <p>{step.b}</p>
+            </div>
           ))}
-        </ol>
+        </Reveal>
       </Section>
 
       {/* 7. Featured courses and universities */}
