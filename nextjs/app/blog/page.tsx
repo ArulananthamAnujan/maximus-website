@@ -6,6 +6,7 @@ import { photoFor } from "@/lib/data/images";
 import { Section, Eyebrow, H2, Lede } from "@/components/ui";
 import { PostCard } from "@/components/cards";
 import { JsonLd, webPageSchema } from "@/components/Schema";
+import { CtaBand } from "@/components/CtaBand";
 
 const TITLE = "Study Abroad Blog, Guides & News 2027";
 const DESCRIPTION =
@@ -49,6 +50,8 @@ export default function BlogPage() {
           </ul>
         </Section>
       ) : null}
+      <CtaBand source="blog" />
+
     </>
   );
 }

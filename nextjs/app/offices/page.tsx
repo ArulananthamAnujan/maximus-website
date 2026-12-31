@@ -7,6 +7,7 @@ import { PageHero } from "@/components/PageHero";
 import { photoFor } from "@/lib/data/images";
 import { Section, Eyebrow, H2, H3, Button, ArrowRight, Photo } from "@/components/ui";
 import { JsonLd, webPageSchema } from "@/components/Schema";
+import { CtaBand } from "@/components/CtaBand";
 
 const TITLE = "Our Offices: Dhaka, Chattogram, Sylhet";
 const DESCRIPTION =
@@ -71,6 +72,8 @@ export default function OfficesPage() {
           <Button href="/book-counseling" size="lg">Book Counseling <ArrowRight /></Button>
         </div>
       </Section>
+      <CtaBand source="offices" />
+
     </>
   );
 }

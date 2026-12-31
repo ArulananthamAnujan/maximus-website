@@ -16,6 +16,7 @@ import {
 } from "@/components/ui";
 import { CountryEmblem, CourseCard, EventCard, StoryCard, MediaCard, PostCard } from "@/components/cards";
 import { Flag } from "@/components/Flag";
+import { CtaBand } from "@/components/CtaBand";
 import { HeroSearch } from "@/components/HeroSearch";
 import { GeoChip } from "@/components/GeoChip";
 import { LeadForm } from "@/components/LeadForm";
@@ -480,55 +481,7 @@ export default function HomePage() {
       </Section>
 
       {/* 12. CTA band — photograph with an orange wash over it */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-orange-deep via-orange to-orange-deep">
-        <Image
-          src={img.ctaBand}
-          alt=""
-          fill
-          sizes="100vw"
-          className="-z-10 object-cover object-center"
-        />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-orange/88 mix-blend-multiply" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-navy-ink/35" />
-
-        <Container className="py-16 lg:py-20">
-          <div className="grid items-center gap-9 lg:grid-cols-[1fr_0.85fr] lg:gap-14">
-            <div className="text-white">
-              <p className="rule-eyebrow text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-white/85">
-                Free counseling
-              </p>
-              <h2 className="mt-4 text-[1.9rem] font-semibold leading-[1.12] tracking-[-0.025em] sm:text-[2.5rem]">
-                Get Free Counseling Today
-              </h2>
-              <p className="mt-4 max-w-lg text-[1.02rem] leading-7 text-white/90">
-                Leave your number and a counselor will call you within one working day. Bring
-                your results to the session and you will leave with a shortlist, not a brochure.
-              </p>
-              <ul className="mt-6 space-y-2.5 text-[0.94rem] text-white/90">
-                {["No fee for counseling, admission or visa guidance", "Offices in Dhaka, Chattogram and Sylhet", "Office visit or virtual session"].map((t) => (
-                  <li key={t} className="flex items-start gap-2.5">
-                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden className="mt-0.5 shrink-0">
-                      <circle cx="9" cy="9" r="8" fill="rgba(255,255,255,0.28)" />
-                      <path d="m5.6 9.2 2.2 2.2 4.6-4.8" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="rounded-[14px] bg-navy-ink/85 p-6 shadow-[0_24px_60px_-24px_rgba(5,24,40,0.9)] backdrop-blur-sm">
-              <LeadForm
-                fields={["name", "phone", "country"]}
-                cta="Book Counseling"
-                source="home-cta-band"
-                tone="dark"
-                columns={1}
-              />
-            </div>
-          </div>
-        </Container>
-      </section>
+      <CtaBand source="home-cta-band" />
 
       {/* 13. Partners */}
       <Section tone="mist">

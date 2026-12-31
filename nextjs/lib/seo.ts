@@ -29,7 +29,17 @@ export function buildMetadata({
   publishedTime?: string;
   modifiedTime?: string;
 }): Metadata {
-  const fullTitle = `${title} | ${brand.shortName} Education`;
+  /* The plan's window is 50–60 characters for the whole title tag, brand
+     included (p.12). Callers slice their own part to 60 without allowing for
+     the suffix, which pushed course and event titles to 72 and 80. Trim the
+     page's part to what is left, on a word boundary. */
+  const suffix = ` | ${brand.shortName} Education`;
+  const room = 60 - suffix.length;
+  const head =
+    title.length <= room
+      ? title
+      : title.slice(0, room).replace(/[\s—–\-|,:]+\S*$/, "").trim();
+  const fullTitle = `${head}${suffix}`;
   const url = `${SITE_URL}${path === "/" ? "" : path}`;
 
   return {

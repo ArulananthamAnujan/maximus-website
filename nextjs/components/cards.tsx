@@ -40,8 +40,11 @@ export { CountryEmblem } from "./Photo";
 
 export function CourseCard({ course }: { course: Course }) {
   const country = getCountry(course.countrySlug);
+  /* The plan asks the result card itself to carry Enquire Now and Free
+     Counseling (p.10), so the card cannot be one big link — a link inside a
+     link is invalid. The course name is the link instead. */
   return (
-    <LinkCard href={`/find-a-course/${course.slug}`} className="flex h-full flex-col">
+    <article className="group flex h-full flex-col rounded-[12px] border border-line bg-white p-5 shadow-[var(--shadow-card)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]">
       <div className="flex items-start gap-3">
         <span
           aria-hidden
@@ -52,7 +55,14 @@ export function CourseCard({ course }: { course: Course }) {
         </span>
         <div className="min-w-0">
           <p className="truncate text-[0.8rem] text-ink-mute">{course.university}</p>
-          <h3 className="mt-0.5 text-[0.98rem] font-semibold leading-6 text-ink">{course.name}</h3>
+          <h3 className="mt-0.5 text-[0.98rem] font-semibold leading-6 text-ink">
+            <Link
+              href={`/find-a-course/${course.slug}`}
+              className="transition-colors hover:text-navy focus-visible:text-navy"
+            >
+              {course.name}
+            </Link>
+          </h3>
         </div>
       </div>
 
@@ -75,10 +85,21 @@ export function CourseCard({ course }: { course: Course }) {
         <Row label={`Tuition (${course.tuitionYear})`} value={formatTuition(course)} strong />
       </dl>
 
-      <span className="mt-4 inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-navy group-hover:text-sky">
-        View course <ArrowRight />
-      </span>
-    </LinkCard>
+      <div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
+        <Link
+          href={`/find-a-course/${course.slug}#enquire`}
+          className="inline-flex items-center gap-1.5 rounded-[9px] bg-orange px-3.5 py-2 text-[0.82rem] font-semibold text-white transition-colors hover:bg-orange-deep"
+        >
+          Enquire Now
+        </Link>
+        <Link
+          href="/book-counseling"
+          className="inline-flex items-center gap-1.5 rounded-[9px] border border-line px-3.5 py-2 text-[0.82rem] font-semibold text-navy transition-colors hover:border-sky"
+        >
+          Free Counseling
+        </Link>
+      </div>
+    </article>
   );
 }
 

@@ -546,16 +546,19 @@ export function CountryPage({ country: c }: { country: Country }) {
         )}
       </Section>
 
-      {/* 19. Testimonials */}
-      {stories.length ? (
-        <Section>
-          <Eyebrow>Students</Eyebrow>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <H2>What Our {name} Students Say</H2>
-            <Button href="/success-stories" variant="ghost">
-              See All Success Stories <ArrowRight />
-            </Button>
-          </div>
+      {/* 19. Testimonials — the plan asks for this section on every country
+          page (p.8 §19). Where no student from this country has given written
+          consent yet, the section still stands and says so plainly rather
+          than borrowing another country's story or quietly disappearing. */}
+      <Section>
+        <Eyebrow>Students</Eyebrow>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <H2>What Our {name} Students Say</H2>
+          <Button href="/success-stories" variant="ghost">
+            See All Success Stories <ArrowRight />
+          </Button>
+        </div>
+        {stories.length ? (
           <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {stories.map((s) => (
               <li key={s.slug}>
@@ -563,8 +566,25 @@ export function CountryPage({ country: c }: { country: Country }) {
               </li>
             ))}
           </ul>
-        </Section>
-      ) : null}
+        ) : (
+          <Card className="mt-8">
+            <p className="text-[0.97rem] leading-7 text-ink-soft">
+              Every story we publish is a real student who gave us written permission to
+              use their name and result, so this page shows {inSent} stories only once a{" "}
+              {name} student has signed that consent. Ask your counselor about recent{" "}
+              {name} files in your session — they can talk you through cases like yours.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Button href="/success-stories" variant="ghost">
+                Read all success stories <ArrowRight />
+              </Button>
+              <Button href="/book-counseling">
+                Book free counseling <ArrowRight />
+              </Button>
+            </div>
+          </Card>
+        )}
+      </Section>
 
       {/* 20. Why Maximus */}
       <Section tone="navy">

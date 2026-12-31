@@ -27,7 +27,10 @@ export async function generateMetadata({
 
   const country = getCountry(course.countrySlug);
   return buildMetadata({
-    title: `${course.name} — ${course.university}`.slice(0, 60),
+    /* Course name plus destination: it reads the way the search does
+       ("master of data science in canada") and lands inside the plan's
+       50–60 character window once the brand suffix is added. */
+    title: `${course.name} in ${getCountry(course.countrySlug)?.name ?? "Abroad"}`,
     description:
       `${course.name} at ${course.university}, ${course.city}. Entry requirements, intakes, tuition fees and scholarships for Bangladeshi students in ${country?.name ?? ""}.`.slice(0, 155),
     path: `/find-a-course/${course.slug}`,
@@ -150,7 +153,7 @@ export default async function CourseDetailPage({
           </div>
 
           {/* Enquiry form, pre-filled with the course name (plan, p.10) */}
-          <aside className="lg:sticky lg:top-24 lg:self-start">
+          <aside id="enquire" className="scroll-mt-24 lg:sticky lg:top-24 lg:self-start">
             <div className="rounded-[14px] border border-line bg-white p-6 shadow-[var(--shadow-card)]">
               <p className="rule-eyebrow text-[0.76rem] font-semibold uppercase tracking-[0.14em] text-navy">
                 Enquire now

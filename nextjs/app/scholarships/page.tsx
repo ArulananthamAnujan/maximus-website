@@ -7,6 +7,7 @@ import { PageHero } from "@/components/PageHero";
 import { photoFor } from "@/lib/data/images";
 import { Section, Eyebrow, H2, H3, Lede, Button, Card, ArrowRight, Badge } from "@/components/ui";
 import { JsonLd, webPageSchema } from "@/components/Schema";
+import { CtaBand } from "@/components/CtaBand";
 
 const TITLE = "Scholarships to Study Abroad 2027 Guide";
 const DESCRIPTION =
@@ -108,6 +109,8 @@ export default function ScholarshipsPage() {
           <Button href="/book-counseling" size="lg">Check which scholarships you qualify for <ArrowRight /></Button>
         </div>
       </Section>
+      <CtaBand source="scholarships" />
+
     </>
   );
 }

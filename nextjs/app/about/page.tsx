@@ -12,6 +12,7 @@ import {
 } from "@/components/ui";
 import { MediaCard } from "@/components/cards";
 import { JsonLd, webPageSchema } from "@/components/Schema";
+import { CtaBand } from "@/components/CtaBand";
 
 const TITLE = "About Maximus Education & Migration";
 const DESCRIPTION =
@@ -269,6 +270,8 @@ export default function AboutPage() {
           ))}
         </ul>
       </Section>
+      <CtaBand source="about" />
+
     </>
   );
 }

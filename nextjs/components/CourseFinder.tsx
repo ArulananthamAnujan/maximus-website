@@ -7,7 +7,7 @@ import { courses, subjects, tuitionInAud } from "@/lib/data/courses";
 import { countries } from "@/lib/data/countries";
 import { STUDY_LEVELS } from "@/lib/data/types";
 import { CourseCard } from "./cards";
-import { Button, ArrowRight, Card, H3 } from "./ui";
+import { Button, ArrowRight, Card, H2, H3 } from "./ui";
 
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
@@ -197,7 +197,7 @@ export function CourseFinder() {
 
         {/* Side box (plan, p.10) */}
         <Card className="mt-5 bg-sky-soft">
-          <H3>Scholarships for you</H3>
+          <H2 className="text-[1.05rem]">Scholarships for you</H2>
           <p className="mt-2 text-[0.87rem] leading-6 text-ink-soft">
             Government and university awards across all thirteen destinations, with the application
             windows that decide whether you can apply at all.
@@ -232,6 +232,7 @@ export function CourseFinder() {
           </div>
         </div>
 
+        <h2 className="sr-only">Courses matching your search</h2>
         {results.length ? (
           <ul className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {results.map((c) => (

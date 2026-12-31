@@ -7,6 +7,7 @@ import { photoFor } from "@/lib/data/images";
 import { Section, Eyebrow, H2, H3, Lede, Button, Card, ArrowRight } from "@/components/ui";
 import { StoryCard } from "@/components/cards";
 import { JsonLd, webPageSchema } from "@/components/Schema";
+import { CtaBand } from "@/components/CtaBand";
 
 const TITLE = "Student Success Stories & Visa Approvals";
 const DESCRIPTION =
@@ -84,6 +85,8 @@ export default function SuccessStoriesPage() {
           <Button href="/book-counseling" size="lg">Book Counseling <ArrowRight /></Button>
         </div>
       </Section>
+      <CtaBand source="success-stories" />
+
     </>
   );
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { brand, accreditations } from "@/lib/site";
 import { Logo } from "@/components/Logo";
-import { Container, H3, AccreditationRow } from "@/components/ui";
+import { Container, H2, H3, AccreditationRow } from "@/components/ui";
 import { LeadForm } from "@/components/LeadForm";
 
 /**
@@ -62,7 +62,7 @@ export default function FreeAssessmentPage() {
           </div>
 
           <div className="rounded-[16px] border border-line bg-white p-6 shadow-[var(--shadow-lift)] sm:p-7">
-            <H3>Your free eligibility check</H3>
+            <H2 className="text-[1.15rem]">Your free eligibility check</H2>
             <div className="mt-5">
               <LeadForm
                 fields={["name", "phone", "lastDegree", "result", "englishTest", "country", "budget"]}

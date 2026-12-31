@@ -8,6 +8,7 @@ import { Section, Eyebrow, H2, H3, Lede, Card, Badge } from "@/components/ui";
 import { MediaCard } from "@/components/cards";
 import { JsonLd, webPageSchema, newsArticleSchema } from "@/components/Schema";
 import { SITE_URL } from "@/lib/site";
+import { CtaBand } from "@/components/CtaBand";
 
 const TITLE = "Maximus in Media & Press Coverage";
 const DESCRIPTION =
@@ -109,6 +110,8 @@ export default function MediaPage() {
           </dl>
         </Card>
       </Section>
+      <CtaBand source="media" />
+
     </>
   );
 }

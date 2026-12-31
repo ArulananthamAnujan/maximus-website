@@ -10,6 +10,7 @@ import { TrustBar } from "@/components/TrustBar";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Container } from "@/components/ui";
 import { JsonLd, webPageSchema } from "@/components/Schema";
+import { CtaBand } from "@/components/CtaBand";
 
 const TITLE = "Study Abroad Destinations: Compare 2027";
 const DESCRIPTION =
@@ -155,6 +156,8 @@ export default function StudyAbroadPage() {
           </div>
         </Container>
       </section>
+      <CtaBand source="study-abroad" />
+
     </>
   );
 }

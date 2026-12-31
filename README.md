@@ -198,11 +198,25 @@ sheet and PWA install are as p.5 describes.
 - Titles 50–60 characters and descriptions 140–155 characters (`npm run content:check`: 0 issues)
 - Reviewed at 1440px and at 390px
 
+### Checked against the plan
+
+Every run below is a script in `checks/` against the production build:
+
+| Plan | Checks | Result |
+| --- | --- | --- |
+| pp.4-5 Navigation, footer, mobile tab bar, PWA | 43 | pass |
+| p.7 Home page, 14 sections | 36 | pass |
+| p.8 Country template, 22 sections × 13 pages | 351 | pass |
+| pp.9-11 Europe hub, Course Finder, key pages | 114 | pass |
+| pp.12-15 On-page SEO, schema, robots, sitemaps | 304 | 303 pass, 1 deliberate |
+| pp.11,15,17 Technical must-haves | 31 | pass |
+
 ### Known deviations
 
 | Plan item | Status |
 | --- | --- |
 | General Sans font | Substituted with Figtree in both builds — see Design above |
+| Breadcrumbs on /free-assessment | Left off on purpose. p.12 asks for breadcrumbs on inner pages; p.11 says this ad landing page carries no main menu so visitors stay on the form. The page-specific instruction wins |
 | BDT tuition figures | Converted at a dated, clearly flagged indicative rate. Set the real rate before launch |
 | Google reviews on office pages | Placeholder block; connect each office's Google Business Profile |
 | Office, team and media details | Placeholders, labelled on screen |

@@ -15,6 +15,7 @@ import { JumpLinks } from "@/components/JumpLinks";
 import { Accordion } from "@/components/Accordion";
 import { LeadForm } from "@/components/LeadForm";
 import { Reveal } from "@/components/Reveal";
+import { Flag } from "@/components/Flag";
 import { CountryEmblem, EventCard, StoryCard } from "@/components/cards";
 import { JsonLd, webPageSchema, faqSchema } from "@/components/Schema";
 import { countryPhoto, countryGraphic, photoFor } from "@/lib/data/images";
@@ -202,7 +203,10 @@ export default function StudyInEuropePage() {
       {/* 6. One section per country */}
       <Section id="countries">
         <Eyebrow>The seven</Eyebrow>
-        <H2>Every European Destination We Work With</H2>
+        <Lede>
+          Every European destination we work with, with the figures that decide between
+          them. Each one has a full page of its own.
+        </Lede>
         <div className="mt-9 space-y-5">
           {europeanCountries.map((c, i) => (
             <Reveal key={c.slug} delay={i * 0.03}>
@@ -219,10 +223,10 @@ export default function StudyInEuropePage() {
                   <CountryEmblem country={c} graphic={countryGraphic(c.slug)} />
                 </div>
                 <div>
-                  <h3 className="flex items-center gap-2.5 text-[1.2rem] font-semibold tracking-[-0.02em] text-ink">
-                    <span aria-hidden className="text-[1.35rem]">{c.flag}</span>
+                  <h2 className="flex items-center gap-2.5 text-[1.2rem] font-semibold tracking-[-0.02em] text-ink">
+                    <Flag code={c.flag} className="h-[0.95rem]" />
                     Study in {inSentence(c)}
-                  </h3>
+                  </h2>
                   <p className="mt-2 text-[0.91rem] leading-6 text-ink-soft">{c.blurb}</p>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {(c.hubFacts ?? []).map((f) => (
@@ -356,11 +360,12 @@ export default function StudyInEuropePage() {
         </Section>
       ) : null}
 
-      {/* 12. Testimonials */}
-      {europeStories.length ? (
-        <Section>
-          <Eyebrow>Students</Eyebrow>
-          <H2>What Our Europe Students Say</H2>
+      {/* 12. Testimonials — the section stands on its own (plan p.9 §12);
+          with no consented Europe story yet it says so rather than vanishing. */}
+      <Section>
+        <Eyebrow>Students</Eyebrow>
+        <H2>What Our Europe Students Say</H2>
+        {europeStories.length ? (
           <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {europeStories.slice(0, 4).map((s) => (
               <li key={s.slug}>
@@ -368,8 +373,25 @@ export default function StudyInEuropePage() {
               </li>
             ))}
           </ul>
-        </Section>
-      ) : null}
+        ) : (
+          <Card className="mt-8">
+            <p className="text-[0.97rem] leading-7 text-ink-soft">
+              We publish a student's story only once they have given written permission to
+              use their name and result, so Europe stories appear here as those consents
+              come in. Your counselor can talk you through recent European files in your
+              session.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Button href="/success-stories" variant="ghost">
+                Read all success stories <ArrowRight />
+              </Button>
+              <Button href="/book-counseling">
+                Book free counseling <ArrowRight />
+              </Button>
+            </div>
+          </Card>
+        )}
+      </Section>
 
       {/* Why Maximus */}
       <Section tone="navy">

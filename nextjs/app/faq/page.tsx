@@ -6,6 +6,7 @@ import { photoFor } from "@/lib/data/images";
 import { Section, Eyebrow, H2, Button, ArrowRight } from "@/components/ui";
 import { Accordion } from "@/components/Accordion";
 import { JsonLd, webPageSchema, faqSchema } from "@/components/Schema";
+import { CtaBand } from "@/components/CtaBand";
 
 const TITLE = "Study Abroad FAQs: Costs, Visas, IELTS";
 const DESCRIPTION =
@@ -52,6 +53,8 @@ export default function FaqPage() {
           <Button href="/book-counseling" size="lg">Book Counseling <ArrowRight /></Button>
         </div>
       </Section>
+      <CtaBand source="faq" />
+
     </>
   );
 }
