@@ -8,8 +8,13 @@
 # reference; it is no longer what gets deployed.
 #
 # Headers and redirects live in nextjs/next.config.ts so that `next dev`,
-# `next start` and the deployed site all behave the same way. The Next.js
-# runtime is detected and installed by Netlify; it does not belong here.
+# `next start` and the deployed site all behave the same way.
+#
+# The Next.js runtime is declared rather than left to auto-detection. Netlify
+# only auto-detects Next.js at the repository root, and this app is in a
+# subdirectory, so the first deploy ran the build, uploaded all 130 pages, and
+# then served the raw .next folder as if it were a static site — every URL,
+# the home page included, returned 404.
 
 [build]
   base = "nextjs"
@@ -18,3 +23,6 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
