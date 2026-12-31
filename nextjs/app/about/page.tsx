@@ -43,7 +43,7 @@ export default function AboutPage() {
               </p>
               <p>
                 Twelve years later we run offices in Dhaka, Chattogram and Sylhet, and we handle
-                seven destinations end to end. {brand.visaSuccess} students have received their
+                thirteen destinations end to end. {brand.visaSuccess} students have received their
                 visas through us. Many came because a friend told them we had said no to
                 something, and then explained what to do instead.
               </p>
@@ -126,7 +126,7 @@ export default function AboutPage() {
             {
               t: "Goal",
               src: img.goal,
-              b: "Keep the visa success rate high across all seven destinations by saying no to the applications that will not succeed, and preparing the ones that will.",
+              b: "Keep the visa success rate high across all thirteen destinations by saying no to the applications that will not succeed, and preparing the ones that will.",
             },
           ].map((x) => (
             <li key={x.t}>

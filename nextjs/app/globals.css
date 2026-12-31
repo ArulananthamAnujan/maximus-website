@@ -1,40 +1,21 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Self-hosted fonts.
-   Drop the .woff2 files into /public/fonts/ (see README → Fonts).
-   Until they are present the stack falls back to the system UI font,
-   so nothing breaks and nothing blocks first paint.
+   Typefaces.
+   Figtree for the interface, Hind Siliguri for Bangla, loaded from Google
+   Fonts in the document head. The previous build declared @font-face for a
+   self-hosted "General Sans" whose .woff2 files were never added to the
+   project, so every request for them 404'd and the whole site silently fell
+   back to the system UI font. To self-host instead, add the files to
+   public/fonts, restore the @font-face rules and drop the <link> in layout.
    ------------------------------------------------------------------ */
-@font-face {
-  font-family: "General Sans";
-  src: url("/fonts/GeneralSans-Variable.woff2") format("woff2-variations");
-  font-weight: 300 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Hind Siliguri";
-  src: url("/fonts/HindSiliguri-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0980-09FF, U+200C-200D, U+25CC;
-}
-@font-face {
-  font-family: "Hind Siliguri";
-  src: url("/fonts/HindSiliguri-SemiBold.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0980-09FF, U+200C-200D, U+25CC;
-}
 
 @theme {
   /* Brand colours — from the Maximus logo only (plan, p.3) */
   --color-ink: #222222;
   --color-ink-soft: #4a5560;
-  --color-ink-mute: #6b7684;
+  --color-ink-mute: #69747f;
+  --color-orange-ink: #ae4e1c;
   --color-navy: #1c5a8c;
   --color-navy-deep: #15466c;
   --color-navy-ink: #0f3451;
@@ -46,7 +27,7 @@
   --color-mist: #f5f7fa;
   --color-line: #e3e8ee;
 
-  --font-sans: "General Sans", ui-sans-serif, system-ui, -apple-system,
+  --font-sans: "Figtree", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-bangla: "Hind Siliguri", "Noto Sans Bengali", var(--font-sans);
 
@@ -217,4 +198,173 @@ select:disabled {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+
+/* ── Flags ─────────────────────────────────────────────────────────────────
+   Drawn, not typed. Height comes from the call site; width follows the 3:2
+   viewBox. The hairline keeps a white-edged flag (Finland, Japan) from
+   bleeding into a white card. */
+.mxflag {
+  display: inline-block;
+  height: 1em;
+  width: auto;
+  flex: none;
+  vertical-align: -0.12em;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+}
+
+/* ── Fixes carried over from the review build ──────────────────────────────
+   Each of these was a visible defect, not a preference. */
+
+/* A flag inside an inline-flex pill sat flush against the label, because flex
+   discards the whitespace between its children: "[flag]New Zealand". */
+.mx-pill,
+[data-pill] {
+  gap: 6px;
+}
+
+/* Grid and flex items are min-width:auto by default, so a single child that
+   refuses to shrink — a course card, an office address — widens its whole
+   track and pushes the page sideways on a phone. This was the 36px of
+   horizontal scroll on the Course Finder. */
+[class*="grid"] > *,
+[class*="flex"] > * {
+  min-width: 0;
+}
+.mx-g2 > *,
+.mx-g3 > *,
+.mx-g4 > *,
+.mx-split > * {
+  overflow-wrap: anywhere;
+}
+
+/* A card built from <a> and <span> computed display:inline on its thumbnail,
+   where aspect-ratio, overflow and height do not apply, so the media and news
+   cards showed the photograph and nothing else. */
+.mx-thumb,
+.mx-mbody,
+.mx-nbody {
+  display: block;
+}
+.mx-thumb {
+  position: relative;
+  overflow: hidden;
+}
+.mx-thumb img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* An HTML height attribute outranks a CSS aspect-ratio, which squashed every
+   photograph that carried intrinsic dimensions. */
+img {
+  height: auto;
+}
+
+/* A horizontally scrolling rail cut off dead square at the edge and read as
+   broken rather than as more-to-come. */
+.mx-rail-x {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--fade-l, 0px),
+    #000 calc(100% - var(--fade-r, 24px)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--fade-l, 0px),
+    #000 calc(100% - var(--fade-r, 24px)),
+    transparent 100%
+  );
+}
+
+
+/* ── Opening: the departures board ────────────────────────────────────── */
+/* Hidden until the head script decides it should play, so a returning
+   visitor never sees it flash and a slow script never blocks the page. */
+.intro{display:none}
+.mx-intro .intro{position:fixed;inset:0;z-index:4000;display:grid;place-items:center;overflow:hidden;
+  --amber:#F2B544;--ease:cubic-bezier(.16,1,.3,1);
+  --fcw:clamp(11px,2.3vw,19px);--fch:clamp(19px,3.7vw,29px);--fcg:clamp(10px,3vw,30px)}
+.fx-bg{position:absolute;inset:0;background:
+  radial-gradient(120% 90% at 50% 26%,#11324F 0%,#081E33 48%,#030D17 100%);
+  transition:clip-path 1s var(--ease) .15s}
+.fx-bg::after{content:"";position:absolute;inset:0;opacity:.3;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E")}
+
+.fx-wrap{position:relative;z-index:2;width:min(92vw,840px)}
+
+.fx-top{display:flex;align-items:center;gap:12px;margin-bottom:18px;
+  opacity:0;animation:fxUp .9s var(--ease) .1s forwards}
+.fx-mark{width:30px;height:auto;flex:none}
+.fx-brand{font-family:var(--font-sans);font-weight:700;color:#fff;letter-spacing:.26em;font-size:.95rem}
+.fx-dot{width:5px;height:5px;border-radius:50%;background:var(--amber);flex:none}
+.fx-dep b{font-weight:inherit}
+.fx-dep{font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.fx-apt{margin-left:auto;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.38)}
+@keyframes fxUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.fx-board{background:linear-gradient(180deg,#0B1620,#070F17);border-radius:10px;padding:16px 18px 18px;
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.07);
+  opacity:0;animation:fxUp 1s var(--ease) .2s forwards}
+.fx-cols,.fx-row{display:grid;grid-template-columns:1fr auto auto;gap:var(--fcg);align-items:center}
+.fx-cols{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.3);padding-bottom:11px;margin-bottom:12px;
+  border-bottom:1px solid rgba(255,255,255,.1)}
+.fx-cols span:nth-child(2),.fx-cols span:nth-child(3){text-align:left}
+.fx-row{padding:5px 0}
+.fx-row+.fx-row{border-top:1px solid rgba(255,255,255,.05)}
+
+/* one flap cell per character */
+.fx-g{display:flex;gap:2px;white-space:nowrap}
+.fx-c{position:relative;width:var(--fcw);height:var(--fch);flex:none;
+  background:#131C25;border-radius:2px;overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.5)}
+.fx-c i{display:block;font-style:normal;text-align:center;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;
+  font-size:calc(var(--fcw) * .88);line-height:var(--fch);
+  color:#DCE6EE;will-change:transform}
+.fx-c::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;
+  background:rgba(0,0,0,.55);pointer-events:none}
+.fx-c.flip i{animation:flap .11s ease-out}
+@keyframes flap{from{transform:translateY(-46%) scaleY(.35);opacity:.55}to{transform:none;opacity:1}}
+/* the visitor's own row */
+.fx-row.mine .fx-c{background:#1B2432}
+.fx-row.mine .fx-c i{color:var(--amber)}
+.fx-row.mine .fx-g:last-child .fx-c i{color:#7CE0A3}
+
+.fx-line{margin:22px 0 0;text-align:center;font-family:var(--font-sans);font-style:italic;font-weight:400;
+  color:rgba(255,255,255,.9);font-size:clamp(1rem,2.4vw,1.35rem);
+  opacity:0;animation:fxUp 1.2s var(--ease) 2.1s forwards}
+
+.fx-skip{position:absolute;right:30px;bottom:28px;z-index:3;background:none;border:0;
+  color:rgba(255,255,255,.4);font:600 .72rem/1 var(--font-sans);letter-spacing:.22em;text-transform:uppercase;
+  padding:10px 4px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.18);
+  opacity:0;animation:fxUp .8s var(--ease) .9s forwards;transition:color .25s}
+.fx-skip:hover{color:#fff;border-bottom-color:var(--amber)}
+
+.intro.go .fx-wrap{opacity:0;transform:translateY(-18px);
+  transition:opacity .55s ease,transform .9s var(--ease)}
+.intro.go .fx-skip{opacity:0;transition:opacity .4s ease}
+.intro.go .fx-bg{clip-path:inset(50% 0 50% 0)}
+.intro.done{display:none}
+body.intro-on{overflow:hidden}
+
+@media(max-width:620px){
+  .intro{--fcw:clamp(9px,2.9vw,12px);--fch:clamp(16px,4.8vw,21px);--fcg:10px}
+  .fx-dep b{display:none}
+  .fx-top{gap:9px}
+  .fx-cols,.fx-row{grid-template-columns:1fr auto}
+  .fx-cols span:nth-child(2),.fx-g:nth-child(2){display:none}
+  .fx-apt{display:none}
+  .fx-dep{font-size:.62rem}
+  .fx-board{padding:13px 10px 14px}
+  .fx-skip{right:50%;transform:translateX(50%);bottom:30px}
 }

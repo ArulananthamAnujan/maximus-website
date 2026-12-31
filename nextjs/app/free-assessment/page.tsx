@@ -32,7 +32,7 @@ export default function FreeAssessmentPage() {
               Check Your Study Abroad Eligibility in 2 Minutes
             </h1>
             <p className="mt-4 text-[1rem] leading-7 text-ink-soft">
-              Six questions. We tell you which of our seven destinations your results and budget
+              Six questions. We tell you which of our thirteen destinations your results and budget
               actually qualify for, and which to leave off the list.
             </p>
 

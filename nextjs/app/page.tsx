@@ -108,7 +108,7 @@ export default function HomePage() {
             {[
               {
                 t: "Find the right course for you",
-                b: "Search 80 programs across seven destinations by level, subject, intake and fee.",
+                b: "Search 80 programs across thirteen destinations by level, subject, intake and fee.",
                 href: "/find-a-course",
                 cta: "Explore courses",
                 src: img.people[0],
@@ -506,7 +506,7 @@ export default function HomePage() {
         <Eyebrow>Partners</Eyebrow>
         <H2>Our Partner Universities</H2>
         <Lede>
-          Institutions we work with directly across our seven destinations.
+          Institutions we work with directly across our thirteen destinations.
         </Lede>
 
         <ul className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">

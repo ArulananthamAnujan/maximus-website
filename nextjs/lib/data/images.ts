@@ -1,91 +1,69 @@
 /**
  * Photography.
  *
- * These are the real photographs already on the Maximus CMS, reused here so
- * the rebuild is photography-led the way the current site is, rather than
- * sitting behind placeholders until a photo shoot happens.
- *
- * They are served straight from cms.maximuseducation.com.au and optimized by
- * this site's own next/image (the host is allowed in next.config.ts). Before
- * launch, decide whether to keep the CMS as the image host or move the files
- * into this project — see README, "Photography".
+ * The real photographs from the Maximus CMS, copied into this project and
+ * served from /img. They used to be hot-linked from cms.maximuseducation.com.au,
+ * which made every page depend on a second host staying up and put the images
+ * outside this site's own caching and deploy. Replace a file in public/img to
+ * change a photograph; the paths below do not move.
  */
-
-const CMS = "https://cms.maximuseducation.com.au/admin/uploads/page";
-const HOME = `${CMS}/maximus-education-and-migration`;
-const ABOUT = `${CMS}/about-us`;
 
 export const img = {
   /** Full-bleed hero photograph behind the home page headline. */
-  hero: `${HOME}/1724137772HP7eU.jpg`,
+  hero: "/img/hero.jpg",
   /** Background of the "Get Free Counseling Today" band. */
-  ctaBand: `${HOME}/1725531561IBxub.jpg`,
+  ctaBand: "/img/cta.jpg",
 
   /** Country photographs that exist today. */
   country: {
-    "study-in-malaysia": `${HOME}/1725531586PwXwJ.jpg`,
-    "study-in-australia": `${HOME}/1725531619lLQgz.jpg`,
-    "study-in-uk": `${HOME}/172553163079iym.jpg`,
+    "study-in-malaysia": "/img/malaysia.jpg",
+    "study-in-australia": "/img/australia.jpg",
+    "study-in-uk": "/img/uk.jpg",
   } as Record<string, string>,
 
   /**
-   * The flag / emblem graphics that sit on the destination cards on the
-   * current site. Countries without one fall back to the emoji flag.
+   * Emblem graphics once sat on the destination cards. Every flag on the site
+   * is now drawn as SVG (lib/flags.ts), which renders the same in every
+   * browser, so there is nothing to fetch. Left in place because a country
+   * may still want a crest of its own here one day.
    */
-  countryGraphic: {
-    "study-in-malaysia": `${HOME}/1724046397vd7XR.svg`,
-    "study-in-australia": `${HOME}/1724046264PrrJ3.svg`,
-    "study-in-uk": `${HOME}/1724680237iq2ky.png`,
-  } as Record<string, string | undefined>,
+  countryGraphic: {} as Record<string, string | undefined>,
 
   /**
    * Students, offices and counseling sessions. Not tied to any one country,
    * so they stand in wherever a specific photograph does not exist yet.
    */
   people: [
-    `${HOME}/1725532471gOJbJ.jpg`,
-    `${HOME}/1725532471lqDoh.jpg`,
-    `${HOME}/1725532471DmKo1.jpg`,
-    `${HOME}/1725532471F3OVa.jpg`,
-    `${ABOUT}/1725535453NmzSa.jpg`,
-    `${ABOUT}/17255354531bttR.jpg`,
-    `${ABOUT}/1725535453VU6E5.jpg`,
-    `${ABOUT}/17255354535KLal.jpg`,
+    "/img/people1.jpg", "/img/people2.jpg", "/img/people3.jpg", "/img/people4.jpg",
+    "/img/office1.jpg", "/img/office2.jpg", "/img/office3.jpg", "/img/office4.jpg",
   ],
 
   /** The four-photo row on About. */
   aboutGallery: [
-    `${ABOUT}/1725535453NmzSa.jpg`,
-    `${ABOUT}/17255354531bttR.jpg`,
-    `${ABOUT}/1725535453VU6E5.jpg`,
-    `${ABOUT}/17255354535KLal.jpg`,
+    "/img/office1.jpg", "/img/office2.jpg", "/img/office3.jpg", "/img/office4.jpg",
   ],
 
   /** Mission / Vision / Goal cards on About. */
-  mission: `${ABOUT}/1725537463dy74p.jpg`,
-  vision: `${ABOUT}/1725537475zR8HF.jpg`,
-  goal: `${ABOUT}/1725537485USpgi.jpg`,
+  mission: "/img/mission.jpg",
+  vision: "/img/vision.jpg",
+  goal: "/img/goal.jpg",
 
   /** Director's portrait for the welcome message. */
-  director: `${ABOUT}/1726046929PwuwQ.png`,
+  director: "/img/director.png",
 
-  /** Student avatars on the testimonial cards. */
-  avatars: {
-    "rashika-caldera": `${HOME}/17255316638eqma.svg`,
-    "faisal-murshed": `${HOME}/1725531677tgHsb.svg`,
-    "fazilatun-nesa-fizma": `${HOME}/1725531730aBZDn.svg`,
-    "tamim-nur-rahman": `${HOME}/17255316998aFsR.svg`,
-    "alim-gharami": `${HOME}/1725531708A6XLV.svg`,
-  } as Record<string, string>,
+  /**
+   * Student portraits. The CMS held generic silhouettes rather than real
+   * photographs, so the cards draw the student's initials instead, which at
+   * least says who is speaking. Add a real portrait here and it takes over.
+   */
+  avatars: {} as Record<string, string | undefined>,
 };
 
-/** The 16 partner institution logos already on the CMS. */
-export const partnerLogos: string[] = [
-  "1725533181RsiXi", "1725533181n4jO6", "17255331819L2cY", "1725533181jkv1X",
-  "1725533181B3nzZ", "1725533188tNbKz", "17255331888ZYIo", "1725533188Wdb8G",
-  "1725533188wfMUS", "1725533188xsnoL", "1725533198oC5e3", "172553319873uSk",
-  "1725533198U66Vb", "1725533198ATshN", "17255331980VE3V", "1725533202BIPwd",
-].map((id) => `${HOME}/${id}.png`);
+/** The 16 partner institution logos. */
+export const partnerLogos: string[] = Array.from(
+  { length: 16 },
+  (_, i) => `/img/partner-${String(i).padStart(2, "0")}.png`
+);
 
 /**
  * A photograph for any country card: the real one where it exists, otherwise

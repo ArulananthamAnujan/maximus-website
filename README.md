@@ -7,21 +7,32 @@ This repository holds two things:
 
 | Folder | What it is | Who it's for |
 | --- | --- | --- |
-| **`/` (root)** | A self-contained static build of the whole site. Open `index.html` and every page works — no build step, no server. | Anyone who wants to **look at it** |
-| **`/nextjs`** | The production Next.js 16 codebase: 126 statically exported routes, TypeScript, Tailwind v4. | Whoever **ships it** |
+| **`/nextjs`** | **The site.** Next.js 16, 140 statically generated routes, TypeScript, Tailwind v4. This is what Netlify deploys. | Whoever **ships it** |
+| **`/` (root)** | A single-file review build: the whole site as one hash-routed page, no build step, no server. A design reference only — it has no real URLs. | Anyone who wants to **flip through it** |
 
 ---
 
 ## Look at it
 
-**Live preview:** _(enable GitHub Pages → Settings → Pages → Deploy from branch → `main` / root)_
+**Deployed by Netlify** from `/nextjs` on every push to `main` — see `netlify.toml`.
 
-Or locally — no install needed:
+Run the real site locally:
+
+```bash
+cd nextjs && npm install && npm run build && npm start
+# open http://localhost:3000
+```
+
+Or flip through the review build, which needs nothing installed:
 
 ```bash
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
+
+> The review build used to be what Netlify deployed. It looked right but served
+> one page, so all 121 URLs in the sitemaps returned 404 — on a plan this
+> dependent on search, that was the whole game. Netlify now builds `/nextjs`.
 
 Navigation uses hash routes, so every page is reachable from one file:
 `#study-in-canada`, `#find-a-course`, `#study-in-europe`, `#office-banani-dhaka`, and so on.
@@ -80,11 +91,24 @@ Palette, type and card radius come from plan p.3:
 | Alternate section background | `#F5F7FA` |
 | Card radius | 12px |
 
-**Fonts.** The plan asks for **General Sans + Hind Siliguri**. The Next.js build
-self-hosts both, as plan p.11 specifies. General Sans is a Fontshare font and
-cannot be loaded inside the static preview's content policy, so the preview uses
-**Figtree** as a stand-in behind the `--display` / `--body` variables — swapping
-in self-hosted General Sans is a one-line change in `index.html`.
+**Fonts.** The plan asks for **General Sans + Hind Siliguri** (p.11). General Sans
+is a Fontshare font whose files are not redistributable here, so both builds use
+**Figtree** with Hind Siliguri for Bangla, loaded from Google Fonts. The Next.js
+build previously declared `@font-face` for a self-hosted General Sans whose
+`.woff2` files were never added, so every request for them 404'd and the site
+silently fell back to the system UI font. To self-host properly: drop the files
+into `nextjs/public/fonts`, restore the `@font-face` rules in `globals.css` and
+remove the Google Fonts `<link>` in `app/layout.tsx`.
+
+**Flags** are drawn as SVG (`nextjs/lib/flags.ts`), not emoji: emoji flags fall
+back to bare letter pairs — "CA", "KR" — on Windows and several Android builds.
+None of the art uses an SVG id, because duplicate ids made every copy of a flag
+resolve to the first one in the document and rendered the UK, Australia and New
+Zealand badges blank.
+
+**Photography** is served from `nextjs/public/img`. It used to be hot-linked
+from `cms.maximuseducation.com.au`, which put every image on a second host,
+outside this site's caching and deploys.
 
 Photography-led, as the previous site was: full-bleed photographic heroes, a bento grid of
 destinations, scroll reveals, counting statistics, a scrolling partner-logo marquee and an
@@ -178,7 +202,7 @@ sheet and PWA install are as p.5 describes.
 
 | Plan item | Status |
 | --- | --- |
-| General Sans font | Self-hosted in the Next.js build. The static preview substitutes Figtree — see Design above |
+| General Sans font | Substituted with Figtree in both builds — see Design above |
 | BDT tuition figures | Converted at a dated, clearly flagged indicative rate. Set the real rate before launch |
 | Google reviews on office pages | Placeholder block; connect each office's Google Business Profile |
 | Office, team and media details | Placeholders, labelled on screen |

@@ -19,6 +19,7 @@ import { Reveal } from "./Reveal";
 import { CourseCard, EventCard, StoryCard } from "./cards";
 import { countryPhoto, photoFor } from "@/lib/data/images";
 import Image from "next/image";
+import { Flag } from "@/components/Flag";
 
 /**
  * The 22-section country page template (plan, p.8). All 13 country pages
@@ -120,7 +121,7 @@ export function CountryPage({ country: c }: { country: Country }) {
           <div className="mt-6 grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
             <div>
               <p className="flex items-center gap-2.5 text-[0.88rem] font-medium text-white/85">
-                <span aria-hidden className="text-[1.6rem] leading-none">{c.flag}</span>
+                <Flag code={c.flag} className="h-[1.1rem] shrink-0" />
                 Study in {inSent} from Bangladesh
               </p>
               <h1 className="mt-3 text-[1.9rem] font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[2.6rem] lg:text-[3rem]">
@@ -631,7 +632,7 @@ export function CountryPage({ country: c }: { country: Country }) {
                   className="group flex items-center justify-between gap-3 rounded-[12px] border border-line bg-white px-4 py-4 transition-all hover:-translate-y-0.5 hover:border-sky hover:shadow-[var(--shadow-card)]"
                 >
                   <span className="flex items-center gap-2.5 text-[0.93rem] font-medium text-ink">
-                    <span aria-hidden className="text-[1.15rem]">{o.flag}</span>
+                    <Flag code={o.flag} className="h-[0.85rem] shrink-0" />
                     Study in {o.theName ?? o.name}
                   </span>
                   <ArrowRight className="shrink-0 text-ink-mute transition-colors group-hover:text-sky" />

@@ -1,48 +1,20 @@
-# Netlify: connect this repo and it deploys with no further setup.
+# Netlify builds the real site: the Next.js app in /nextjs, which renders
+# 134 pages at their own URLs.
 #
-# The static site lives at the repository root, with the Next.js source in
-# /nextjs and the brief in /docs. The build copies only the site itself into
-# _site, so the source folders are never published.
+# It used to publish the hash-routed review build at the repository root
+# instead. That looked right but served a single page, so every URL in the
+# sitemaps — 121 of them — returned 404, which for a plan this dependent on
+# search was the whole game. The review build stays in the repo as the design
+# reference; it is no longer what gets deployed.
+#
+# Headers and redirects live in nextjs/next.config.ts so that `next dev`,
+# `next start` and the deployed site all behave the same way. The Next.js
+# runtime is detected and installed by Netlify; it does not belong here.
 
 [build]
-  publish = "_site"
-  command = """
-    mkdir -p _site && \
-    cp index.html app.js data.js content.js flags.js pages.css _site/ && \
-    cp robots.txt llms.txt manifest.webmanifest _site/ && \
-    cp ./*.xml _site/ && \
-    cp -r img _site/img
-  """
+  base = "nextjs"
+  command = "npm run build"
+  publish = ".next"
 
-# Hashed asset names are not in use yet, so HTML and data stay revalidated
-# while images, which are content-addressed by filename, can be cached hard.
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-    X-Frame-Options = "SAMEORIGIN"
-
-[[headers]]
-  for = "/img/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-
-[[headers]]
-  for = "/*.html"
-  [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
-
-# The old site's URLs, kept alive (plan p.15). 301, not 308.
-[[redirects]]
-  from = "/study-in-newzealand"
-  to = "/#study-in-new-zealand"
-  status = 301
-[[redirects]]
-  from = "/contact-us"
-  to = "/#contact"
-  status = 301
-[[redirects]]
-  from = "/about-us"
-  to = "/#about-us"
-  status = 301
+[build.environment]
+  NODE_VERSION = "22"

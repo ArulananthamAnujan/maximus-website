@@ -30,7 +30,7 @@ export const services = [
     slug: "scholarship-support",
     title: "Scholarship Support",
     short: "Finding the awards you qualify for and preparing the application properly.",
-    body: "Most students miss scholarships because of deadlines, not because of grades. We track the windows for government and university awards across all seven destinations, tell you which ones you can realistically win, and help you prepare the documents in time.",
+    body: "Most students miss scholarships because of deadlines, not because of grades. We track the windows for government and university awards across all thirteen destinations, tell you which ones you can realistically win, and help you prepare the documents in time.",
   },
   {
     slug: "visa-application-guidance",
@@ -262,9 +262,9 @@ export const siteFaqs: { group: string; items: Faq[] }[] = [
   {
     group: "About Maximus",
     items: [
-      { q: "How long has Maximus been operating?", a: "Since 2014, with 3,100 visa successes across seven destinations." },
+      { q: "How long has Maximus been operating?", a: "Since 2014, with 3,100 visa successes across thirteen destinations." },
       { q: "Which accreditations do you hold?", a: "FADCAB, ASIC (Australian Securities & Investments Commission), QEAC Australia and ISANA, and we have a Registered Migration Agent on staff." },
-      { q: "Do you only work with certain universities?", a: "We work with partner institutions across all seven destinations, and we will tell you when the right option for you is one we do not represent." },
+      { q: "Do you only work with certain universities?", a: "We work with partner institutions across all thirteen destinations, and we will tell you when the right option for you is one we do not represent." },
       { q: "Can I book an online session instead of visiting an office?", a: "Yes. Choose virtual counseling on the booking form and a counselor will call you at the time you pick." },
     ],
   },

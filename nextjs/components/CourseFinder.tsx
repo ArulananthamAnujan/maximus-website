@@ -159,7 +159,7 @@ export function CourseFinder() {
   return (
     <div className="grid gap-8 lg:grid-cols-[17rem_1fr] lg:gap-10">
       {/* Filters */}
-      <div>
+      <div className="min-w-0">
         <form
           onSubmit={(e) => e.preventDefault()}
           role="search"
@@ -199,7 +199,7 @@ export function CourseFinder() {
         <Card className="mt-5 bg-sky-soft">
           <H3>Scholarships for you</H3>
           <p className="mt-2 text-[0.87rem] leading-6 text-ink-soft">
-            Government and university awards across all seven destinations, with the application
+            Government and university awards across all thirteen destinations, with the application
             windows that decide whether you can apply at all.
           </p>
           <div className="mt-4">
@@ -211,7 +211,7 @@ export function CourseFinder() {
       </div>
 
       {/* Results */}
-      <div>
+      <div className="min-w-0">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
           <p className="text-[0.92rem] text-ink-soft" aria-live="polite">
             <span className="font-semibold text-ink">{results.length}</span>{" "}

@@ -29,7 +29,7 @@ export default function FindACoursePage() {
             Find Your Course Abroad
           </h1>
           <p className="mt-3 max-w-2xl text-[1rem] leading-7 text-ink-soft">
-            {courses.length} programs across our seven destinations, with the entry requirement,
+            {courses.length} programs across our thirteen destinations, with the entry requirement,
             next intake and tuition fee on every card. Our counselors work with more than this
             list holds, so ask if you cannot find what you want.
           </p>

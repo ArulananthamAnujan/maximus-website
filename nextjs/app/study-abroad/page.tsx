@@ -33,7 +33,7 @@ export default function StudyAbroadPage() {
             Compare Study Abroad Destinations
           </h1>
           <p className="mt-4 max-w-2xl text-[1rem] leading-7 text-white/75">
-            Thirteen countries across seven destinations. Each one has different fees, different
+            Thirteen destinations across four continents. Each one has different fees, different
             work rights and a different visa. Start with the comparison table, then open the
             country page for the detail and the official sources.
           </p>

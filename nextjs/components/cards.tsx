@@ -5,6 +5,7 @@ import { formatTuition } from "@/lib/data/courses";
 import { ArrowRight, Avatar, Badge, LinkCard, Photo } from "./ui";
 import { CountryEmblem } from "./Photo";
 import { countryPhoto, countryGraphic, photoFor } from "@/lib/data/images";
+import { Flag } from "@/components/Flag";
 
 /* ---------------- Country ---------------- */
 
@@ -58,7 +59,7 @@ export function CourseCard({ course }: { course: Course }) {
       <div className="mt-3.5 flex flex-wrap gap-1.5">
         <Badge>{course.level}</Badge>
         <Badge tone="line">
-          <span aria-hidden className="mr-1">{country?.flag}</span>
+          {country ? <Flag code={country.flag} className="mr-1 h-[0.72rem]" /> : null}
           {course.city}, {country?.name}
         </Badge>
         {course.scholarshipAvailable ? <Badge tone="orange">Scholarship</Badge> : null}
@@ -174,7 +175,7 @@ export function StoryCard({ story }: { story: SuccessStory }) {
       <footer className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-3.5">
         {country ? (
           <Badge tone="line">
-            <span aria-hidden className="mr-1">{country.flag}</span>
+            <Flag code={country.flag} className="mr-1 h-[0.72rem]" />
             {country.name}
           </Badge>
         ) : null}

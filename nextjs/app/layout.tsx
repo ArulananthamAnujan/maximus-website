@@ -5,6 +5,7 @@ import { MobileTabBar } from "@/components/MobileTabBar";
 import { Footer } from "@/components/Footer";
 import { JsonLd, organizationSchema, webSiteSchema } from "@/components/Schema";
 import { Analytics } from "@/components/Analytics";
+import Intro from "@/components/Intro";
 import { SITE_URL, brand } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -31,7 +32,25 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+        {/* Decides before first paint whether the opening plays, so a
+            returning visitor never sees it flash and a page with slow or
+            disabled JavaScript is never covered by it. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(!sessionStorage.getItem('mx-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('mx-intro','1');document.documentElement.className+=' mx-intro';document.addEventListener('DOMContentLoaded',function(){document.body.classList.add('intro-on')})}}catch(e){}",
+          }}
+        />
+      </head>
       <body>
+        <Intro />
         <JsonLd data={[organizationSchema(), webSiteSchema()]} />
         <a
           href="#main"

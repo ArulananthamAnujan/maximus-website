@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { countryMenu } from "@/lib/site";
+import { Flag } from "@/components/Flag";
 
 /**
  * App-style bottom tab bar (plan, p.5). The 5 header items move here on
@@ -59,9 +60,7 @@ export function MobileTabBar() {
                     data-tap
                     className="flex items-center gap-2.5 rounded-[12px] border border-line bg-white px-3.5 py-3 text-[0.9rem] font-medium text-ink transition-colors active:bg-sky-soft"
                   >
-                    <span aria-hidden className="text-[1.15rem]">
-                      {flags[c.href] ?? "🌍"}
-                    </span>
+                    <Flag code={flags[c.href] ?? ""} className="h-[0.85rem] shrink-0" />
                     {c.label}
                   </Link>
                 </li>

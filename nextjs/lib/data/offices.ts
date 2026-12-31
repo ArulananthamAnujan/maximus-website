@@ -67,7 +67,7 @@ export const offices: Office[] = [
     ],
     faqs: [
       { q: "Do you open in the evening?", a: "Yes, until 7:00pm six days a week. Evening slots are the busiest, so book ahead if you can only come after class." },
-      { q: "Which destinations does this office handle?", a: "All seven. Specialist counselors for Canada, Europe, Malaysia and South Korea sit here, and Australia files are reviewed with the Banani team." },
+      { q: "Which destinations does this office handle?", a: "All thirteen. Specialist counselors for Canada, Europe, Malaysia and South Korea sit here, and Australia files are reviewed with the Banani team." },
       { q: "Can I submit documents here for a file started at another branch?", a: "Yes. Your file is shared across offices, so you can hand documents to whichever branch is convenient." },
     ],
   },

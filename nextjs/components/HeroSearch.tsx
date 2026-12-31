@@ -23,7 +23,7 @@ export function HeroSearch() {
   }
 
   const sel =
-    "w-full appearance-none rounded-[10px] border border-line bg-white px-3.5 py-3 text-[0.9rem] text-ink outline-none transition-colors focus:border-sky";
+    "w-full appearance-none rounded-[10px] border border-line bg-white px-3 py-3 text-[0.88rem] text-ink outline-none transition-colors focus:border-sky";
 
   return (
     <form
@@ -33,7 +33,7 @@ export function HeroSearch() {
       <p className="mb-3 text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-navy">
         Find your course
       </p>
-      <div className="grid gap-2.5 sm:grid-cols-3">
+      <div className="grid gap-2.5 sm:grid-cols-2">
         <label className="sr-only" htmlFor="hero-destination">Destination</label>
         <select id="hero-destination" className={sel} value={destination} onChange={(e) => setDestination(e.target.value)}>
           <option value="">Any destination</option>
@@ -51,7 +51,7 @@ export function HeroSearch() {
         </select>
 
         <label className="sr-only" htmlFor="hero-subject">Subject</label>
-        <select id="hero-subject" className={sel} value={subject} onChange={(e) => setSubject(e.target.value)}>
+        <select id="hero-subject" className={`${sel} sm:col-span-2`} value={subject} onChange={(e) => setSubject(e.target.value)}>
           <option value="">Any subject</option>
           {subjects.map((s) => (
             <option key={s} value={s}>{s}</option>

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { Flag } from "@/components/Flag";
 
 /* ----------------------------------------------------------------
    Photo
@@ -187,9 +188,7 @@ export function CountryEmblem({
           />
         </span>
       ) : (
-        <span aria-hidden className="text-[1.35rem] leading-none">
-          {country.flag}
-        </span>
+        <Flag code={country.flag} className="h-[0.95rem]" />
       )}
     </span>
   );
