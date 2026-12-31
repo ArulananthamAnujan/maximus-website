@@ -11,6 +11,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Container } from "@/components/ui";
 import { JsonLd, webPageSchema } from "@/components/Schema";
 import { CtaBand } from "@/components/CtaBand";
+import { Flag } from "@/components/Flag";
 
 const TITLE = "Study Abroad Destinations: Compare 2027";
 const DESCRIPTION =
@@ -70,7 +71,7 @@ export default function StudyAbroadPage() {
                 <tr key={c.slug} className="align-top">
                   <th scope="row" className="px-4 py-4 font-semibold text-navy">
                     <Link href={`/${c.slug}`} className="hover:underline">
-                      <span aria-hidden className="mr-1.5">{c.flag}</span>
+                      <Flag code={c.flag} className="mr-1.5 h-[0.72rem]" />
                       {c.name}
                     </Link>
                     {c.region === "europe" ? (
@@ -126,7 +127,7 @@ export default function StudyAbroadPage() {
                 className="group flex h-full flex-col rounded-[12px] border border-line bg-white px-5 py-5 transition-all hover:-translate-y-0.5 hover:border-sky hover:shadow-[var(--shadow-card)]"
               >
                 <H3 className="flex items-center gap-2.5">
-                  <span aria-hidden className="text-[1.2rem]">{c.flag}</span>
+                  <Flag code={c.flag} className="h-[0.88rem]" />
                   Study in {inSentence(c)}
                 </H3>
                 <p className="mt-2 flex-1 text-[0.86rem] leading-6 text-ink-soft">{c.blurb}</p>

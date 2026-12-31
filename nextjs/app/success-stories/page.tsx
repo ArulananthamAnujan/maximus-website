@@ -8,6 +8,7 @@ import { Section, Eyebrow, H2, H3, Lede, Button, Card, ArrowRight } from "@/comp
 import { StoryCard } from "@/components/cards";
 import { JsonLd, webPageSchema } from "@/components/Schema";
 import { CtaBand } from "@/components/CtaBand";
+import { Flag } from "@/components/Flag";
 
 const TITLE = "Student Success Stories & Visa Approvals";
 const DESCRIPTION =
@@ -46,7 +47,7 @@ export default function SuccessStoriesPage() {
             <Section key={g.country.slug} tone="mist">
               <Eyebrow>{g.country.name}</Eyebrow>
               <H2>
-                <span aria-hidden className="mr-2">{g.country.flag}</span>
+                <Flag code={g.country.flag} className="mr-2 h-[0.8rem]" />
                 {g.country.name} Students
               </H2>
               <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

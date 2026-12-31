@@ -97,7 +97,7 @@ export default function StudyInEuropePage() {
           <div className="mt-6 grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
             <div>
               <p className="flex items-center gap-2.5 text-[0.88rem] font-medium text-white/85">
-                <span aria-hidden className="text-[1.6rem] leading-none">🇪🇺</span>
+                <Flag code="EU" className="h-[1.1rem] shrink-0" />
                 Seven countries, one application season
               </p>
               <h1 className="mt-3 text-[1.9rem] font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[2.6rem] lg:text-[3rem]">
@@ -179,7 +179,7 @@ export default function StudyInEuropePage() {
                 <tr key={c.slug} className="align-top">
                   <th scope="row" className="px-4 py-4 font-semibold text-navy">
                     <Link href={`/${c.slug}`} className="hover:underline">
-                      <span aria-hidden className="mr-1.5">{c.flag}</span>
+                      <Flag code={c.flag} className="mr-1.5 h-[0.72rem]" />
                       {c.name}
                     </Link>
                   </th>

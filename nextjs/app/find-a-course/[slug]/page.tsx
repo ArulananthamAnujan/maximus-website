@@ -11,6 +11,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { LeadForm } from "@/components/LeadForm";
 import { CourseCard } from "@/components/cards";
 import { JsonLd, courseSchema, webPageSchema } from "@/components/Schema";
+import { Flag } from "@/components/Flag";
 
 export function generateStaticParams() {
   return courses.map((c) => ({ slug: c.slug }));
@@ -86,7 +87,7 @@ export default async function CourseDetailPage({
             <li><Badge>{course.level}</Badge></li>
             <li>
               <Badge tone="line">
-                <span aria-hidden className="mr-1">{country?.flag}</span>
+                {country ? <Flag code={country.flag} className="mr-1 h-[0.72rem]" /> : null}
                 {course.city}, {country?.name}
               </Badge>
             </li>

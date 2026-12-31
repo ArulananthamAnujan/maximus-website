@@ -1,6 +1,7 @@
 import { Container, Button, ArrowRight, H3 } from "@/components/ui";
 import { destinationCards } from "@/lib/data/destinations";
 import Link from "next/link";
+import { Flag } from "@/components/Flag";
 
 /** Custom 404 with links to destinations and Book Counseling (plan, p.15). */
 export default function NotFound() {
@@ -30,7 +31,7 @@ export default function NotFound() {
                 data-tap
                 className="flex items-center gap-2.5 rounded-[10px] border border-line bg-white px-4 py-3 text-[0.9rem] font-medium text-ink transition-colors hover:border-sky"
               >
-                <span aria-hidden className="text-[1.1rem]">{d.flag}</span>
+                <Flag code={d.flag} className="h-[0.8rem]" />
                 {d.name}
               </Link>
             </li>

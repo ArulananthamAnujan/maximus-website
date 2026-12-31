@@ -8,6 +8,7 @@ import { photoFor } from "@/lib/data/images";
 import { Section, Eyebrow, H2, H3, Lede, Button, Card, ArrowRight, Badge } from "@/components/ui";
 import { JsonLd, webPageSchema } from "@/components/Schema";
 import { CtaBand } from "@/components/CtaBand";
+import { Flag } from "@/components/Flag";
 
 const TITLE = "Scholarships to Study Abroad 2027 Guide";
 const DESCRIPTION =
@@ -42,7 +43,7 @@ export default function ScholarshipsPage() {
                 <Card className="flex h-full flex-col">
                   {country ? (
                     <Badge tone="line">
-                      <span aria-hidden className="mr-1">{country.flag}</span>
+                      <Flag code={country.flag} className="mr-1 h-[0.72rem]" />
                       {country.name}
                     </Badge>
                   ) : (
@@ -78,7 +79,7 @@ export default function ScholarshipsPage() {
                 className="group flex items-center justify-between gap-3 rounded-[12px] border border-line bg-white px-4 py-4 text-[0.91rem] font-medium text-ink transition-all hover:-translate-y-0.5 hover:border-sky hover:shadow-[var(--shadow-card)]"
               >
                 <span className="flex items-center gap-2.5">
-                  <span aria-hidden className="text-[1.15rem]">{c.flag}</span>
+                  <Flag code={c.flag} className="h-[0.85rem]" />
                   Scholarships in {inSentence(c)}
                 </span>
                 <ArrowRight className="shrink-0 text-ink-mute transition-colors group-hover:text-sky" />
